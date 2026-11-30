@@ -7,14 +7,15 @@ tags:
   - rssrch
 ---
 
-An exported [[First Steps|setup package]] gives an assistant a snapshot to review. For live access to the running Zotero profile, use the companion client on the same Windows computer. You need Node.js, Windows PowerShell and the extracted release ZIP. Keep its `assistant-tools` folder intact.
+An exported [[First Steps|setup package]] gives an assistant a snapshot to review. For live access, run the companion client on the same Windows computer as Zotero. It requires Node.js and Windows PowerShell.
 
 ## Connect the client
 
-1. In **Settings → Advanced**, enable **Allow other applications on this computer to communicate with Zotero**.
-2. Open **Settings → RSSrch → Assistant access**. Enable **Read RSSrch Data**, then select the additional permissions needed for your task.
-3. To use an assistant, click **Copy Connection Instructions**, paste the text into a local assistant session, and specify the task and scope. To run the client yourself, open Command Prompt in the extracted RSSrch folder.
-4. Run `capabilities` to check the enabled permissions. If the client needs authorization, turn off Zotero debug logging, run `authorize`, and answer the prompt in Zotero.
+1. Get the client from the public `.xpi` on the [RSSrch download page](https://github.com/SolveSaint/RSSrch-for-Zotero/releases/latest). On Windows, make a **copy** of the downloaded `.xpi`, change the copy’s extension to `.zip`, and choose **Extract All…**. Open the extracted folder and check for `assistant-tools\assistant-client.bat` and `assistant-tools\assistant-client.js`. If you already have both files in an RSSrch source folder, use that folder.
+2. In **Settings → Advanced**, enable **Allow other applications on this computer to communicate with Zotero**.
+3. Open **Settings → RSSrch → Assistant access**. Enable **Read RSSrch Data**, then select the additional permissions needed for your task.
+4. To use an assistant, click **Copy Connection Instructions**, paste the text into a local assistant session, and specify the task and scope. To run the client yourself, open Command Prompt in the extracted RSSrch folder.
+5. Run `capabilities` to check the enabled permissions. If the client needs authorization, turn off Zotero debug logging, run `authorize`, and answer the prompt in Zotero.
 
 ```bat
 assistant-tools\assistant-client.bat capabilities

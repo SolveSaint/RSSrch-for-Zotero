@@ -39,4 +39,4 @@ Updated fields can change filters, scores, highlights and Feed Performance even 
 
 ## When a lookup returns no data
 
-*No data* means the available sources supplied no acceptable improvement. An *error* means the lookup encountered a problem. If the publisher requires a human check, use [[Feed Refresh and Access|Verify Feed Access…]] on the subscription, then retry **Fetch Article Details**. A verified session applies to the same HTTPS origin.
+*No data* means the sources returned no usable improvement. An *error* means the lookup ran into a problem. To request another attempt for one paper, select it and use **Fetch Article Details**. If the publisher requires a human check, use [[Feed Refresh and Access|Verify Feed Access…]] on the subscription, then retry **Fetch Article Details**. A verified session applies to the same HTTPS origin.

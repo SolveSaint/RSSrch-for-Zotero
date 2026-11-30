@@ -8,7 +8,7 @@ tags:
   - rssrch
 ---
 
-Right-click one subscription and choose **Refresh Feed**, or select several subscriptions and choose **Refresh Feeds**. On a folder, **Refresh Feeds** includes its nested folders. If one subscription fails, RSSrch identifies it and continues with the others. Zotero controls ordinary scheduling and retention. A failed refresh preserves stored read history.
+Right-click one subscription and choose **Refresh Feed**, or select several subscriptions and choose **Refresh Feeds**. On a folder, **Refresh Feeds** includes its nested folders. If one subscription fails, RSSrch identifies it and continues with the others. Zotero controls ordinary scheduling and retention. If a refresh fails, Zotero keeps the stored articles and their read states through that failed attempt. After a successful refresh, the subscription’s retention settings apply again.
 
 ## When a publisher requests human verification
 

@@ -19,7 +19,7 @@ A feed paper’s score is the sum of its matching Global concepts, matching feed
 1. Open **Tools → RSSrch → Edit Rules…**, choose a scope and select **2 Score → Add Concept**.
 2. Name the concept, assign points, and enter terms or phrases that express the same idea. A concept earns its weight **once per paper**, even if several synonyms match.
 3. Use multiple conditions when a concept needs context. **All** requires every condition. **Any** accepts a match in one of them. Conditions support the same fields, negation and proximity tests as [[Include and Exclude Rules]].
-4. Choose **Preview** and inspect **Rule Details** on a paper you recognize. Click **Save** once the contributions match the intended ranking.
+4. Click **Preview** at the bottom of the editor and inspect **Rule Details** on a paper you recognize. Click **Save** once the contributions match the intended ranking.
 
 In this example, **Estuaries** awards +8 for *estuary* in a title. **Water measurements** awards +4 for *salinity* or *temperature*. A title containing both measurement terms still earns +4 from that concept. If the same +4 concept appears in both Global and feed rules, it can contribute +8.
 
@@ -41,7 +41,7 @@ Open **Edit Rules… → More → Article Type Scores…** to change the weights
 
 ## Read the result
 
-The Score column defaults to visible in feeds with applicable scoring rules. Use Zotero’s column picker to change its visibility. Click the header to sort the current rows numerically. Open **Score Breakdown** in the [[Reader Workflow|Reader]] to see which concepts matched and how much each contributed. A details update can change a score when it adds evidence such as a title or abstract.
+The Score column defaults to visible in feeds with applicable scoring rules. Open the column picker at the right end of the headers to show **Score**. Click **Score** to sort numerically and click again to reverse the order. When you reopen Feeds with Score sorting selected, cached scores appear first and the order updates as missing scores become available. Open **Score Breakdown** in the [[Reader Workflow|Reader]] to see which concepts matched and how much each contributed. A details update can change a score when it adds evidence such as a title or abstract.
 
 ![Four example articles ranked by RSSrch at +12, +4, +3 and +2](<assets/images/RSSrch - Item List - Score Column Example.png>)
 

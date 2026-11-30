@@ -17,8 +17,8 @@ Use **Tools → RSSrch → Edit Rules… → 3 Actions** to respond when a newly
 ## Set up an Action
 
 1. Choose **Global Rules** for all processed feeds, or choose one subscription. Click **Add Action** and give the rule a recognizable name.
-2. Enter a **Minimum score** if the effect should apply only above a threshold. The threshold is inclusive. A minimum of 8 accepts an article scoring exactly 8.
-3. Add any further conditions. Choose **All conditions match** to require every condition or **Any condition matches** to accept one. Leaving both the score and conditions blank matches every new admitted article in scope.
+2. Enter a **Minimum score** to set the lowest qualifying score. A minimum of 8 accepts an article scoring exactly 8.
+3. Add any further conditions. Choose **All conditions match** to require every condition or **Any condition matches** to accept one. With both fields blank, the Action matches every new article in scope that passes filtering.
 4. Select the effects, enable the Action, and click **Save**.
 
 | Effect | Result |

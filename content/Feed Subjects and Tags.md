@@ -28,8 +28,8 @@ In **Edit Rules…**, choose **Feed Subjects** to match publisher classification
 
 ## How subjects are kept current
 
-With Zotero’s automatic tags enabled, RSSrch reads categories supplied by the feed and can add article-level subjects recovered through [[Metadata Enrichment]]. On refresh, feed-supplied subjects can change. RSSrch preserves manual tags and protects accepted enrichment subjects. If a matching manual tag already exists, it stays manual.
+In Zotero’s **Settings → General**, enable **Automatically tag items with keywords and subject headings** to allow automatic subjects. With that setting enabled, RSSrch reads categories supplied by the feed and can add article-level subjects recovered through [[Metadata Enrichment]]. On refresh, feed-supplied subjects can change. RSSrch preserves manual tags and protects accepted enrichment subjects. If a matching manual tag already exists, it stays manual.
 
 RSSrch removes placeholder subjects and decorative formatting. Unambiguous case variants and common pairs such as *neuron* and *neurons* can share one automatic tag. An idle cleanup applies these rules to existing automatic feed tags and remembers its progress across restarts.
 
-For missing subjects across feeds, enable article-details fetching and choose **Tools → RSSrch → More → Advanced → Repair Subject Tags…**. Review and confirm the operation. It checks existing automatic tags, uses cached subjects where possible, and gives eligible untagged articles a bounded publisher or DOI lookup. For just one paper, right-click it and choose **Fetch Article Details**.
+For missing subjects across feeds, enable **Settings → RSSrch → Article Details → Automatically Fetch Feed Article Details** and choose **Tools → RSSrch → More → Advanced → Repair Subject Tags…**. Review and confirm the operation. It checks existing automatic tags, uses cached subjects where possible, and gives eligible untagged articles a bounded publisher or DOI lookup. For just one paper, right-click it and choose **Fetch Article Details**.

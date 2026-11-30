@@ -18,7 +18,7 @@ Use **Preview** in **Tools → RSSrch → Edit Rules…** to test draft feed rul
 ## Test a change before saving
 
 1. Choose **Global Rules** to test draft Global changes across feeds with their saved feed-specific rules. Choose one **subscription** to test that feed’s draft alongside the saved Global rules.
-2. Edit a condition or concept and click **Preview**. The totals cover the full tested scope, including articles hidden by the feed view. **Cancel Preview** stops the scan.
+2. Edit a condition or concept, then click **Preview** at the **bottom** of the editor to run the scan. The **Preview** tab at the top displays its results. The totals include stored articles hidden by the feed view. Use **Cancel Preview** to stop a scan in progress.
 3. Inspect examples from both groups. RSSrch displays up to the 150 highest-scoring included articles and 150 highest-scoring filtered articles. A high-scoring filtered paper is a good place to check for an overly broad exclusion.
 4. Open **Rule Details** on a paper. Compare the actual field text with the terms that matched or were missing. Check the Global and feed Include/Exclude decisions, matched concepts and article-type points. If the scan and detailed evaluation disagree, the card flags the mismatch and shows the detailed result.
 5. Edit and run **Preview** again. Earlier results become stale as soon as the draft changes. Choose **Save** when the tested change is ready.

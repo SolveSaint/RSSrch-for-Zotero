@@ -29,7 +29,7 @@ Select **Feeds** for all subscriptions, a subscription for one source, or an RSS
 
 RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded saves and exact normalized titles. Group-library items, notes, attachments and trashed papers do not establish membership. When an article matches, the Reader offers **Show in My Library**. With **Hide Library** selected, a paper you just saved stays visible until you move away.
 
-**Settings → RSSrch → Feed View → Apply Filters** controls whether Include and Exclude rules hide rejected articles. Turn it off to include rejected articles alongside the qualifying ones. The other visibility filters still apply.
+**Settings → RSSrch → Feed View → Apply Filters** is on by default and controls whether Include and Exclude rules hide rejected articles. Turn it off to include rejected articles alongside the qualifying ones. The other visibility filters still apply.
 
 ![Feed View settings showing Hide Duplicates, Apply Filters and the separate Group Unfiled Feeds command](<assets/images/RSSrch 1.2.0 - Feed view settings.png>)
 
@@ -49,6 +49,6 @@ Press **U** in the feed list or Reader to toggle **Unread Only**. During a visit
 
 ## Why the count can differ from the rows on screen
 
-A sidebar count follows the source’s normal visibility settings, including rules, duplicate hiding, library membership and unread mode. Temporary tag selections and searches narrow the list without changing the sidebar count. An ellipsis means the count is being prepared or is unavailable.
+With **Unread Only** off, the number beside a feed or folder counts all articles that pass its rules, duplicate and library filters. With **Unread Only** on, it counts only qualifying unread articles. Newly stored articles can appear in the count while RSSrch is still fetching their details. Temporary tag selections and searches narrow the list without changing the sidebar count. An ellipsis means the count is being prepared or is unavailable.
 
 A parent folder counts eligible articles across all descendants. If two child feeds carry the same paper, each child can count it while the parent counts it once. See [[Feed Folders]] and [[Saved Feed Searches]].

@@ -24,11 +24,11 @@ Select a folder in Zotero’s **Feeds** tree to see articles from its subscripti
 | Move or unfile | Drag a feed or folder to its new parent. Right-click a filed subscription and choose **Remove from folder** to return it to the Feeds root. |
 | Rename or delete | Right-click the folder. **Delete Folder…** promotes its direct feeds and subfolders one level. The subscriptions and stored articles remain in Zotero. |
 
-To group currently unfiled subscriptions by provider, use **Settings → RSSrch → Feed Folders → Group Unfiled Feeds**. To transfer an existing hierarchy, see [[OPML Import and Export]].
+**Settings → RSSrch → Feed Folders → Group Unfiled Feeds** groups providers with at least two unfiled subscriptions. A lone subscription stays at the root, and feeds already in folders keep their locations. To transfer an existing hierarchy, see [[OPML Import and Export]].
 
 ## Processing, refresh and counts
 
-Use **RSSrch Processing** in the dashboard or right-click menu. **On** and **Off** explicitly set processing for a feed or folder. **Inherit** follows the nearest parent with an explicit setting and defaults to on. A feed can override its folder. Zotero continues fetching subscriptions on its own schedule.
+Use **RSSrch Processing** in the dashboard or right-click menu. **On** and **Off** explicitly set processing for a feed or folder. **Inherit** follows the nearest parent with an explicit setting and defaults to on. A feed can override its folder. To pause RSSrch rules, scoring and Actions for one folder, choose **Off** there and leave its feeds on **Inherit**. Zotero continues fetching subscriptions on its own schedule.
 
 Right-click a folder and choose **Refresh Feeds** to fetch its subscriptions and descendants. **Calculate Scores** in the dashboard calculates score metrics for stored articles in that scope. See [[Feed Refresh and Access]] and [[Feed Performance]].
 

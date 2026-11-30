@@ -8,7 +8,7 @@ tags:
 
 Use the RSSrch backend from Windows Command Prompt or through an assistant with local command and file access. For connection setup, see [[Assistant Access]]. In **Settings → RSSrch → Assistant access**, **Copy Connection Instructions** gives an assistant the connection steps and command examples in one prompt.
 
-**Run the examples** from the extracted RSSrch folder that contains `assistant-tools`. Keep Zotero open. For commands with `--request`, expand the request examples, save **one** JSON body as the named UTF-8 file, and substitute values from your own results. Use the exact numeric IDs, item keys, feed URLs, revisions, and cursors returned by the client.
+**Run the examples** from the folder that contains `assistant-tools`. [[Assistant Access#Connect the client|Connect the client]] explains how to extract it from the public plugin download. Keep Zotero open. For commands with `--request`, expand the request examples, save **one** JSON body as the named UTF-8 file, and substitute values from your own results. Use the exact numeric IDs, item keys, feed URLs, revisions, and cursors returned by the client.
 
 **Read the result** in Command Prompt, or append `--out result.json` to write it to a new file. Choose a different filename from the request. The default local port is `23119`. Add `--port N` if Zotero uses another port.
 
@@ -74,7 +74,7 @@ For a first read-only workflow, run `feeds`, run `query` with a subscription fro
 
 ### query
 
-Find articles already stored in Zotero. Choose all subscriptions, specific feeds, a folder, or a saved search. For unread articles, add `"readState": "unread"` to the feed request. Use `"scoreMode": "cached"` to read stored scores. The response supplies item keys and feed references. For feed results, pass `page.cursor` to `next` when present.
+Find articles already stored in Zotero. Choose all subscriptions, specific feeds, a folder, or a saved search. For unread articles, add `"readState": "unread"` to the feed request. Use `"scoreMode": "cached"` to read stored scores. A missing or stale score is different from a calculated zero. To limit results by when Zotero received them, add `"dateAdded": {"from": "2026-01-01T00:00:00Z"}` with your chosen date. Feed queries return the newest stored entries first. The response supplies item keys and feed references. For feed results, pass `page.cursor` to `next` when present.
 
 To list **saved papers**, enable **Score My Library items** and **Read My Library scores**, then use the `myLibrary` scope. Add `collectionKey` for direct members of one collection. Results are ordered by item key. Repeat `query` with the same scope and the returned `nextAfterItemKey` as `afterItemKey` until it is null. See [[My Library Scoring]].
 
@@ -144,7 +144,7 @@ assistant-tools\assistant-client.bat query --request query.json
 
 ### next
 
-Continue a feed article query or saved-search result using the preceding page’s `page.cursor`. Read each page until `page.complete` is true and `page.cursor` is null.
+Continue a feed article query or saved-search result using the preceding page’s `page.cursor`. Read each page until `page.complete` is true and `page.cursor` is null. If the client reports `CURSOR_STALE`, start the original query again and use the new pages.
 
 ```bat
 assistant-tools\assistant-client.bat next --cursor COPY_CURSOR
@@ -152,7 +152,7 @@ assistant-tools\assistant-client.bat next --cursor COPY_CURSOR
 
 ### get
 
-Read one feed article using its exact `feed` and `itemKey`. Set `content` to true to include its stored text. To look up a saved paper’s score, use its personal-library item key with the `myLibrary` scope and the library scoring permissions described above.
+Read one feed article using its exact `feed` and `itemKey`. Set `content` to true to include its stored abstract or feed excerpt. Look in `tags.items` for tags currently on the item and their automatic or manual type. To look up a saved paper’s score, use its personal-library item key with the `myLibrary` scope and the library scoring permissions described above.
 
 ```bat
 assistant-tools\assistant-client.bat get --request article.json
@@ -229,7 +229,7 @@ assistant-tools\assistant-client.bat save --request save-item.json
 
 ### save-status
 
-Check the outcome of a single save. Inspect `result.libraryItem` for the saved or reused record, `result.libraryItem.pdfAttachmentCount` for attachments, and `result.pdf` and `result.warnings` for download details. If the receipt was lost, check My Library before repeating the save.
+Check the outcome of a single save. Inspect `result.libraryItem` for the saved or reused record, `result.libraryItem.pdfAttachmentCount` for verified PDF files, and `result.pdf` and `result.warnings` for download details. If the receipt was lost, check My Library before repeating the save.
 
 ```bat
 assistant-tools\assistant-client.bat save-status --job COPY_JOB_ID
@@ -262,7 +262,7 @@ assistant-tools\assistant-client.bat save-batch --request save-batch.json
 
 ### save-batch-status
 
-Read the outcome for every entry in `items`. A `partial` batch contains successes and failures. Check which library items exist and which have PDFs before retrying individual failures.
+Read the outcome for every entry in `items`. A `partial` batch contains successes and failures. If an entry is `timed-out`, the batch continues with the next article. Check My Library for the timed-out paper and its attachments before requesting another save.
 
 ```bat
 assistant-tools\assistant-client.bat save-batch-status --job COPY_JOB_ID

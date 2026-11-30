@@ -22,8 +22,8 @@ A scope can cover all feeds, a subscription, a folder with its current descendan
 
 ## Share a definition
 
-**Save / Load → Export…** writes the last saved or loaded feed search to JSON. Use **Advanced** for clipboard commands and all-search exports. For a specific definition, use its commands in **Manage Searches**. The file contains the name, scope and criteria. Someone opening it runs the search against their own articles.
+**Save / Load → Export…** writes the last saved or loaded feed search to JSON. Under **Advanced**, **Copy JSON** copies one definition, **Paste JSON…** previews a clipboard import, and **Export All…** saves the workspace’s searches together. For a specific definition, use its commands in **Manage Searches**. The file contains the name, scope and criteria. Someone opening it runs the search against their own articles.
 
 Use **Import…** to review the proposed names, scopes and any missing sources before saving. Imports add copies and number conflicting names. Subscription scopes can resolve by exact URL. Folder scopes use a stable folder ID. To repair a missing scope, open Advanced Search on the intended source, set the intended criteria, then choose **Advanced → Manage Searches → Replace with Current…** under **Save / Load**.
 
-For hand-authored definitions, the release ZIP includes `RSSrch - SAVED_SEARCH_INTERCHANGE.md`, a schema and an example. The guide describes nested conditions, portable subscription URLs and native My Library searches.
+For a hand-authored search, extract a copy of the plugin `.xpi` as a ZIP. Read `RSSrch - SAVED_SEARCH_INTERCHANGE.md` and use `saved-searches/schema-v1.json` and the example JSON in the same folder. The guide describes nested conditions, portable subscription URLs and native My Library searches.

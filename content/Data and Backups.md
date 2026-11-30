@@ -11,7 +11,7 @@ Open **Tools → RSSrch → More → Advanced → Open Data Folder** to find the
 
 ## Before changing a research model
 
-In **Edit Rules**, use **Export → Copy Rules JSON** for the current feed or Global scope and save the text. The refinement wizard keeps two rolling backups, `rssrch-backups/rules-latest.json` and `rssrch-backups/rules-previous.json`, inside RSSrch’s data directory. The rolling files contain Global and feed rules. For one scope, copy its rule document from the backup before using **Import → Paste Rules…**. Folder organization has its own [[OPML Import and Export|OPML export]], and [[Saved Feed Searches]] have a JSON export.
+In **Edit Rules**, use **Export → Copy Rules JSON** for the current feed or Global scope and save the text. The refinement wizard keeps two rolling backups, `rssrch-backups/rules-latest.json` and `rssrch-backups/rules-previous.json`, inside RSSrch’s data directory. The rolling files contain Global and feed rules. To restore Global rules, copy the JSON object under `globalRuleSet`, choose **Global Rules** in **Edit Rules**, and select **Import → Paste Rules…**. For a single subscription, use its rule object under `feedRuleSets` and choose the matching subscription. Select **Replace**, then **Validate**. Check the scope and proposed changes before clicking **Apply**. Folder organization has its own [[OPML Import and Export|OPML export]], and [[Saved Feed Searches]] have a JSON export.
 
 ## Upgrades and resets
 

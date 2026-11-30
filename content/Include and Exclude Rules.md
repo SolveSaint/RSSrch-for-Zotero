@@ -14,7 +14,7 @@ tags:
 
 Open **Tools → RSSrch → Edit Rules…**, choose a Global or feed scope, and select **1 Filtering**. Use **Include** for evidence an article must contain and **Exclude** for evidence that disqualifies it. Leave Include empty to admit articles by default. An empty Exclude section rejects nothing.
 
-**Example.** To show papers about motor neurons, add an Include condition on **Abstract** for *motor neuron*. If papers merely mentioning that term should still be available but rank lower, put the term in a [[Relevance Scoring|scoring concept]] instead. A positive score cannot rescue a paper rejected by filtering.
+**Example.** To show papers about motor neurons, add an Include condition on **Abstract** for *motor neuron*. To keep papers available even when their abstracts lack that phrase, leave Include empty and award points for *motor neuron* in a [[Relevance Scoring|scoring concept]]. A positive score cannot rescue a paper rejected by filtering.
 
 ## Combine conditions
 
@@ -36,7 +36,7 @@ Spaces stay inside a phrase. Commas, semicolons and line breaks separate entries
 
 ## Require nearby evidence or negate a test
 
-Choose **co-occurs within**, then enter a group for each idea and alternatives within each group. Require the same sentence or a maximum word window. For example, *soil moisture* and *measured* fit in the four-word window “soil moisture was measured.” The window includes the words inside each phrase. One alternative from every group must fit together.
+Choose **co-occurs within**. Use **Add Group** for each idea that must appear and **Add Alternative** for another way to express the same idea. Select **Same sentence** or **Word window**. For a word window, enter the maximum number of words that may span the matches. For example, *soil moisture* and *measured* fit in the four-word window “soil moisture was measured.” The window includes the words inside each phrase. One alternative from every group must fit together.
 
 **Negate Condition** reverses the result of the entire condition. A negated **Any term** test passes when none of its terms appears. An empty abstract can therefore pass a negated text test. To require an abstract as well, add **is not empty** and choose **All conditions match**.
 

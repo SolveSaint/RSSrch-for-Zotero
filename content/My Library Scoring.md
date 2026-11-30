@@ -22,7 +22,7 @@ With both sources selected, matching concepts from each contribute points. If yo
 
 ## Read a score
 
-In My Library or a personal collection, click the **Score** column header to sort numerically. Use the column picker if the column is hidden. Pinned rows keep their priority. Unscored rows, including notes, follow scored papers in either direction. A score of zero is a calculated result. Zotero shows an activity spinner while sorting.
+In My Library or a personal collection, click the **Score** column header to sort numerically. Use the column picker if the column is hidden. Pinned rows keep their priority. Unscored rows, including notes, follow scored papers in either direction. A score of zero is a calculated result. While RSSrch calculates or sorts scores, look for the activity spinner on the **My Library** tab, or in the toolbar when separate tabs are off.
 
 Right-click a saved paper and choose **Score Breakdown** to see which concepts matched and how article type contributed. In the example, the saved paper earns **+12** from two title matches, *estuary* (+8) and *salinity* (+4).
 

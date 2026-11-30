@@ -24,9 +24,11 @@ Open **Tools → RSSrch → Edit Rules…**. First choose **Rule scope**. Global
 | **3 Actions** | Choose an alert, a library save or a manual tag for new qualifying articles. See [[Actions]]. |
 | **Preview** | Test the draft on stored feed articles and inspect unexpected matches. See [[Preview and Rule Testing]]. |
 
-Click **Save** to keep your edits in the selected scope.
+Click **Save** before switching **Rule scope** or closing the editor. Changing scope loads that scope’s saved rules and clears the previous draft.
 
 ## Import or export a model
+
+Choose **Global Rules** or a subscription to see the **Import**, **Export** and **More** menus.
 
 - Choose **Import → Paste Rules…** and paste the rules JSON. **Merge** keeps existing rules and adds compatible entries. **Replace** can clear rules omitted from the import. Check Include, Exclude, Score and Actions for the selected scope before applying a replacement.
 - Click **Validate** and inspect the summary. **Apply** saves the import to that scope immediately. To revise an existing negated or proximity condition, use a complete replacement for the intended scope. Merge can retain both predicates.
