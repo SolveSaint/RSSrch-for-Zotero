@@ -1,7 +1,7 @@
 ---
 updated: 2026-11-30
 title: Installation
-description: Install the public RSSrch release in Zotero and preserve your research model when upgrading.
+description: Install RSSrch in Zotero and keep your research model when updating the plugin.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/installation
 tags:
   - getting-started
@@ -10,9 +10,7 @@ tags:
   - rssrch
 ---
 
-RSSrch 1.2.0 targets Zotero 10 or later on Windows 11.
-
-1. Download **rssrch-v1.2.0.xpi** from the [RSSrch 1.2.0 release](https://github.com/SolveSaint/RSSrch-for-Zotero/releases/tag/v1.2.0). If you also want the local assistant client, download and extract the release ZIP.
+1. Download the plugin file ending in `.xpi` under **Assets** on the [RSSrch download page](https://github.com/SolveSaint/RSSrch-for-Zotero/releases/latest). For the optional local assistant client, also download and extract the RSSrch ZIP.
 2. Open **Tools → Plugins** in Zotero. In the Plugins menu, choose **Install Plugin From File…** and select the XPI.
 3. Restart Zotero if prompted. Open **Tools → RSSrch**. Choose **Research Setup…** to build a research model or **Edit Rules…** to enter rules yourself.
 
@@ -20,6 +18,6 @@ RSSrch 1.2.0 targets Zotero 10 or later on Windows 11.
 
 ## Upgrading and first use
 
-Install the newer XPI over the existing version. RSSrch retains your rules, folder organization and settings. On a large library, individual views may take time to prepare counts or scores. You can open the workspace and use it as data becomes available. There is no required initialization scan.
+To update RSSrch, repeat the installation steps with the new `.xpi` file. RSSrch retains your rules, folder organization and settings. On a large library, individual views may take time to prepare counts or scores. You can open the workspace and use it as data becomes available. There is no required initialization scan.
 
 You can add Zotero subscriptions before or after setup. To give Feeds its own tab, enable **Settings → RSSrch → Appearance → Feeds in Separate Tab**. Continue with [[First Steps]] or [[Feeds Workspace and Filters]].

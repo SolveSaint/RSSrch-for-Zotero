@@ -24,4 +24,8 @@ With both sources selected, matching concepts from each contribute points. If yo
 
 In My Library or a personal collection, click the **Score** column header to sort numerically. Use the column picker if the column is hidden. Pinned rows keep their priority. Unscored rows, including notes, follow scored papers in either direction. A score of zero is a calculated result. Zotero shows an activity spinner while sorting.
 
-Right-click a saved paper and choose **Score Breakdown** to see which concepts matched and how article type contributed. To give a local assistant access to these results, enable **Read My Library scores** as well as scoring and **Read RSSrch Data**. See [[Assistant Access]] and [[Relevance Scoring]].
+Right-click a saved paper and choose **Score Breakdown** to see which concepts matched and how article type contributed. In the example, the saved paper earns **+12** from two title matches, *estuary* (+8) and *salinity* (+4).
+
+![Maximized My Library with saved items behind Score Breakdown, showing two matching concepts worth +8 and +4 and a total of +12](<assets/images/RSSrch 1.2.0 - My Library score breakdown.png>)
+
+To give a local assistant access to these results, enable **Read My Library scores** as well as scoring and **Read RSSrch Data**. See [[Assistant Access]] and [[Relevance Scoring]].

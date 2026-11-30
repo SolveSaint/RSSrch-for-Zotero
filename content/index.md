@@ -1,6 +1,6 @@
 ---
 created: 2026-08-24
-updated: 11/30/2026 10:44 AM
+updated: 11/30/2026 11:16 AM
 title: RSSrch for Zotero
 description: How to use RSSrch to organize Zotero feeds, filter and score articles, and review papers for My Library.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/
@@ -15,13 +15,13 @@ aliases:
 
 RSSrch helps you decide which articles in your Zotero feeds deserve a closer look. Organize subscriptions into folders, filter out papers outside your scope, and rank the rest with research concepts you define. Zotero manages the subscriptions and stores the articles.
 
-**Public release · 1.2.0** adds optional scoring for saved papers in My Library and its collections. Feed and folder counts follow the same visibility rules as their article lists, including in nested folders. The feed toolbar offers **Hide Library**, **Show Library**, and **Only Library**. [Download RSSrch 1.2.0](https://github.com/SolveSaint/RSSrch-for-Zotero/releases/tag/v1.2.0)
-
 ## Get started
 
 1. [[Installation|Install RSSrch]] in Zotero and open **Tools → RSSrch**.
 2. Choose **Research Setup…** to build a model with the wizard, or **Edit Rules…** to enter your own filters and scoring concepts. See [[First Steps]].
 3. Open a subscription or folder, sort its articles by **Score**, and select a paper to read its abstract and inspect its matches. See [[Reader Workflow]].
+
+![Maximized Zotero Feeds tab with nested subscriptions, four articles ranked from +12 to +2, and the selected abstract open below the list](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
 
 ## Find and review articles
 
@@ -53,5 +53,3 @@ Open **Tools → RSSrch → Edit Rules…** and pick a scope. For a feed, **1 Fi
 - [[Feed Performance]] — compare subscriptions, examine score history and export a feed analysis.
 - [[Assistant Access]] — connect a local assistant to the running profile and choose what it can read or change.
 - [[Data and Backups]] — locate local data and keep a copy of your research rules.
-
-**Development note for 1.2.1.** The development build restores saved Score order while missing scores load. Saving a feed article also keeps unrelated rows in place when their visibility and order stay the same.

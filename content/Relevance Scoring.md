@@ -21,7 +21,9 @@ A feed paper’s score is the sum of its matching Global concepts, matching feed
 3. Use multiple conditions when a concept needs context. **All** requires every condition. **Any** accepts a match in one of them. Conditions support the same fields, negation and proximity tests as [[Include and Exclude Rules]].
 4. Choose **Preview** and inspect **Rule Details** on a paper you recognize. Click **Save** once the contributions match the intended ranking.
 
-For example, give *motor neuron* and *motoneuron* a single +4 concept. A paper containing both still earns +4. If it also matches a separate +2 methods concept and receives the default −2 review adjustment, its total is **+4**. Matching concepts in Global and feed rules add together, so repeating a +4 concept in both scopes can award +8.
+In this example, **Estuaries** awards +8 for *estuary* in a title. **Water measurements** awards +4 for *salinity* or *temperature*. A title containing both measurement terms still earns +4 from that concept. If the same +4 concept appears in both Global and feed rules, it can contribute +8.
+
+![Four Global scoring concepts weighted +8, +4, +2 and +1 in Edit Rules](<assets/images/RSSrch 1.2.0 - Scoring concepts.png>)
 
 The editor suggests weights such as +8 for a core concept and +1 for a weaker signal. Negative weights reduce priority. Use **Find concept or term…**, **Expand all** and **Collapse all** to navigate a larger model.
 
@@ -41,6 +43,8 @@ Open **Edit Rules… → More → Article Type Scores…** to change the weights
 
 The Score column defaults to visible in feeds with applicable scoring rules. Use Zotero’s column picker to change its visibility. Click the header to sort the current rows numerically. Open **Score Breakdown** in the [[Reader Workflow|Reader]] to see which concepts matched and how much each contributed. A details update can change a score when it adds evidence such as a title or abstract.
 
-![[RSSrch - Item List - Score Column Example.png]]
+![Four example articles ranked by RSSrch at +12, +4, +3 and +2](<assets/images/RSSrch - Item List - Score Column Example.png>)
+
+*Seasonal changes in estuary salinity* ranks first. Its title matches **Estuaries (+8)** and **Water measurements (+4)** for **+12**. The stream-temperature paper matches only **Water measurements**, for **+4**.
 
 For saved papers and collections, enable [[My Library Scoring]]. To compare which subscriptions produce high-scoring papers over time, see [[Feed Performance]].

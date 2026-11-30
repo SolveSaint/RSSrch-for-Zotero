@@ -28,7 +28,7 @@ For example, to prioritize papers on a topic while keeping other papers visible,
 
 ## Import or export a model
 
-- **Import → Paste Rules…** accepts `rssrch-rule-import/v5` and older v1–v4 documents. Choose **Merge** to keep existing rules and add compatible entries. Choose **Replace** when the imported sections should become authoritative. A v5 replacement covers Include, Exclude, Score and Actions for the selected scope.
+- Choose **Import → Paste Rules…** and paste the rules JSON. **Merge** keeps existing rules and adds compatible entries. **Replace** can clear rules omitted from the import. Check Include, Exclude, Score and Actions for the selected scope before applying a replacement.
 - Click **Validate** and inspect the summary. **Apply** saves the import to that scope immediately. To revise an existing negated or proximity condition, use a complete replacement for the intended scope. Merge can retain both predicates.
 - **Export → Copy Rules JSON** copies the current editor contents, including draft edits. Keep a copy before replacing a model. For a guided setup or refinement package, use **Import → Research Setup…** or **Export → Rule Setup Package…**. See [[First Steps]].
 

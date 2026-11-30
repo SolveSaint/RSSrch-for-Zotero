@@ -20,7 +20,7 @@ To add a first subscription, open **File → New Feed → From URL…** in Zoter
 
 1. Choose **Get Started** and review your feeds and folders. You can return to the wizard later.
 2. Choose **Export Package…** to save the ZIP. It contains a research profile of the selected Zotero library along with instructions for the assistant. Review the package before sharing it. The wizard also offers **Skip** on the export step.
-3. In the assistant step choose **Copy Prompt**. Attach the ZIP to your chosen assistant and paste the prompt. The assistant should read `START_HERE.md` and `RSSrch_AI_Instructions.md`, account for your research goals, and return a complete `rssrch-rule-import/v5` JSON ruleset.
+3. In the assistant step choose **Copy Prompt**. Attach the ZIP to your chosen assistant and paste the prompt. The assistant should read `START_HERE.md` and `RSSrch_AI_Instructions.md`, account for your research goals, and return a complete JSON ruleset in the format specified by the package.
 4. Paste the returned rules into the wizard. Choose **Validate**. Review the result, then choose **Apply & Recalculate** to save the Global model and recalculate feed items.
 5. Open **Edit Rules…** to inspect the model. Use [[Preview and Rule Testing|Preview]] on familiar articles to see whether important papers pass your filters and earn the expected scores.
 

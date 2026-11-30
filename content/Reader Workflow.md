@@ -15,7 +15,7 @@ tags:
 
 Select an article in a feed or RSSrch folder to read its abstract beneath Zotero’s item list. Use **View → RSSrch Reader** to show or hide the panel. Drag the divider to set its height. RSSrch remembers the size, theme and expanded sections.
 
-![[RSSrch - Reader Panel.png]]
+![RSSrch Reader with Article, Details and Abstract sections and the Add to Collection folder icon highlighted](<assets/images/RSSrch - Reader Panel.png>)
 
 ## Review the paper
 

@@ -10,9 +10,9 @@ tags:
   - rssrch
 ---
 
-Select a folder in Zotero’s **Feeds** tree to see articles from its subscriptions and all nested folders. For example, selecting *Neurology* also includes articles from *Neurology → Motor Neurons*. The Tag Selector covers the same descendant feeds. Folders organize subscriptions independently of My Library collections.
+Select a folder in Zotero’s **Feeds** tree to see articles from its subscriptions and all nested folders. In the example below, selecting *Ecology* includes both Coastal Ecology and the River Ecology subscription nested under *Freshwater*. The Tag Selector covers the same descendant feeds. Folders organize subscriptions independently of My Library collections.
 
-![[RSSrch - Folders Example.png]]
+![Ecology contains Coastal Ecology and a Freshwater subfolder with River Ecology](<assets/images/RSSrch - Folders Example.png>)
 
 ## Create and organize folders
 
