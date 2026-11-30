@@ -112,3 +112,36 @@ html:has(.image-lightbox[open]) {
 pre > code > [data-line]::before {
   color: #9aa7b0;
 }
+
+// Let long examples scroll inside their callout instead of widening its grid column.
+.callout > .callout-content {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+pre:has(> .clipboard-button) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+
+  > code {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  > .clipboard-button {
+    grid-area: 1 / 2;
+    position: static;
+    opacity: 1;
+    color: var(--darkgray);
+
+    > svg {
+      fill: currentColor;
+      filter: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 1px;
+    }
+  }
+}
