@@ -13,7 +13,7 @@ tags:
   - rssrch
 ---
 
-Select an article in a feed or RSSrch folder to read its abstract beneath Zotero’s item list. Use **View → RSSrch Reader** to show or hide the panel. Drag the divider to set its height. RSSrch remembers the size, theme and expanded sections.
+Select an article in a feed or RSSrch folder to read its abstract beneath Zotero’s item list. Use **View → RSSrch Reader** to show or hide the panel. Drag the divider to set its height. RSSrch remembers the size and expanded sections.
 
 ![RSSrch Reader with Article, Details and Abstract sections and the Add to Collection folder icon highlighted](<assets/images/RSSrch - Reader Panel.png>)
 
@@ -24,7 +24,17 @@ Select an article in a feed or RSSrch folder to read its abstract beneath Zotero
 - **Abstract / Summary** shows the best available abstract. Highlights in the title and abstract identify matching Include terms. To understand the numerical score, expand **Score Breakdown**. The Reader uses saved rules. Use [[Preview and Rule Testing]] for a draft.
 - **Copy Article** copies a Markdown record with available metadata and abstract. To copy several papers, select them in the list, right-click and choose **Copy N Articles**.
 
-With no article selected, a feed or folder can show its dashboard and **Calculate Scores**. The Reader home offers **Research Setup…** and **Edit Rules…**. Use the theme control to change the Reader’s appearance.
+With no article selected, a feed or folder can show its dashboard and **Calculate Scores**. The Reader home offers **Research Setup…** and **Edit Rules…**.
+
+## Change the Reader theme
+
+Click the circular color swatch at the far right of the **Article** toolbar, or use the swatch on the Reader home screen. A checkmark marks the active theme. Choose a theme to apply it immediately. RSSrch remembers the choice when Zotero reopens.
+
+- **Zotero Default** restores the panel’s default colors.
+- For a **dark panel**, choose Warm Graphite, Soft Charcoal, Midnight Slate, or Forest Dusk.
+- For a **light panel**, choose Warm Paper or Soft Paper.
+
+![The Reader theme menu open beneath the color swatch, with Zotero Default checked and six other themes available](<assets/images/RSSrch - Reader theme menu.png>)
 
 ## Read through an unread queue
 
