@@ -1,5 +1,5 @@
 ---
-updated: 08/27/2026 7:25 PM
+updated: 11/30/2026 9:56 AM
 title: Actions
 description: Respond to newly added admitted feed items with score thresholds, rule conditions, Zotero alerts, automatic My Library saves, and manual tags.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/actions
