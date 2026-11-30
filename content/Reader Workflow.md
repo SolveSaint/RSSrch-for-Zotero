@@ -28,7 +28,7 @@ With no article selected, a feed or folder can show its dashboard and **Calculat
 
 ## Change the Reader theme
 
-Click the color swatch at the right end of the **Article** toolbar or on the Reader home screen. Choose **Warm Paper** or **Soft Paper** for a light panel, one of the four dark themes for a dark panel, or **Zotero Default** to restore the default colors. The change applies immediately and persists when Zotero reopens.
+Click the color swatch at the right end of the **Article** toolbar or on the Reader home screen. Choose a theme. **Warm Paper** and **Soft Paper** are the light themes. **Zotero Default** restores the default colors. The change applies immediately and persists when Zotero reopens.
 
 ![Reader theme picker on the Article toolbar](<assets/images/RSSrch - Reader theme menu.png>)
 

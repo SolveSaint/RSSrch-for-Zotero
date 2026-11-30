@@ -37,7 +37,7 @@ RSSrch helps you decide which articles in your Zotero feeds deserve a closer loo
 
 ## Configure research rules
 
-Open **Tools → RSSrch → Edit Rules…** and choose which feeds the rules apply to. Use **Preview** to test changes on stored articles before saving.
+Open **Tools → RSSrch → Edit Rules…** and choose the **Rule scope**. Use **Preview** to test changes on stored articles before saving.
 
 ![Scope selector and Preview button in Edit Rules](<assets/images/RSSrch 1.2.0 - Edit Rules.png>)
 
