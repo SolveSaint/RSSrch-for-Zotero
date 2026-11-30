@@ -123,6 +123,12 @@ pre:has(> .clipboard-button) {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
 
+  @media (hover: hover) {
+    &:not(:hover) > .clipboard-button:not(:focus-visible) {
+      opacity: 0;
+    }
+  }
+
   > code {
     grid-area: 1 / 1;
     min-width: 0;
