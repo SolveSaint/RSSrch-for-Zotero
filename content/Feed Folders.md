@@ -10,9 +10,14 @@ tags:
   - rssrch
 ---
 
-Select a folder in Zotero’s **Feeds** tree to see articles from its subscriptions and all nested folders. In the example below, selecting *Ecology* includes both Coastal Ecology and the River Ecology subscription nested under *Freshwater*. The Tag Selector covers the same descendant feeds. Folders organize subscriptions independently of My Library collections.
+Feed folders organize subscriptions independently of My Library collections. The screenshot shows two feeds at different depths in the **Feeds** sidebar.
 
-![Ecology contains Coastal Ecology and a Freshwater subfolder with River Ecology](<assets/images/RSSrch - Folders Example.png>)
+- **Ecology → Coastal Ecology** — the Coastal Ecology feed is directly in the Ecology folder.
+- **Ecology → Freshwater → River Ecology** — the River Ecology feed is one level deeper, inside the Freshwater subfolder.
+
+Select **Ecology** to see articles from both feeds. Select **Freshwater** to see articles from River Ecology. The Tag Selector follows the same folder selection.
+
+![Zotero Feeds sidebar with Coastal Ecology under Ecology and River Ecology under Ecology → Freshwater](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
 
 ## Create and organize folders
 
