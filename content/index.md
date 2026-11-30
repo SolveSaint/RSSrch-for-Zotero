@@ -27,7 +27,7 @@ RSSrch helps you decide which articles in your Zotero feeds deserve a closer loo
 
 | What you want to do | Guide |
 | --- | --- |
-| Keep a separate Feeds tab, change what appears, or explain a sidebar count | [[Feeds Workspace and Filters]] |
+| Open Feeds in its own tab, filter the list, or understand a sidebar count | [[Feeds Workspace and Filters]] |
 | Organize subscriptions into nested folders | [[Feed Folders]] · [[OPML Import and Export]] |
 | See why several copies appear as one article | [[Feeds Workspace and Filters#Hide Duplicates]] |
 | Find articles with a set of conditions and reopen that search later | [[Saved Feed Searches]] |

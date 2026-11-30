@@ -1,7 +1,7 @@
 ---
 updated: 2026-11-30
 title: Rule Manager
-description: Create, edit, test, import, and export RSSrch admission, scoring, and action rules for global and individual feed scopes.
+description: Create, test, import and export filters, scoring concepts and Actions for all feeds or a single subscription.
 tags:
   - rule-manager
   - rules
@@ -11,7 +11,7 @@ tags:
   - rssrch
 ---
 
-Open **Tools → RSSrch → Edit Rules…**. First choose **Rule scope**. Global Rules apply across processed subscriptions. A subscription adds its own filtering, scoring and Actions to the Global rules. **My Library** opens a scoring-only editor for saved papers and collections. See [[My Library Scoring]].
+Open **Tools → RSSrch → Edit Rules…** and choose a **Rule scope**. **Global Rules** apply to all feeds with processing enabled. Choose a subscription to add filters, scores and Actions for that feed. Choose **My Library** to score saved papers and collections. See [[My Library Scoring]].
 
 ![Rule scope and Preview controls in Edit Rules](<assets/images/RSSrch 1.2.0 - Edit Rules.png>)
 
@@ -31,7 +31,8 @@ Click **Save** before switching **Rule scope** or closing the editor. Changing s
 Choose **Global Rules** or a subscription to see the **Import**, **Export** and **More** menus.
 
 - Choose **Import → Paste Rules…** and paste the rules JSON. **Merge** keeps existing rules and adds compatible entries. **Replace** can clear rules omitted from the import. Check Include, Exclude, Score and Actions for the selected scope before applying a replacement.
-- Click **Validate** and inspect the summary. **Apply** saves the import to that scope immediately. To revise an existing negated or proximity condition, use a complete replacement for the intended scope. Merge can retain both predicates.
+- To change a negated condition or a proximity test, use **Replace** with the complete rules for that scope. **Merge** can keep both the old and new conditions.
+- Click **Validate** and review the summary. **Apply** saves the imported rules immediately.
 - **Export → Copy Rules JSON** copies the current editor contents, including draft edits. Keep a copy before replacing a model. For a guided setup or refinement package, use **Import → Research Setup…** or **Export → Rule Setup Package…**. See [[First Steps]].
 
 Under **More**, **Article Type Scores…** changes the shared article-type weights. **Copy Rule Report…** produces a report for one feed using saved rules. To investigate papers that the saved filters reject, use **Export → Export Rejected Articles…**.

@@ -18,7 +18,9 @@ To add a first subscription, open **File → New Feed → From URL…** in Zoter
 
 ## Try one rule without the wizard
 
-Open **Tools → RSSrch → Edit Rules…**, choose a subscription, then **2 Score → Add Concept**. Choose a word from an article title already in that subscription. For example, for a title containing *temperature*, name the concept *Water temperature*, choose **Strong (+4)** and set **Title → contains** to `temperature`. Click **Preview** at the bottom and open **Rule Details** on a matching article. The concept should contribute +4. Click **Save** to use it in the feed. See [[Relevance Scoring]] for scoring across multiple feeds.
+1. Open **Tools → RSSrch → Edit Rules…**, choose a subscription, and select **2 Score → Add Concept**.
+2. Pick a word from a title in that feed. For example, if a title contains *temperature*, name the concept *Water temperature*, choose **Strong (+4)** and set **Title → contains** to `temperature`.
+3. Click **Preview** and open **Rule Details** on the matching paper. Check that the concept contributes +4, then click **Save**. See [[Relevance Scoring]] to use concepts across feeds.
 
 ## Create a model with the wizard
 
@@ -30,6 +32,8 @@ Open **Tools → RSSrch → Edit Rules…**, choose a subscription, then **2 Sco
 
 ## Refine an existing model
 
-Reopen **Research Setup…** and choose **Back Up & Continue**. Export the package, use **Copy Prompt** and give the assistant the exported ZIP. Review its revised rules, paste them and choose **Validate**. **Replace & Recalculate** replaces your Global rules with the revised set. Check that the revision includes the concepts and Actions you want to retain. See [[Data and Backups]] for the rolling rule backups.
+1. Open **Research Setup…** and choose **Back Up & Continue**. See [[Data and Backups]] for the rule backups.
+2. Export the package. Use **Copy Prompt** and send the prompt and ZIP to the assistant.
+3. Paste the revised rules and choose **Validate**. Check that the revision includes the concepts and Actions you want to keep. Choose **Replace & Recalculate** to replace your Global rules.
 
 For a standalone package, choose **Tools → RSSrch → More → Export → Rule Setup Package…**. Live access through [[Assistant Access]] is optional. To review the performance of subscriptions using score history, use the separate [[Feed Performance|Feed Analysis Package]].

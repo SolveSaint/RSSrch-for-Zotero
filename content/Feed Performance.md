@@ -8,11 +8,15 @@ tags:
   - rssrch
 ---
 
-Select a feed or folder and use **Calculate Scores** in its dashboard. Use **Recalculate Scores** after changing your model or when you want a fresh calculation. The calculation covers the selected scope. **Total Score** adds the recorded scores for the current rules. **High-Scoring Articles** counts those at or above the threshold, **Hit Rate** is their percentage of scored articles, and **Max Score** is the highest individual score.
+Select a feed or folder and choose **Calculate Scores** in its dashboard. After changing the model, use **Recalculate Scores** to update that feed or folder.
+
+**Total Score** adds the scores recorded under the current rules. **High-Scoring Articles** counts papers that reach the threshold. **Hit Rate** is the percentage of scored papers that reach it. **Max Score** is the highest individual score.
 
 Open **Tools → RSSrch → Feed Performance…** to compare subscriptions over time. A paper’s [[Relevance Scoring|Relevance Score]] describes how it matches your model. Feed Performance summarizes the papers a subscription has produced.
 
-Set **High-score threshold** to the lowest score you consider a useful hit (default **8**). Changing it updates the ranking. Click a column heading to sort. Use **Recalculate Scores** in this window to refresh scores across subscriptions. For example, compare the number at or above the threshold with **Hit %** to see both volume and consistency. When no feed has any recorded scores yet, opening Feed Performance can initialize the history from stored items.
+Set **High-score threshold** to the lowest score you consider a useful match. The default is **8**. Changing the threshold updates the ranking. Click a column heading to sort.
+
+If no scores have been recorded, opening Feed Performance can start the history with articles already stored. Use **Recalculate Scores** in this window to update scores across subscriptions.
 
 ## Interpret a ranking
 
@@ -23,4 +27,6 @@ Set **High-score threshold** to the lowest score you consider a useful hit (defa
 
 ## Export for review
 
-Choose **Export for AI…** in Feed Performance, or **Tools → RSSrch → More → Export → Feed Analysis Package…**. RSSrch refreshes current scores before writing the ZIP. It includes the ranking, item-level history, rules, settings and an interpretation guide. Use it to review which subscriptions deliver papers useful to your research. Feed Performance leaves subscription decisions to you. For command-line rankings, history and recalculation, see [[Backend Commands#Compare feeds and recalculate scores|Feed Performance commands]].
+Choose **Export for AI…** in Feed Performance, or **Tools → RSSrch → More → Export → Feed Analysis Package…**. RSSrch refreshes the scores and saves a ZIP with the ranking, article history, rules, settings and a guide to interpreting the results.
+
+For command-line rankings, history and recalculation, see [[Backend Commands#Compare feeds and recalculate scores|Feed Performance commands]].

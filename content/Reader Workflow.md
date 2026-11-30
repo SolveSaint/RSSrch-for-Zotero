@@ -1,7 +1,7 @@
 ---
 updated: 2026-11-30
 title: Reader Workflow
-description: Review Zotero feed items with RSSrch effective metadata, rule highlights, relevance scores, read controls, research actions, and an integrated abstract-focused Reader.
+description: Read abstracts, check rule matches, mark articles read and save papers to Zotero collections.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/reader-workflow
 tags:
   - reader
@@ -34,12 +34,16 @@ Click the color swatch at the right end of the **Article** toolbar or on the Rea
 
 ## Read through an unread queue
 
-Press **U** to toggle [[Feeds Workspace and Filters#Unread Only|Unread Only]]. Use Up/Down to move through the papers, including after scrolling an abstract. Selecting an article yourself for three seconds marks it read, even with Zotero’s Item Info pane collapsed. Moving away sooner cancels the timer. **Mark Read** and **Mark Unread** take effect immediately, including for [[Feeds Workspace and Filters#Hide Duplicates|grouped copies]].
+Press **U** to toggle [[Feeds Workspace and Filters#Unread Only|Unread Only]]. Use the Up and Down arrow keys to move between papers, even after scrolling through an abstract.
+
+When you select an article and leave it selected for three seconds, RSSrch marks it read. This also works with the Item Info pane collapsed. Selecting another article sooner cancels the timer. **Mark Read** and **Mark Unread** take effect immediately and apply to [[Feeds Workspace and Filters#Hide Duplicates|grouped copies]] together.
 
 ## Save or file an article
 
-**Add to My Library** saves a regular Zotero item. To file it immediately, click the **Add to Collection** folder icon beside **Article**. Choose a recent collection or browse the hierarchy. An existing match can be filed directly. If several library copies match, choose which one to file. **Edit → Undo** removes the collection filing while keeping the saved paper. **Redo** restores the filing.
+Choose **Add to My Library** to save the paper. To file it in a collection, click the **Add to Collection** folder icon beside **Article**. Choose a recent collection or browse for one.
 
-With **Hide Library** enabled, a paper you save stays in the feed list until you leave that paper. Choose **Show in My Library** to open the saved item and check its attachments for a PDF. PDF availability depends on the publisher and what Zotero can retrieve.
+If the paper is already in My Library, you can file the existing item. If several items match, choose the copy to file. **Edit → Undo** removes it from the collection and keeps the library item. **Redo** puts it back in the collection.
+
+With **Hide Library** enabled, the paper you just saved stays visible while it is selected. Choose **Show in My Library** to open the saved item and check its attachments for a PDF. PDF availability depends on the publisher and what Zotero can retrieve.
 
 **Save Fallback Page Snapshots** is off by default. To keep a copy of the publisher’s web page when Zotero saves an item from its feed record, enable this option under **Settings → RSSrch → Article saving**.

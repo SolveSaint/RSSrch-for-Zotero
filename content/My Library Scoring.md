@@ -18,11 +18,13 @@ Enable **Settings → RSSrch → My Library → Score My Library items** to rank
 
 ![Scoring source menu for My Library](<assets/images/RSSrch 1.2.0 - My Library score sources.png>)
 
-With **Global Rules + My Library**, matching concepts from each contribute points. If you put the same concept in both models it can contribute twice. The configured article-type adjustment applies once. Feed-specific rules apply only to their feed. The My Library editor offers scoring only.
+With **Global Rules + My Library**, a concept defined in both models can contribute points twice. The article-type adjustment applies once. Feed-specific rules apply to their subscription.
 
 ## Read a score
 
-In My Library or a personal collection, click the **Score** column header to sort numerically. Use the column picker if the column is hidden. Pinned rows keep their priority. Unscored rows, including notes, follow scored papers in either direction. A score of zero is a calculated result. While RSSrch calculates or sorts scores, look for the activity spinner on the **My Library** tab, or in the toolbar when separate tabs are off.
+In My Library or a personal collection, click **Score** to sort by score. If the column is hidden, enable it in the column picker. While RSSrch calculates or sorts, the activity spinner appears on the **My Library** tab, or in the toolbar if separate tabs are off.
+
+Pinned rows keep their priority. Unscored items, including notes, follow scored papers in either sort order. A paper with a calculated score of zero sorts with the scored papers.
 
 Right-click a saved paper and choose **Score Breakdown** to see which concepts matched and how article type contributed.
 

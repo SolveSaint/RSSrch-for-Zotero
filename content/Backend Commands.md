@@ -6,11 +6,13 @@ tags:
   - rssrch
 ---
 
-Use the RSSrch backend from Windows Command Prompt or through an assistant with local command and file access. For connection setup, see [[Assistant Access]]. In **Settings → RSSrch → Assistant access**, **Copy Connection Instructions** gives an assistant the connection steps and command examples in one prompt.
+Run backend commands from Windows Command Prompt or through an assistant with local command and file access. [[Assistant Access#Connect the client|Connect the client]] covers setup. For an assistant, **Settings → RSSrch → Assistant access → Copy Connection Instructions** copies the connection steps and command examples.
 
-**Run the examples** from the folder that contains `assistant-tools`. [[Assistant Access#Connect the client|Connect the client]] explains how to extract it from the public plugin download. Keep Zotero open. For commands with `--request`, expand the request examples, save **one** JSON body as the named UTF-8 file, and substitute values from your own results. Use the exact numeric IDs, item keys, feed URLs, revisions, and cursors returned by the client.
+Keep Zotero open and run commands from the folder that contains `assistant-tools`. For a command with `--request`, expand its examples and save one JSON body as the named UTF-8 file. Replace sample IDs, item keys, feed URLs, revisions and cursors with the exact values from your results.
 
-**Read the result** in Command Prompt, or append `--out result.json` to write it to a new file. Choose a different filename from the request. The default local port is `23119`. Add `--port N` if Zotero uses another port.
+Read the result in Command Prompt or add `--out result.json` to write it to a new file. Use a different filename for the request and the result.
+
+The default local port is `23119`. Add `--port N` if Zotero uses a different port.
 
 ## Connect to Zotero
 
@@ -72,7 +74,11 @@ For a first read-only workflow, run `feeds`, run `query` with a subscription fro
 
 ### query
 
-Find articles already stored in Zotero. Choose all subscriptions, specific feeds, a folder, or a saved search. For unread articles, add `"readState": "unread"` to the feed request. Use `"scoreMode": "cached"` to read stored scores. A missing or stale score is different from a calculated zero. To limit results by when Zotero received them, add `"dateAdded": {"from": "2026-01-01T00:00:00Z"}` with your chosen date. Feed queries return the newest stored entries first. To filter by publication date, use a Zotero search condition or a saved search. The response supplies item keys and feed references. For feed results, pass `page.cursor` to `next` when present.
+Search articles already stored in Zotero across all subscriptions, specific feeds, a folder, or a saved search. Feed results list the newest stored entries first. Each result includes the item key and feed reference. If the response includes `page.cursor`, pass it to `next` for the following page.
+
+- For unread articles, add `"readState": "unread"`.
+- To read stored scores, use `"scoreMode": "cached"`. A calculated zero is a valid score. Check whether a score is missing or stale before using it to rank articles.
+- To filter by the date Zotero received an article, use `"dateAdded": {"from": "2026-01-01T00:00:00Z"}` with your chosen date. For publication dates, use a Zotero search condition or a saved search.
 
 To list **saved papers**, enable **Score My Library items** and **Read My Library scores**, then use the `myLibrary` scope. Add `collectionKey` for direct members of one collection. Results are ordered by item key. Repeat `query` with the same scope and the returned `nextAfterItemKey` as `afterItemKey` until it is null. See [[My Library Scoring]].
 
@@ -150,7 +156,9 @@ assistant-tools\assistant-client.bat next --cursor COPY_CURSOR
 
 ### get
 
-Read one feed article using its exact `feed` and `itemKey`. Set `content` to true to include its stored abstract or feed excerpt. Look in `tags.items` for tags currently on the item and their automatic or manual type. To look up a saved paper’s score, use its personal-library item key with the `myLibrary` scope and the library scoring permissions described above.
+For a feed article, supply its exact `feed` and `itemKey`. Set `content` to true to include the stored abstract or feed excerpt. `tags.items` lists each current tag and whether it is automatic or manual.
+
+For a saved paper’s score, use its personal-library item key, the `myLibrary` scope and the library scoring permissions described above.
 
 ```bat
 assistant-tools\assistant-client.bat get --request article.json
@@ -268,7 +276,11 @@ assistant-tools\assistant-client.bat save-batch-status --job COPY_JOB_ID
 
 ### pdf-recover
 
-Retry a missing PDF for an existing saved parent. Use the original feed article reference and the saved parent’s `libraryID` and `itemKey`. Verify its current DOI and exact title in Zotero. Give each newly requested attempt a fresh `requestID`. Generate one in Command Prompt with `powershell -NoProfile -Command "[guid]::NewGuid().ToString()"`. Use `pdf-recover-status` to check the outcome. If `queryFeatures.verifiedSourcePDFRecovery` is enabled, you can also supply an independently checked publisher PDF through `verifiedSource`. The packaged `assistant-tools/README.md` gives the required identity, checksum, size, and page-count fields.
+Retry a missing PDF for a paper already in My Library. Supply the original feed article reference and the saved item’s `libraryID` and `itemKey`. Verify the saved item’s current DOI and exact title in Zotero.
+
+Use a fresh `requestID` for each new attempt. To generate one in Command Prompt, run `powershell -NoProfile -Command "[guid]::NewGuid().ToString()"`. Check the result with `pdf-recover-status`.
+
+If `queryFeatures.verifiedSourcePDFRecovery` is enabled, you can supply an independently checked publisher PDF through `verifiedSource`. See `assistant-tools/README.md` for the required identity, checksum, size and page-count fields.
 
 ```bat
 assistant-tools\assistant-client.bat pdf-recover --request recovery.json
@@ -328,7 +340,9 @@ assistant-tools\assistant-client.bat rules-get --request scope.json
 
 ### rules-preview
 
-Compare proposed rule changes with the stored configuration. For shared article-type weights, use the `articleTypes` scope and supply the `weights`, `enabled`, or `titleFallback` values to change. Use the scope and revision from `rules-get`. Each supplied section replaces that section, so include every scoring concept you intend to keep when sending `changes.score`. Omitted sections retain their settings. Inspect the before-and-after values and keep the returned `previewID`. To test which articles match, use [[Preview and Rule Testing|Preview in Edit Rules]].
+Use the scope and revision from `rules-get` to preview a configuration change. Each section you supply replaces the stored section. For example, include every concept you want to keep in `changes.score`. Omitted sections keep their current settings. For shared article-type weights, use the `articleTypes` scope and supply the `weights`, `enabled`, or `titleFallback` values you want to change.
+
+Review the before-and-after values and keep the returned `previewID` for `rules-apply`. To test the effect on articles, use [[Preview and Rule Testing|Preview in Edit Rules]].
 
 ```bat
 assistant-tools\assistant-client.bat rules-preview --request rule-change.json
@@ -406,7 +420,9 @@ assistant-tools\assistant-client.bat feed-get --request feed.json
 
 ### feed-preview
 
-Preview an addition, edit, or removal. An addition needs a name and feed URL. An edit or removal needs the exact existing feed and its `baseRevision`. For edits, supply only the settings to change, such as the name, refresh interval in minutes, or read and unread item retention. The subscription URL is fixed after creation. Review the proposed result and `previewID`. For removal, check `storedItemCount` before deciding whether to proceed.
+For a new subscription, supply a name and feed URL. To edit or remove a subscription, supply its exact feed reference and `baseRevision`. For edits, send the settings you want to change, such as the name, refresh interval in minutes, or retention periods for read and unread items. The feed URL is fixed after creation.
+
+Review the proposed change and keep its `previewID`. Before removing a subscription, check `storedItemCount` to see how many feed articles would be deleted.
 
 ```bat
 assistant-tools\assistant-client.bat feed-preview --request feed-change.json

@@ -18,6 +18,10 @@ tags:
 
 ## Upgrading and first use
 
-To update RSSrch, repeat the installation steps with the new `.xpi` file. RSSrch retains your rules, folder organization and settings. On a large library, individual views may take time to prepare counts or scores. You can open the workspace and use it as data becomes available. There is no required initialization scan.
+To update RSSrch, install the new `.xpi` using the steps above. Your rules, feed folders and settings carry over.
 
-You can add Zotero subscriptions before or after setup. To give Feeds its own tab, enable **Settings → RSSrch → Appearance → Feeds in Separate Tab**. Continue with [[First Steps]]. To reopen this guide from Zotero, click **Instructions** at the top of **Settings → RSSrch** or beside **Support RSSrch** on the Reader home panel. For the optional command-line client, see [[Assistant Access#Connect the client|Connect the client]].
+In a large library, you can use a view while RSSrch prepares its counts or scores.
+
+You can add subscriptions before or after setup. To give Feeds its own tab, enable **Settings → RSSrch → Appearance → Feeds in Separate Tab**. Continue with [[First Steps]].
+
+To reopen this guide, click **Instructions** in RSSrch settings or beside **Support RSSrch** on the Reader home panel. For the optional command-line client, see [[Assistant Access#Connect the client|Connect the client]].

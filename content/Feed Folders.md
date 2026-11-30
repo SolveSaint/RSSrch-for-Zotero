@@ -16,18 +16,22 @@ Select a folder in **Feeds** to see articles from its subscriptions and subfolde
 
 | Task | In the Feeds sidebar |
 | --- | --- |
-| Create a top-level folder | Right-click **Feeds → Add folder…** and enter a name. |
+| Create a top-level folder | Right-click **Feeds**, choose **Add folder…** and enter a name. |
 | Create a subfolder | Right-click its parent and choose **New Subfolder…**. Folders support up to 16 levels. |
 | File subscriptions | Drag one or several subscriptions onto a folder. To create a new folder from a selection, right-click the selected subscriptions and choose **Add to folder…**. |
 | Move or unfile | Drag a feed or folder to its new parent. Right-click a filed subscription and choose **Remove from folder** to return it to the Feeds root. |
-| Rename or delete | Right-click the folder. **Delete Folder…** promotes its direct feeds and subfolders one level. The subscriptions and stored articles remain in Zotero. |
+| Rename or delete | Right-click the folder. **Delete Folder…** moves its feeds and subfolders up one level. The subscriptions and stored articles remain in Zotero. |
 
-**Settings → RSSrch → Feed Folders → Group Unfiled Feeds** groups providers with at least two unfiled subscriptions. A lone subscription stays at the root, and feeds already in folders keep their locations. To transfer an existing hierarchy, see [[OPML Import and Export]].
+Under **Settings → RSSrch → Feed Folders**, choose **Group Unfiled Feeds** to group subscriptions by provider. A provider needs at least two unfiled subscriptions to form a group. Single subscriptions stay at the root, and feeds already filed stay in their folders.
+
+To transfer your folder structure, see [[OPML Import and Export]].
 
 ## Processing, refresh and counts
 
-Use **RSSrch Processing** in the dashboard or right-click menu. **On** and **Off** explicitly set processing for a feed or folder. **Inherit** follows the nearest parent with an explicit setting and defaults to on. A feed can override its folder. To pause RSSrch rules, scoring and Actions for one folder, choose **Off** there and leave its feeds on **Inherit**. Zotero continues fetching subscriptions on its own schedule.
+Use **RSSrch Processing** in the dashboard or right-click menu. Choose **On** or **Off** to set processing for a feed or folder. **Inherit** uses the nearest parent’s explicit setting. If no parent has one, processing is on by default.
 
-Right-click a folder and choose **Refresh Feeds** to fetch its subscriptions and descendants. **Calculate Scores** in the dashboard calculates score metrics for stored articles in that scope. See [[Feed Refresh and Access]] and [[Feed Performance]].
+To pause rules, scoring and Actions for a folder, set it to **Off** and leave its feeds on **Inherit**. Feeds with an explicit setting keep that setting. Zotero continues fetching subscriptions on its usual schedule.
+
+Right-click a folder and choose **Refresh Feeds** to fetch new articles from its subscriptions and subfolders. Use **Calculate Scores** in the dashboard to update score metrics for articles already stored. See [[Feed Refresh and Access]] and [[Feed Performance]].
 
 Sidebar counts follow visibility, unread mode and duplicate hiding. If two children contain the same eligible paper, the parent may count it once. See [[Feeds Workspace and Filters]].

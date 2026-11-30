@@ -27,7 +27,9 @@ Select **Feeds** for all subscriptions, a subscription for one source, or an RSS
 | **Show Library** | All articles that pass the other active filters |
 | **Only Library** | Articles that match a saved library item |
 
-RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded saves and exact normalized titles. Group-library items, notes, attachments and trashed papers do not establish membership. To see matches at a glance, choose **Show Library** and enable **Library** in the article list’s column picker. A matching row displays **In My Library**. In the Reader, **Show in My Library** opens the saved paper. With **Hide Library** selected, a paper you just saved stays visible until you move away.
+RSSrch looks for matches in your personal library using identifiers such as DOI, PMID and arXiv ID, article URLs, recorded saves and normalized titles that match exactly. It skips group-library items, notes, attachments and items in the trash.
+
+To mark matches in the list, choose **Show Library** and enable **Library** in the column picker. Matched rows display **In My Library**. Choose **Show in My Library** in the Reader to open the saved paper. With **Hide Library** selected, a newly saved paper stays visible until you leave it.
 
 **Settings → RSSrch → Feed View → Apply Filters** is on by default and controls whether Include and Exclude rules hide rejected articles. Turn it off to include rejected articles alongside the qualifying ones. The other visibility filters still apply.
 
@@ -39,7 +41,7 @@ RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded
 
 RSSrch groups articles by shared identifiers such as a DOI, feed identifier, or canonical article URL. A shared DOI can group entries from the same feed even when their titles differ. Titles can also match after RSSrch normalizes case, spacing, typographic hyphens, and trailing sentence punctuation.
 
-Among eligible copies in the selected source, RSSrch favors the selected copy, then an unread copy. If the displayed copy is removed, another eligible copy can take its place. Open the [[Reader Workflow|Reader]] to see the represented sources when available.
+RSSrch keeps the selected copy visible when it qualifies. Otherwise it favors an unread copy. If the displayed copy is removed, another qualifying copy can take its place. Open the [[Reader Workflow|Reader]] to see which feeds supplied the copies when that information is available.
 
 Hiding duplicates preserves the underlying records and their read states. A group counts as unread while any represented copy is unread. **Mark Read** and **Mark Unread** apply to all represented copies together.
 
@@ -49,6 +51,8 @@ Press **U** in the feed list or Reader to toggle **Unread Only**. During a visit
 
 ## Why the count can differ from the rows on screen
 
-With **Unread Only** off, the number beside a feed or folder counts all articles that pass its rules, duplicate and library filters. With **Unread Only** on, it counts only qualifying unread articles. Newly stored articles can appear in the count while RSSrch is still fetching their details. Temporary tag selections and searches narrow the list without changing the sidebar count. An ellipsis means the count is being prepared or is unavailable.
+With **Unread Only** off, the sidebar counts all articles that pass the rules, duplicate and library filters. With **Unread Only** on, it counts qualifying unread articles. Temporary searches and tag selections narrow the list without changing the count.
+
+New articles can count before RSSrch finishes fetching their details. An ellipsis means the count is still being calculated or is unavailable.
 
 A parent folder counts eligible articles across all descendants. If two child feeds carry the same paper, each child can count it while the parent counts it once. See [[Feed Folders]] and [[Saved Feed Searches]].

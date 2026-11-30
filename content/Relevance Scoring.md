@@ -1,7 +1,7 @@
 ---
 updated: 2026-11-30
 title: Relevance Scoring
-description: Rank admitted feed items using weighted research concepts, Global and feed-specific scoring rules, and automatic article-type scoring.
+description: Rank feed articles by matching research concepts and adjusting scores by article type.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/relevance-scoring
 tags:
   - relevance
@@ -25,11 +25,15 @@ A concept defined in both Global Rules and a subscription can contribute twice. 
 
 ![Title-matching concepts and their assigned weights](<assets/images/RSSrch 1.2.0 - Scoring concepts.png>)
 
-Give stronger signals more points. Use a negative weight to lower an article’s priority. Use **Find concept or term…**, **Expand all** and **Collapse all** to navigate a larger model.
+Give stronger matches more points. Use a negative weight to lower an article’s priority.
+
+In a large model, use **Find concept or term…**, **Expand all** and **Collapse all** to navigate the concepts.
 
 ## Article-type weights
 
-Open **Edit Rules… → More → Article Type Scores…** to change the weights, enable or disable the adjustment, or change title fallback. RSSrch checks the structured **Section / Article Type** first. An unrecognized structured value stays neutral. When that field is empty, title fallback can classify a paper from its title.
+Open **Edit Rules… → More → Article Type Scores…** to adjust weights, turn article-type scoring on or off, or choose whether to use the title when the article type is missing.
+
+RSSrch checks **Section / Article Type** first. An unrecognized value adds no points. If the field is empty and title fallback is enabled, RSSrch can use the title to classify the paper.
 
 | Default points | Article types |
 | ---: | --- |
@@ -41,7 +45,9 @@ Open **Edit Rules… → More → Article Type Scores…** to change the weights
 
 ## Read the result
 
-The Score column defaults to visible in feeds with applicable scoring rules. Open the column picker at the right end of the headers to show **Score**. Click **Score** to sort numerically and click again to reverse the order. When you reopen Feeds with Score sorting selected, cached scores appear first and the order updates as missing scores become available. Open **Score Breakdown** in the [[Reader Workflow|Reader]] to see which concepts matched and how much each contributed. A details update can change a score when it adds evidence such as a title or abstract.
+Feeds with scoring rules show the **Score** column by default. If it is hidden, enable **Score** in the column picker at the right end of the headers. Click **Score** to sort and click again to reverse the order.
+
+When you reopen Feeds with this sort selected, RSSrch uses cached scores first and updates the order as missing scores become available. A new title or abstract can also change a score. Open **Score Breakdown** in the [[Reader Workflow|Reader]] to check which concepts contributed.
 
 ![Feed articles sorted by Score, highest first](<assets/images/RSSrch - Item List - Score Column Example.png>)
 

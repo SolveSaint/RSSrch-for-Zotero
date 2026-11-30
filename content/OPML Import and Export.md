@@ -12,6 +12,10 @@ Use OPML to move a list of subscriptions and its folder hierarchy to another ins
 
 ## Import a hierarchy
 
-Use Zotero’s **File → New Feed → From OPML…** command and select the OPML file with RSSrch enabled. Zotero creates or recognizes the subscriptions. RSSrch observes that import and maps the OPML outlines into [[Feed Folders]]. Expand **Feeds** and check the destination folders. RSSrch reuses matching folders under the same parent and files subscriptions it can match by URL. Reimporting can move an existing subscription to the folder specified in the OPML.
+With RSSrch enabled, choose **File → New Feed → From OPML…** in Zotero and select the file. Zotero adds new subscriptions and recognizes existing ones. RSSrch uses the OPML structure to organize them into [[Feed Folders]].
 
-OPML carries folder names, feed names and subscription addresses. After importing on another computer, use Zotero to refresh the feeds and retrieve available articles. For a research model use the rule export in [[Rule Manager]]. To transfer named search criteria, use the JSON commands in [[Saved Feed Searches]].
+Expand **Feeds** to check the result. RSSrch reuses matching folders under the same parent and places subscriptions by URL. Importing again can move an existing subscription to the folder named in the file.
+
+OPML includes folder names, feed names and subscription addresses. After importing on another computer, refresh the feeds in Zotero to retrieve available articles.
+
+To transfer a research model, use the rule export in [[Rule Manager]]. To transfer saved search criteria, use the JSON export in [[Saved Feed Searches]].

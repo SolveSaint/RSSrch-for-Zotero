@@ -8,7 +8,9 @@ tags:
   - rssrch
 ---
 
-Right-click one subscription and choose **Refresh Feed**, or select several subscriptions and choose **Refresh Feeds**. On a folder, **Refresh Feeds** includes its nested folders. If one subscription fails, RSSrch identifies it and continues with the others. Zotero controls ordinary scheduling and retention. If a refresh fails, Zotero keeps the stored articles and their read states through that failed attempt. After a successful refresh, the subscription’s retention settings apply again.
+Right-click a subscription and choose **Refresh Feed**. For several subscriptions, select them and choose **Refresh Feeds**. Refreshing a folder includes its subfolders.
+
+If a refresh fails, RSSrch identifies the affected subscription and continues with the others. Zotero keeps that subscription’s stored articles and read states. After a successful refresh, its usual retention settings apply. Zotero manages scheduled refreshes.
 
 ## When a publisher requests human verification
 
@@ -16,6 +18,8 @@ Right-click one subscription and choose **Refresh Feed**, or select several subs
 2. Complete the publisher’s check in the Zotero window. Click **Refresh Feed** above the page.
 3. RSSrch checks for valid RSS or Atom and refreshes that subscription. If an article from the same publisher still lacks details, right-click it and choose **Fetch Article Details**.
 
-Closing the window before clicking **Refresh Feed** cancels verification. Other feeds and article metadata requests can reuse a verified session on the same HTTPS origin. For an older HTTP subscription, RSSrch tries its HTTPS equivalent and retains the stored address. The publisher must support HTTPS there.
+Click **Refresh Feed** before closing the window to finish verification. Other feeds and article lookups can reuse that session on the same HTTPS origin. Zotero discards the session when you exit Zotero or disable RSSrch. The session can also expire.
 
-A session can expire, and Zotero discards it on exit or when RSSrch is disabled. Some publishers still reject the embedded browser. For supported Europe PMC search feeds, a confirmed challenge can trigger a public API fallback covering the first 25 search results. It preserves the subscription and existing articles.
+For an older HTTP subscription, RSSrch tries the HTTPS address and keeps the original subscription URL. The publisher must support HTTPS at that address.
+
+Some publishers reject the embedded browser. For supported Europe PMC search feeds, RSSrch can use the public API after a confirmed challenge. This fallback covers the first 25 search results and preserves the subscription and existing articles.

@@ -1,7 +1,7 @@
 ---
 updated: 2026-11-30
 title: Feed Subjects and Tags
-description: Understand how RSSrch uses Zotero automatic tags, manual tags, feed subjects, enrichment-derived subjects, and folder-scoped tag browsing.
+description: Browse feed subjects and use publisher keywords or manual tags in your rules.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/feed-subjects-and-tags
 tags:
   - feed-subjects
@@ -24,7 +24,7 @@ RSSrch uses Zotero tags in filtering, scoring and Actions. Choose the field acco
 
 Select a subscription and use Zotero’s Tag Selector to narrow the list. Select an [[Feed Folders|RSSrch folder]] to browse tags from the folder and its descendants. Select **Feeds** to browse across subscriptions. A tag selection changes the article list while the sidebar count continues to describe the source.
 
-In **Edit Rules…**, choose **Feed Subjects** to match publisher classifications or **Manual Tags** to match an intentional workflow tag. For example, an Include condition on **Feed Subjects** alone can miss a paper from an untagged feed. To accept evidence from either the subjects or the abstract, put those in separate conditions and choose **Any condition matches**.
+In **Edit Rules…**, choose **Feed Subjects** for publisher classifications or **Manual Tags** for tags added by a person or an Action. To include papers from feeds without subject tags, add a separate **Abstract** condition and choose **Any condition matches** so either the subject or the abstract can qualify the paper.
 
 ## How subjects are kept current
 
@@ -32,4 +32,6 @@ In Zotero’s **Settings → General**, enable **Automatically tag items with ke
 
 RSSrch removes placeholder subjects and decorative formatting. Unambiguous case variants and common pairs such as *neuron* and *neurons* can share one automatic tag. An idle cleanup applies these rules to existing automatic feed tags and remembers its progress across restarts.
 
-For missing subjects across feeds, enable **Settings → RSSrch → Article Details → Automatically Fetch Feed Article Details** and choose **Tools → RSSrch → More → Advanced → Repair Subject Tags…**. Review and confirm the operation. It checks existing automatic tags, uses cached subjects where possible, and gives eligible untagged articles a bounded publisher or DOI lookup. For just one paper, right-click it and choose **Fetch Article Details**.
+To repair missing subjects across feeds, enable **Settings → RSSrch → Article Details → Automatically Fetch Feed Article Details**. Choose **Tools → RSSrch → More → Advanced → Repair Subject Tags…**, review the operation and confirm. RSSrch checks automatic tags and reuses cached subjects where possible. For eligible articles that still have no tags, it can make a limited lookup by publisher or DOI.
+
+For one paper, right-click it and choose **Fetch Article Details**.

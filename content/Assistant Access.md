@@ -1,6 +1,6 @@
 ---
 title: Assistant Access
-updated: 11/30/2026 3:31 PM
+updated: 11/30/2026 4:12 PM
 description: Connect a local assistant to Zotero, choose permissions, and check results from the RSSrch client.
 tags:
   - assistant
@@ -11,11 +11,12 @@ An exported [[First Steps|setup package]] gives an assistant a snapshot to revie
 
 ## Connect the client
 
-1. Get the client from the public `.xpi` on the [RSSrch download page](https://github.com/SolveSaint/RSSrch-for-Zotero/releases/latest). On Windows, make a **copy** of the downloaded `.xpi`, change the copy’s extension to `.zip`, and open the ZIP. Extract the `assistant-tools` folder. In the destination folder, check for `assistant-tools\assistant-client.bat` and `assistant-tools\assistant-client.js`. If you already have both files in an RSSrch source folder, use that folder.
-2. In **Settings → Advanced**, enable **Allow other applications on this computer to communicate with Zotero**.
-3. Open **Settings → RSSrch → Assistant access**. Enable **Read RSSrch Data**, then select the additional permissions needed for your task.
-4. To use an assistant, click **Copy Connection Instructions**, paste the text into a local assistant session, and specify the task and scope. To run the client yourself, open Command Prompt in the folder that contains `assistant-tools`.
-5. Run `capabilities` to check the enabled permissions. If `debugLogging` is true, turn off Zotero debug logging before authorization or data requests. Run `authorize` when the client needs access, then answer the prompt in Zotero.
+1. Download the public `.xpi` from the [RSSrch download page](https://github.com/SolveSaint/RSSrch-for-Zotero/releases/latest). Make a copy, change the copy’s extension to `.zip`, and open the ZIP. Extract the `assistant-tools` folder.
+2. In the destination folder, check for `assistant-tools\assistant-client.bat` and `assistant-tools\assistant-client.js`. If you already have both files in an RSSrch source folder, you can use that folder instead.
+3. In Zotero, open **Settings → Advanced** and enable **Allow other applications on this computer to communicate with Zotero**.
+4. Open **Settings → RSSrch → Assistant access**. Enable **Read RSSrch Data** and any additional permissions your task requires.
+To use an assistant, click **Copy Connection Instructions**, paste the text into a local assistant session, and describe the task.
+To run the client yourself, open Command Prompt in the folder that contains `assistant-tools`. Run `capabilities` to check permissions. If `debugLogging` is true, turn off Zotero debug logging before requesting authorization or data. When the client needs authorization, run `authorize` and answer the prompt in Zotero.
 
 ```bat
 assistant-tools\assistant-client.bat capabilities
