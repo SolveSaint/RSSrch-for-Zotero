@@ -35,7 +35,7 @@ RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded
 
 ## Hide Duplicates
 
-**Settings → RSSrch → Feed View → Hide Duplicates** shows one row per group in a subscription, folder, or the Feeds root. It starts on. Turn it off to see every copy that passes the current filters. Use **Show Library** alongside it to include papers already saved in My Library.
+**Hide Duplicates** is on by default under **Settings → RSSrch → Feed View**. It shows one row per group in a subscription, folder, or the Feeds root. Turn it off to see every copy that passes the current filters. Use **Show Library** alongside it to include papers already saved in My Library.
 
 RSSrch groups articles by shared identifiers such as a DOI, feed identifier, or canonical article URL. A shared DOI can group entries from the same feed even when their titles differ. Titles can also match after RSSrch normalizes case, spacing, typographic hyphens, and trailing sentence punctuation.
 
