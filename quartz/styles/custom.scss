@@ -1,5 +1,25 @@
 @use "./variables.scss" as *;
 
+.page-title > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 1.55rem;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1em;
+    height: 1em;
+    background: url("./static/rssrch-96.png") center / contain no-repeat;
+  }
+
+  @media all and ($mobile) {
+    font-size: clamp(1rem, 5vw, 1.75rem);
+  }
+}
+
 .lightbox-trigger {
   display: inline-block;
   max-width: 100%;
