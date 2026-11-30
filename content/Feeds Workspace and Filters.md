@@ -24,7 +24,7 @@ Select **Feeds** for all subscriptions, a subscription for one source, or an RSS
 
 RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded saves and exact normalized titles. Group-library items, notes, attachments and trashed papers do not establish membership. When an article matches, the Reader offers **Show in My Library**. With **Hide Library** selected, a paper you just saved stays visible until you move away.
 
-**Settings → RSSrch → Feed View → Apply Filters** controls whether Include and Exclude rules hide rejected articles. Turn it off to inspect the original feed alongside its scores. **Hide Duplicates** controls which copies appear. Press **U** in the feed list or Reader for **Unread Only**. Reviewed articles stay visible for the rest of that visit. Refresh or reopen the source to start again with unread articles.
+**Settings → RSSrch → Feed View → Apply Filters** controls whether Include and Exclude rules hide rejected articles. Turn it off to include rejected articles alongside the qualifying ones. The other visibility filters still apply. **Hide Duplicates** controls which copies appear. Press **U** in the feed list or Reader for **Unread Only**. Reviewed articles stay visible for the rest of that visit. Refresh, reopen the source, or change the search or filter to start a fresh unread list.
 
 ![Feed View settings showing Hide Duplicates, Apply Filters and the separate Group Unfiled Feeds command](<assets/images/RSSrch 1.2.0 - Feed view settings.png>)
 

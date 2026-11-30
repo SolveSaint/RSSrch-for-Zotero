@@ -14,6 +14,8 @@ tags:
 
 Choose **Tools → RSSrch → Research Setup…**. On first use the wizard guides you through setting up Global Rules. When a model already exists, the same command opens **Update Research Rules**. To create rules manually, open [[Rule Manager|Edit Rules]] instead. Global Rules are available even before you subscribe to a feed.
 
+To add a first subscription, open **File → New Feed → From URL…** in Zotero and enter the RSS or Atom address. For a list of subscriptions, see [[OPML Import and Export]].
+
 ## Create a model with the wizard
 
 1. Choose **Get Started** and review your feeds and folders. You can return to the wizard later.

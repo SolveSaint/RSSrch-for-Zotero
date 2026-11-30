@@ -8,7 +8,7 @@ tags:
   - rssrch
 ---
 
-Under **Settings → RSSrch → Feed View**, **Hide Duplicates** is on by default. It applies to individual subscriptions, the Feeds root and RSSrch folders. To inspect every eligible copy, turn it off and select the same source again if needed.
+Under **Settings → RSSrch → Feed View**, **Hide Duplicates** is on by default. It applies to individual subscriptions, the Feeds root and RSSrch folders. To inspect every eligible copy, turn it off.
 
 RSSrch recognizes shared identifiers such as a DOI, feed identifier or canonical article URL. Exact normalized titles can also group copies. Case, extra spaces, typographic hyphens and trailing sentence punctuation can differ. Two entries in the same feed can share a DOI even when the titles differ.
 
@@ -18,6 +18,6 @@ RSSrch groups eligible copies within the selected source and favors the selected
 
 Inspect the article in the [[Reader Workflow|Reader]] to see the represented sources where available. A group is effectively unread while a represented copy remains unread. Using **Mark Read** or **Mark Unread** on the group changes the represented copies together. Simply enabling duplicate hiding leaves all underlying Zotero records and read states intact.
 
-## Two similar-looking filters
+## Feed copies and library matches
 
 Use **Show Library** if you want to keep articles you have already saved in view. Use **Hide Duplicates** if you want to see one row for multiple feed copies. Both settings can apply at once. For an unexpected sidebar total, see [[Feeds Workspace and Filters]].

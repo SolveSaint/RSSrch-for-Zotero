@@ -12,6 +12,8 @@ Select a feed or folder and use **Calculate Scores** in its dashboard. Use **Rec
 
 Open **Tools → RSSrch → Feed Performance…** to compare subscriptions over time. A paper’s [[Relevance Scoring|Relevance Score]] describes how it matches your model. Feed Performance summarizes the papers a subscription has produced.
 
+Set **High-score threshold** to the score that counts as a useful hit, then click a column heading to sort. For example, compare the number at or above the threshold with **Hit %** to see both volume and consistency. When no feed has any recorded scores yet, opening Feed Performance can initialize the history from stored items.
+
 ## Interpret a ranking
 
 - **Yield and precision.** Look at both the number of high-scoring papers and their share of the feed. A broad journal can deliver more valuable papers than a narrow feed even if its median score is lower.
@@ -21,4 +23,4 @@ Open **Tools → RSSrch → Feed Performance…** to compare subscriptions over 
 
 ## Export for review
 
-Choose **Tools → RSSrch → More → Export → Feed Analysis Package…**. The ZIP includes the ranking, item-level history, rules, settings and interpretation guide. Use it to review which subscriptions deliver papers useful to your research. Feed Performance leaves subscription decisions to you. For ranking and history through the local client, see [[Assistant Access]].
+Choose **Export for AI…** in Feed Performance, or **Tools → RSSrch → More → Export → Feed Analysis Package…**. The ZIP includes the ranking, item-level history, rules, settings and interpretation guide. Use it to review which subscriptions deliver papers useful to your research. Feed Performance leaves subscription decisions to you. For ranking and history through the local client, see [[Assistant Access]].

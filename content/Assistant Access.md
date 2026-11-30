@@ -11,10 +11,10 @@ An exported [[First Steps|setup package]] gives an assistant a snapshot to revie
 
 ## Connect the client
 
-1. Enable Zotero’s local API under **Settings → Advanced**.
+1. In **Settings → Advanced**, enable **Allow other applications on this computer to communicate with Zotero**.
 2. Open **Settings → RSSrch → Assistant access**. Enable **Read RSSrch Data**, then select the additional permissions needed for your task.
 3. Click **Copy Connection Instructions** in that section. Give those instructions to an assistant with local command and file access, or use the BAT client yourself.
-4. From Command Prompt in the extracted release folder, run the following commands. Answer the authorization prompt in Zotero, then check that the returned capabilities include the requested operation.
+4. From Command Prompt in the extracted release folder, run `capabilities` to check the installed version and enabled permissions. Run `authorize` if a current grant is needed, with Zotero debug logging off. Answer the prompt in Zotero.
 
 ```bat
 assistant-tools\assistant-client.bat capabilities
@@ -29,8 +29,8 @@ assistant-tools\assistant-client.bat authorize
 | --- | --- |
 | **Read RSSrch Data** | List feeds, folders and searches, read stored articles, and inspect feed rankings and history. |
 | **Read My Library scores** | Read a saved paper’s score, identifiers, title and DOI. Also enable **Score My Library items**. |
-| **Update Article Details** | Queue metadata and automatic tag updates for specific feed articles. |
-| **Save to My Library** | Save selected articles, optionally file them in a collection, and request PDF recovery. |
+| **Update Article Details** | Queue metadata and automatic tag updates for selected feed articles. Also enable **Automatically Fetch Feed Article Details**. |
+| **Save to My Library** | List destination collections, save articles individually or in batches of up to 200, and retry a missing PDF. |
 | **Recalculate Scores** | Recalculate stored scores for chosen feeds. |
 | **Edit Rules & Scoring** | Preview and apply Global or per-feed rule changes, including Actions. |
 | **Manage Subscriptions** | Preview and apply additions, edits or removals. Removing a subscription deletes its stored feed items. |

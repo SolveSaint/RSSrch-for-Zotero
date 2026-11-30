@@ -1,6 +1,6 @@
 ---
 created: 2026-08-24
-updated: 2026-11-30
+updated: 11/30/2026 10:44 AM
 title: RSSrch for Zotero
 description: How to use RSSrch to organize Zotero feeds, filter and score articles, and review papers for My Library.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/
@@ -54,4 +54,4 @@ Open **Tools → RSSrch → Edit Rules…** and pick a scope. For a feed, **1 Fi
 - [[Assistant Access]] — connect a local assistant to the running profile and choose what it can read or change.
 - [[Data and Backups]] — locate local data and keep a copy of your research rules.
 
-**Development note for 1.2.1.** The development build restores cached feed articles in their saved Score order and fills missing scores in the background. The installation guide and interface screenshots above use the public 1.2.0 release.
+**Development note for 1.2.1.** The development build restores saved Score order while missing scores load. Saving a feed article also keeps unrelated rows in place when their visibility and order stay the same.
