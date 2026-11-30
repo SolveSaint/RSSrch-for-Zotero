@@ -74,7 +74,7 @@ For a first read-only workflow, run `feeds`, run `query` with a subscription fro
 
 ### query
 
-Find articles already stored in Zotero. Choose all subscriptions, specific feeds, a folder, or a saved search. The response supplies item keys and feed references. For feed results, pass `page.cursor` to `next` when present.
+Find articles already stored in Zotero. Choose all subscriptions, specific feeds, a folder, or a saved search. For unread articles, add `"readState": "unread"` to the feed request. Use `"scoreMode": "cached"` to read stored scores. The response supplies item keys and feed references. For feed results, pass `page.cursor` to `next` when present.
 
 To list **saved papers**, enable **Score My Library items** and **Read My Library scores**, then use the `myLibrary` scope. Add `collectionKey` for direct members of one collection. Results are ordered by item key. Repeat `query` with the same scope and the returned `nextAfterItemKey` as `afterItemKey` until it is null. See [[My Library Scoring]].
 
@@ -178,7 +178,7 @@ assistant-tools\assistant-client.bat get --request article.json
 
 ### enrich
 
-Queue [[Metadata Enrichment|article detail updates]] for 1–20 distinct feed items. Enable **Update Article Details** and **Automatically Fetch Feed Article Details**. Check each receipt for `queued`, `already-queued`, or `not-queued`. Use `get` until `item.enrichmentQueue` is `idle`, then inspect `item.enrichment.status`, `fetchedAt`, and the returned tags. A source can return `no-data`.
+Queue [[Metadata Enrichment|article detail updates]] for 1–20 distinct feed items. Enable **Update Article Details** and **Automatically Fetch Feed Article Details**. Check each receipt for `queued`, `already-queued`, or `not-queued`. Use `get` until `item.enrichmentQueue` is `idle`, then inspect `item.enrichment.status`, `item.enrichment.fetchedAt`, and the returned tags. A source can return `no-data`.
 
 ```bat
 assistant-tools\assistant-client.bat enrich --request selected-items.json
@@ -270,7 +270,7 @@ assistant-tools\assistant-client.bat save-batch-status --job COPY_JOB_ID
 
 ### pdf-recover
 
-Retry a missing PDF for an existing saved parent. Use the original feed article reference and the saved parent’s `libraryID` and `itemKey`. Verify its current DOI and exact title in Zotero. Give each newly requested attempt a fresh `requestID`. Generate one in Command Prompt with `powershell -NoProfile -Command "[guid]::NewGuid().ToString()"`. Use `pdf-recover-status` to check the outcome.
+Retry a missing PDF for an existing saved parent. Use the original feed article reference and the saved parent’s `libraryID` and `itemKey`. Verify its current DOI and exact title in Zotero. Give each newly requested attempt a fresh `requestID`. Generate one in Command Prompt with `powershell -NoProfile -Command "[guid]::NewGuid().ToString()"`. Use `pdf-recover-status` to check the outcome. If `queryFeatures.verifiedSourcePDFRecovery` is enabled, an independently reviewed publisher PDF can also be supplied through `verifiedSource`. The packaged `assistant-tools/README.md` gives the required identity, checksum, size, and page-count fields.
 
 ```bat
 assistant-tools\assistant-client.bat pdf-recover --request recovery.json
@@ -302,11 +302,11 @@ assistant-tools\assistant-client.bat pdf-recover-status --job COPY_JOB_ID
 
 ## Inspect and change rules
 
-Target **Global Rules** or one exact subscription. Reading a rule set or its history uses **Read RSSrch Data**. Previewing and applying edits also require **Edit Rules & Scoring**.
+Choose Global Rules, one exact subscription, or the shared article-type weights. Reading a rule set or its history uses **Read RSSrch Data**. Previewing and applying edits also require **Edit Rules & Scoring**.
 
 ### rules-get
 
-Read the stored filtering rules, scoring concepts, and Actions for the chosen scope. Keep the complete rule document and copy its `revision` into `baseRevision` when preparing a change.
+Read the stored filtering rules, scoring concepts, and Actions for the chosen scope. To inspect shared article-type weights, use `{"scope":{"kind":"articleTypes"}}`. Keep the complete rule document and copy its `revision` into `baseRevision` when preparing a change.
 
 ```bat
 assistant-tools\assistant-client.bat rules-get --request scope.json
@@ -330,7 +330,7 @@ assistant-tools\assistant-client.bat rules-get --request scope.json
 
 ### rules-preview
 
-Compare proposed rule changes with the stored configuration. Use the scope and revision from `rules-get`. Each supplied section replaces that section, so include every scoring concept you intend to keep when sending `changes.score`. Omitted sections retain their settings. Inspect the before-and-after values and keep the returned `previewID`. To test which articles match, use [[Preview and Rule Testing|Preview in Edit Rules]].
+Compare proposed rule changes with the stored configuration. For shared article-type weights, use the `articleTypes` scope and supply the `weights`, `enabled`, or `titleFallback` values to change. Use the scope and revision from `rules-get`. Each supplied section replaces that section, so include every scoring concept you intend to keep when sending `changes.score`. Omitted sections retain their settings. Inspect the before-and-after values and keep the returned `previewID`. To test which articles match, use [[Preview and Rule Testing|Preview in Edit Rules]].
 
 ```bat
 assistant-tools\assistant-client.bat rules-preview --request rule-change.json
@@ -408,7 +408,7 @@ assistant-tools\assistant-client.bat feed-get --request feed.json
 
 ### feed-preview
 
-Preview an addition, edit, or removal. An addition needs a name and feed URL. An edit or removal needs the exact existing feed and its `baseRevision`. For edits, supply only the settings to change, such as the name or refresh interval in minutes. Review the proposed result and `previewID`. For removal, check `storedItemCount` before deciding whether to proceed.
+Preview an addition, edit, or removal. An addition needs a name and feed URL. An edit or removal needs the exact existing feed and its `baseRevision`. For edits, supply only the settings to change, such as the name, refresh interval in minutes, or read and unread item retention. The subscription URL is fixed after creation. Review the proposed result and `previewID`. For removal, check `storedItemCount` before deciding whether to proceed.
 
 ```bat
 assistant-tools\assistant-client.bat feed-preview --request feed-change.json

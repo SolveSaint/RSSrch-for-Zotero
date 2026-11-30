@@ -23,4 +23,4 @@ Set **High-score threshold** to the score that counts as a useful hit, then clic
 
 ## Export for review
 
-Choose **Export for AI…** in Feed Performance, or **Tools → RSSrch → More → Export → Feed Analysis Package…**. The ZIP includes the ranking, item-level history, rules, settings and interpretation guide. Use it to review which subscriptions deliver papers useful to your research. Feed Performance leaves subscription decisions to you. For ranking and history through the local client, see [[Assistant Access]].
+Choose **Export for AI…** in Feed Performance, or **Tools → RSSrch → More → Export → Feed Analysis Package…**. The ZIP includes the ranking, item-level history, rules, settings and interpretation guide. Use it to review which subscriptions deliver papers useful to your research. Feed Performance leaves subscription decisions to you. For command-line rankings, history and recalculation, see [[Backend Commands#Compare feeds and recalculate scores|Feed Performance commands]].

@@ -1,6 +1,6 @@
 ---
 title: Assistant Access
-updated: 2026-11-30
+updated: 11/30/2026 11:29 AM
 description: Connect a local assistant to Zotero, choose permissions, and check results from the RSSrch client.
 tags:
   - assistant
@@ -35,21 +35,8 @@ assistant-tools\assistant-client.bat authorize
 | **Edit Rules & Scoring** | Preview and apply Global or per-feed rule changes, including Actions. |
 | **Manage Subscriptions** | Preview and apply additions, edits or removals. Removing a subscription deletes its stored feed items. |
 
-## Find the right command
+## Run a backend command
 
-| Task | Client commands |
-| --- | --- |
-| Check the connection | `capabilities`, `authorize` |
-| Find sources and destinations | `feeds`, `folders`, `searches`, `collections` |
-| Read articles and request details | `query`, `next`, `get`, `enrich` |
-| Save one article or a batch | `save`, `save-status`, `save-batch`, `save-batch-status` |
-| Recover a missing PDF | `pdf-recover`, `pdf-recover-status` |
-| Review and change rules | `rules-get`, `rules-preview`, `rules-apply`, `rules-history` |
-| Review and change subscriptions | `feed-get`, `feed-preview`, `feed-apply` |
-| Compare feeds and update score history | `feed-value-ranking`, `feed-value-history`, `feed-value-refresh`, `feed-value-status` |
+Open [[Backend Commands]] for all 27 commands, with Command Prompt examples, JSON request files, and the results to check. For a first read-only task, list subscriptions with [[Backend Commands#feeds|feeds]], find stored papers with [[Backend Commands#query|query]], and open one result with [[Backend Commands#get|get]].
 
-## Check the result
-
-For a feed query, select a feed, folder, saved search or all feeds explicitly and follow every result page. For My Library score pages, repeat the query with the returned item-key cursor. For rule and subscription changes, read the current revision, inspect the preview, and apply its exact preview ID. A newer revision requires a fresh preview.
-
-A save returns a job ID. Follow **save-status** or **save-batch-status** to see which library item was saved or reused, whether it was filed, and whether it has a PDF. A saved bibliographic record can be complete enough to keep even when the PDF is unavailable. **pdf-recover** and **pdf-recover-status** handle an explicit retry for a saved paper. An enrichment request uses **get** to check the resulting fields. The extracted `assistant-tools/README.md` and **Copy Connection Instructions** contain all 27 commands, request examples and result checks.
+To hand the same workflow to an assistant, click **Copy Connection Instructions** in Zotero and paste the text into a local assistant session. Then specify the task and scope, such as listing unread articles from one subscription.

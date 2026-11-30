@@ -28,4 +28,4 @@ Right-click a saved paper and choose **Score Breakdown** to see which concepts m
 
 ![Maximized My Library with saved items behind Score Breakdown, showing two matching concepts worth +8 and +4 and a total of +12](<assets/images/RSSrch 1.2.0 - My Library score breakdown.png>)
 
-To give a local assistant access to these results, enable **Read My Library scores** as well as scoring and **Read RSSrch Data**. See [[Assistant Access]] and [[Relevance Scoring]].
+To give a local assistant access to these results, enable **Read My Library scores** as well as scoring and **Read RSSrch Data**. Use [[Backend Commands#query|query]] to list scores or [[Backend Commands#get|get]] to read one saved paper. See [[Assistant Access]] for connection setup.
