@@ -1,6 +1,6 @@
 ---
 title: Assistant Access
-updated: 11/30/2026 1:44 PM
+updated: 11/30/2026 3:31 PM
 description: Connect a local assistant to Zotero, choose permissions, and check results from the RSSrch client.
 tags:
   - assistant
