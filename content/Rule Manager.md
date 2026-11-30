@@ -24,7 +24,7 @@ Open **Tools → RSSrch → Edit Rules…**. First choose **Rule scope**. Global
 | **3 Actions** | Choose an alert, a library save or a manual tag for new qualifying articles. See [[Actions]]. |
 | **Preview** | Test the draft on stored feed articles and inspect unexpected matches. See [[Preview and Rule Testing]]. |
 
-For example, to prioritize papers on a topic while keeping other papers visible, choose **2 Score → Add Concept**. Put synonyms in one condition and give the concept a weight. Click **Preview**, inspect a familiar paper, then click **Save** to keep the change. Use Filtering when a paper must meet a condition to appear at all.
+Click **Save** to keep your edits in the selected scope.
 
 ## Import or export a model
 

@@ -28,9 +28,7 @@ With no article selected, a feed or folder can show its dashboard and **Calculat
 
 ## Read through an unread queue
 
-Press **U** in the feed list or Reader to toggle **Unread Only**. Use Up/Down to move through the papers, including after scrolling an abstract. Selecting an article yourself for three seconds marks it read, even with Zotero’s Item Info pane collapsed. Moving away sooner cancels the timer. **Mark Read** and **Mark Unread** take effect immediately.
-
-Articles reviewed during the visit stay visible as you move down the list, but marked articles stop contributing to the unread count. Refreshing, leaving and reopening the source, or changing the search or filter starts a fresh list. In a [[Aggregate Feed Deduplication|duplicate group]], the Reader’s read command applies to the represented copies together.
+Press **U** to toggle [[Feeds Workspace and Filters#Unread Only|Unread Only]]. Use Up/Down to move through the papers, including after scrolling an abstract. Selecting an article yourself for three seconds marks it read, even with Zotero’s Item Info pane collapsed. Moving away sooner cancels the timer. **Mark Read** and **Mark Unread** take effect immediately, including for [[Feeds Workspace and Filters#Hide Duplicates|grouped copies]].
 
 ## Save or file an article
 

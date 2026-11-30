@@ -13,8 +13,8 @@ An exported [[First Steps|setup package]] gives an assistant a snapshot to revie
 
 1. In **Settings → Advanced**, enable **Allow other applications on this computer to communicate with Zotero**.
 2. Open **Settings → RSSrch → Assistant access**. Enable **Read RSSrch Data**, then select the additional permissions needed for your task.
-3. Click **Copy Connection Instructions** in that section. Give those instructions to an assistant with local command and file access, or use the BAT client yourself.
-4. From Command Prompt in the extracted release folder, run `capabilities` to check the installed version and enabled permissions. Run `authorize` if a current grant is needed, with Zotero debug logging off. Answer the prompt in Zotero.
+3. To use an assistant, click **Copy Connection Instructions**, paste the text into a local assistant session, and specify the task and scope. To run the client yourself, open Command Prompt in the extracted RSSrch folder.
+4. Run `capabilities` to check the enabled permissions. If the client needs authorization, turn off Zotero debug logging, run `authorize`, and answer the prompt in Zotero.
 
 ```bat
 assistant-tools\assistant-client.bat capabilities
@@ -35,8 +35,4 @@ assistant-tools\assistant-client.bat authorize
 | **Edit Rules & Scoring** | Preview and apply Global or per-feed rule changes, including Actions. |
 | **Manage Subscriptions** | Preview and apply additions, edits or removals. Removing a subscription deletes its stored feed items. |
 
-## Run a backend command
-
-Open [[Backend Commands]] for all 27 commands, with Command Prompt examples, JSON request files, and the results to check. For a first read-only task, list subscriptions with [[Backend Commands#feeds|feeds]], find stored papers with [[Backend Commands#query|query]], and open one result with [[Backend Commands#get|get]].
-
-To hand the same workflow to an assistant, click **Copy Connection Instructions** in Zotero and paste the text into a local assistant session. Then specify the task and scope, such as listing unread articles from one subscription.
+See [[Backend Commands]] for all 27 commands, example requests, and the results to check.
