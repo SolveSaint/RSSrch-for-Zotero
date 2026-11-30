@@ -20,12 +20,12 @@ When a feed supplies only a title and link, RSSrch can look up the article’s a
 | Scope | Command | When to use it |
 | --- | --- | --- |
 | Incoming and previously unhandled articles | **Settings → RSSrch → Article Details → Automatically Fetch Feed Article Details** | Let RSSrch check eligible articles in feeds with processing enabled. This is on by default. |
-| One article | Right-click **Fetch Article Details** | Retry a paper immediately, even if automatic fetching is off. A single explicit lookup can use Zotero’s web translator after lighter lookups. |
+| One article | Right-click the article and choose **Fetch Article Details** | Retry a paper immediately, even if automatic fetching is off. A single explicit lookup can use Zotero’s web translator after lighter lookups. |
 | Several articles | Select them, right-click and choose **Update N Articles** | Update only the selection. The number in the command is the selection size. |
 | One subscription | **Tools → RSSrch → More → Advanced → Update Feed Details…** | Choose a feed to check for incomplete or stale details. |
 | Automatic subjects across feeds | **Tools → RSSrch → More → Advanced → Repair Subject Tags…** | Repair automatic tags while preserving manual tags. See [[Feed Subjects and Tags]]. |
 
-![RSSrch Settings showing Automatically Fetch Feed Article Details](<assets/images/RSSrch 1.2.0 - Article and library settings.png>)
+![Automatically Fetch Feed Article Details is checked under Article Details](<assets/images/RSSrch 1.2.0 - Article and library settings.png>)
 
 Each eligible feed item gets **one automatic attempt**, remembered across restarts. On startup, RSSrch checks unhandled items in small background batches. Missing titles or creators can qualify independently. If a lookup fails, returns no data or leaves important fields empty, use a manual command for another attempt.
 

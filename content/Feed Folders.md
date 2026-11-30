@@ -10,14 +10,7 @@ tags:
   - rssrch
 ---
 
-Feed folders organize subscriptions independently of My Library collections. The screenshot shows two feeds at different depths in the **Feeds** sidebar.
-
-- **Ecology → Coastal Ecology** — the Coastal Ecology feed is directly in the Ecology folder.
-- **Ecology → Freshwater → River Ecology** — the River Ecology feed is one level deeper, inside the Freshwater subfolder.
-
-Select **Ecology** to see articles from both feeds. Select **Freshwater** to see articles from River Ecology. The Tag Selector follows the same folder selection.
-
-![Zotero Feeds sidebar with Coastal Ecology under Ecology and River Ecology under Ecology → Freshwater](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
+Select a folder in **Feeds** to see articles from its subscriptions and subfolders. The Tag Selector uses the same selection. Feed folders are separate from My Library collections.
 
 ## Create and organize folders
 

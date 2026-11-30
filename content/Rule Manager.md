@@ -13,7 +13,7 @@ tags:
 
 Open **Tools → RSSrch → Edit Rules…**. First choose **Rule scope**. Global Rules apply across processed subscriptions. A subscription adds its own filtering, scoring and Actions to the Global rules. **My Library** opens a scoring-only editor for saved papers and collections. See [[My Library Scoring]].
 
-![Edit Rules showing the scope selector, four feed workspaces and Save button](<assets/images/RSSrch 1.2.0 - Edit Rules.png>)
+![Rule scope and Preview controls in Edit Rules](<assets/images/RSSrch 1.2.0 - Edit Rules.png>)
 
 ## Edit a feed rule
 

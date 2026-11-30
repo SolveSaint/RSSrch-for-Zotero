@@ -13,13 +13,13 @@ tags:
 
 Open **Settings → RSSrch → Appearance → Feeds in Separate Tab** to place Feeds beside My Library. With separate tabs enabled, Zotero starts in My Library and restores the Feeds workspace when you first select it. Each workspace remembers its source, search, tags, sort, selection and scroll position. Turn the setting off to use the combined sidebar.
 
-![Maximized Zotero Feeds tab with nested subscriptions, four articles ranked from +12 to +2, and the selected abstract open below the list](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
+![Feeds open in a separate tab beside My Library](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
 
 In **Settings → RSSrch → Appearance**, use **Show Provider Icons** to identify subscription sources in the sidebar. **Refresh Provider Icons** reloads them.
 
 ## Choose which articles to show
 
-Select **Feeds** for all subscriptions, a subscription for one source, or an RSSrch folder for its feeds and descendants. Use the **Items already in My Library** dropdown above the article list.
+Select **Feeds** for all subscriptions, a subscription for one source, or an RSSrch folder for its feeds and descendants. To filter by library membership, open the dropdown beside the search box.
 
 | Choice | Articles shown |
 | --- | --- |
@@ -31,7 +31,7 @@ RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded
 
 **Settings → RSSrch → Feed View → Apply Filters** is on by default and controls whether Include and Exclude rules hide rejected articles. Turn it off to include rejected articles alongside the qualifying ones. The other visibility filters still apply.
 
-![Feed View settings showing Hide Duplicates, Apply Filters and the separate Group Unfiled Feeds command](<assets/images/RSSrch 1.2.0 - Feed view settings.png>)
+![Hide Duplicates and Apply Filters in Feed View settings](<assets/images/RSSrch 1.2.0 - Feed view settings.png>)
 
 ## Hide Duplicates
 

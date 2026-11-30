@@ -19,9 +19,9 @@ RSSrch helps you decide which articles in your Zotero feeds deserve a closer loo
 
 1. [[Installation|Install RSSrch]] in Zotero. If Feeds is empty, choose **File → New Feed → From URL…** to add an RSS or Atom subscription. Then open **Tools → RSSrch**.
 2. Choose **Research Setup…** to build a model with the wizard, or **Edit Rules…** to enter your own filters and scoring concepts. See [[First Steps]].
-3. Open a subscription or folder, sort its articles by **Score**, and select a paper to read its abstract and inspect its matches. See [[Reader Workflow]].
+3. Open **Feeds**, a subscription, or a folder. Sort the articles by **Score**, and select a paper to read its abstract and inspect its matches. See [[Reader Workflow]].
 
-![Maximized Zotero Feeds tab with nested subscriptions, four articles ranked from +12 to +2, and the selected abstract open below the list](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
+![Feeds sorted by Score with the selected article’s abstract open](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
 
 ## Find and review articles
 
@@ -37,9 +37,9 @@ RSSrch helps you decide which articles in your Zotero feeds deserve a closer loo
 
 ## Configure research rules
 
-Open **Tools → RSSrch → Edit Rules…** and pick a scope. For a feed, **1 Filtering** decides which articles pass, **2 Score** ranks them, and **3 Actions** responds to new arrivals. **Preview** lets you test draft changes against stored feed articles before saving.
+Open **Tools → RSSrch → Edit Rules…** and choose which feeds the rules apply to. Use **Preview** to test changes on stored articles before saving.
 
-![Edit Rules showing the scope selector, Filtering, Score, Actions and Preview](<assets/images/RSSrch 1.2.0 - Edit Rules.png>)
+![Scope selector and Preview button in Edit Rules](<assets/images/RSSrch 1.2.0 - Edit Rules.png>)
 
 - [[Rule Manager]] covers editing, saving, importing and exporting rules.
 - [[Include and Exclude Rules]] explains conditions, negation and nearby terms.

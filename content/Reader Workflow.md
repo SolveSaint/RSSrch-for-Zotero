@@ -15,26 +15,22 @@ tags:
 
 Select an article in a feed or RSSrch folder to read its abstract beneath Zotero’s item list. Use **View → RSSrch Reader** to show or hide the panel. Drag the divider to set its height. RSSrch remembers the size and expanded sections.
 
-![RSSrch Reader with Article, Details and Abstract sections and the Add to Collection folder icon highlighted](<assets/images/RSSrch - Reader Panel.png>)
+![Add to Collection in the Reader toolbar](<assets/images/RSSrch - Reader Panel.png>)
 
 ## Review the paper
 
-- **Article** shows the title and commands. **Open Article** opens the article URL or uses its DOI when the URL is missing.
+- Choose **Open Article** to open the paper. RSSrch uses the DOI if the article URL is missing.
 - **Details** brings together authors, publication data, Feed Subjects, manual tags and **Score Breakdown**. *Published* refers to the paper’s publication date. *Retrieved* records when the feed item was obtained. For a grouped article, the Reader can show the source feeds and number of copies.
-- **Abstract** shows the best available abstract. Highlights in the title and abstract identify matching Include terms. To understand the numerical score, expand **Score Breakdown**. The Reader uses saved rules. Use [[Preview and Rule Testing]] for a draft.
+- Highlights in the title and abstract identify matching Include terms. To understand the numerical score, expand **Score Breakdown**. The Reader uses saved rules. Use [[Preview and Rule Testing]] for a draft.
 - **Copy Article** copies a Markdown record with available metadata and abstract. To copy several papers, select them in the list, right-click and choose **Copy N Articles**.
 
 With no article selected, a feed or folder can show its dashboard and **Calculate Scores**. The Reader home offers **Research Setup…** and **Edit Rules…**. At the bottom, **Instructions** opens this guide and **Support RSSrch** opens the project’s Ko-fi page.
 
 ## Change the Reader theme
 
-Click the circular color swatch at the far right of the **Article** toolbar, or use the swatch on the Reader home screen. A checkmark marks the active theme. Choose a theme to apply it immediately. RSSrch remembers the choice when Zotero reopens.
+Click the color swatch at the right end of the **Article** toolbar or on the Reader home screen. Choose **Warm Paper** or **Soft Paper** for a light panel, one of the four dark themes for a dark panel, or **Zotero Default** to restore the default colors. The change applies immediately and persists when Zotero reopens.
 
-- **Zotero Default** restores the panel’s default colors.
-- For a **dark panel**, choose Warm Graphite, Soft Charcoal, Midnight Slate, or Forest Dusk.
-- For a **light panel**, choose Warm Paper or Soft Paper.
-
-![The Reader theme menu open beneath the color swatch, with Zotero Default checked and six other themes available](<assets/images/RSSrch - Reader theme menu.png>)
+![Reader theme picker on the Article toolbar](<assets/images/RSSrch - Reader theme menu.png>)
 
 ## Read through an unread queue
 

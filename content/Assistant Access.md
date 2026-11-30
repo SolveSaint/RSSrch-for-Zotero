@@ -22,7 +22,7 @@ assistant-tools\assistant-client.bat capabilities
 assistant-tools\assistant-client.bat authorize
 ```
 
-![Assistant access in Zotero Settings with Copy Connection Instructions and the Read RSSrch Data checkbox](<assets/images/RSSrch 1.2.0 - Assistant access.png>)
+![Copy Connection Instructions and Read RSSrch Data in Assistant access settings](<assets/images/RSSrch 1.2.0 - Assistant access.png>)
 
 ## Choose what the assistant can do
 

@@ -16,16 +16,16 @@ A feed paper’s score is the sum of its matching Global concepts, matching feed
 
 ## Build a scoring concept
 
-1. Open **Tools → RSSrch → Edit Rules…**, choose a scope and select **2 Score → Add Concept**.
+1. Open **Tools → RSSrch → Edit Rules…**, choose **Global Rules** or a subscription, then select **2 Score → Add Concept**.
 2. Name the concept, assign points, and enter terms or phrases that express the same idea. A concept earns its weight **once per paper**, even if several synonyms match.
 3. Use multiple conditions when a concept needs context. **All** requires every condition. **Any** accepts a match in one of them. Conditions support the same fields, negation and proximity tests as [[Include and Exclude Rules]].
 4. Click **Preview** at the bottom of the editor and inspect **Rule Details** on a paper you recognize. Click **Save** once the contributions match the intended ranking.
 
-In this example, **Estuaries** awards +8 for *estuary* in a title. **Water measurements** awards +4 for *salinity* or *temperature*. A title containing both measurement terms still earns +4 from that concept. If the same +4 concept appears in both Global and feed rules, it can contribute +8.
+A concept defined in both Global Rules and a subscription can contribute twice. For example, a matching +4 concept in each scope adds 8 points.
 
-![Four Global scoring concepts weighted +8, +4, +2 and +1 in Edit Rules](<assets/images/RSSrch 1.2.0 - Scoring concepts.png>)
+![Title-matching concepts and their assigned weights](<assets/images/RSSrch 1.2.0 - Scoring concepts.png>)
 
-The editor suggests weights such as +8 for a core concept and +1 for a weaker signal. Negative weights reduce priority. Use **Find concept or term…**, **Expand all** and **Collapse all** to navigate a larger model.
+Give stronger signals more points. Use a negative weight to lower an article’s priority. Use **Find concept or term…**, **Expand all** and **Collapse all** to navigate a larger model.
 
 ## Article-type weights
 
@@ -43,8 +43,6 @@ Open **Edit Rules… → More → Article Type Scores…** to change the weights
 
 The Score column defaults to visible in feeds with applicable scoring rules. Open the column picker at the right end of the headers to show **Score**. Click **Score** to sort numerically and click again to reverse the order. When you reopen Feeds with Score sorting selected, cached scores appear first and the order updates as missing scores become available. Open **Score Breakdown** in the [[Reader Workflow|Reader]] to see which concepts matched and how much each contributed. A details update can change a score when it adds evidence such as a title or abstract.
 
-![Four example articles ranked by RSSrch at +12, +4, +3 and +2](<assets/images/RSSrch - Item List - Score Column Example.png>)
-
-*Seasonal changes in estuary salinity* ranks first. Its title matches **Estuaries (+8)** and **Water measurements (+4)** for **+12**. The stream-temperature paper matches only **Water measurements**, for **+4**.
+![Feed articles sorted by Score, highest first](<assets/images/RSSrch - Item List - Score Column Example.png>)
 
 For saved papers and collections, enable [[My Library Scoring]]. To compare which subscriptions produce high-scoring papers over time, see [[Feed Performance]].
