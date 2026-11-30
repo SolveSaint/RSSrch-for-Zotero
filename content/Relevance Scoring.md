@@ -1,5 +1,5 @@
 ---
-updated: 08/27/2026 7:24 PM
+updated: 2026-11-30
 title: Relevance Scoring
 description: Rank admitted feed items using weighted research concepts, Global and feed-specific scoring rules, and automatic article-type scoring.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/relevance-scoring
@@ -74,7 +74,7 @@ The most useful comparison is generally between items evaluated under the same m
 
 In Zotero, open:
 
-**Tools → RSSrch → Rule Manager…**
+**Tools → RSSrch → Edit Rules…**
 
 Then select:
 
@@ -84,10 +84,7 @@ Then select:
 
 The Score workspace contains the scoring concepts for the currently selected rule scope.
 
-A scope can be:
-
-- **Global Rules**
-- an individual Zotero feed
+For feed articles, choose **Global Rules** or an individual Zotero feed. For saved papers, choose [[My Library Scoring|My Library]].
 
 Global and feed-specific scoring contributions are combined when an item is evaluated.
 
@@ -246,7 +243,7 @@ Use this when several conditions represent alternative ways of identifying the s
 
 Scoring concepts support **ALL** and **ANY** condition logic.
 
-Unlike Admission groups, scoring concepts do not use a **NONE of conditions** mode.
+Unlike Admission groups, scoring concepts do not use a **No conditions match** mode.
 
 ## Conditions inside scoring concepts
 
@@ -284,7 +281,7 @@ SCORING CONCEPT
         └── Term logic: ANY / ALL
 ```
 
-For example, a concept may require **ALL conditions** while allowing **ANY term** within each individual condition.
+For example, a concept may require **All conditions match** while allowing **ANY term** within each individual condition.
 
 ## Weighting concepts
 
@@ -513,7 +510,7 @@ RSSrch includes a separate **Article-Type Scoring** layer.
 
 Open:
 
-**Tools → RSSrch → Rules & Scoring → Article-Type Scoring…**
+**Tools → RSSrch → Edit Rules… → More → Article Type Scores…**
 
 Article-Type Scoring can automatically add a score contribution based on the article type supplied by the publisher or inferred from the title when appropriate.
 
@@ -525,7 +522,7 @@ It does not include or exclude items.
 
 ## Default article-type weights
 
-RSSrch 1.0.0 uses the following defaults:
+The initial article-type weights are:
 
 | Article type | Default score |
 |---|---:|
@@ -543,7 +540,7 @@ RSSrch 1.0.0 uses the following defaults:
 | Protocol | -4 |
 | Case Report | -2 |
 
-These values can be changed in the Article-Type Scoring dialog.
+These values can be changed in the Article Type Scores dialog.
 
 They represent ranking preferences, not Admission rules.
 
@@ -618,7 +615,7 @@ Title classification is intentionally more conservative than structured metadata
 
 This reduces the risk of interpreting an ordinary word in a research title as a publication type.
 
-Title fallback can be disabled in the Article-Type Scoring dialog.
+Title fallback can be disabled in the Article Type Scores dialog.
 
 ## Avoid article-type double weighting
 
@@ -654,7 +651,7 @@ This may be desirable if the additional penalty is intentional.
 
 If not, remove or adjust one of the overlapping contributions.
 
-The Article-Type Scoring dialog specifically exists as an independent scoring layer, so custom review, editorial, protocol, or similar penalties should be considered in relation to it.
+The Article Type Scores dialog specifically exists as an independent scoring layer, so custom review, editorial, protocol, or similar penalties should be considered in relation to it.
 
 ## Worked scoring example
 
@@ -719,7 +716,9 @@ This makes it possible to use Zotero's native item list as a research-prioritiza
 
 Higher-scoring papers can be brought to the top of the list for review while lower-priority papers remain available.
 
-The Score column applies to RSSrch feed-item scoring. Non-feed library items do not receive an RSSrch feed relevance value in this column.
+On feeds, the column defaults to visible when Global or feed-specific scoring rules apply. You can change it in the column picker. Sorting reorders the visible articles. Large sorts show the workspace activity spinner. Updated article details can change scores even for offscreen papers.
+
+Enable [[My Library Scoring|Score My Library items]] to use the Score column in personal library and collection views. The library scope has its own choice of scoring concepts.
 
 ## Score Breakdown in the RSSrch Reader
 
@@ -765,7 +764,7 @@ After changing scoring concepts:
 1. Open **Preview**.
 2. Click **Preview**.
 3. Review the ranked results.
-4. Open **Diagnostics** on items that need closer inspection.
+4. Open **Rule Details** on items that need closer inspection.
 
 Preview reports:
 
@@ -785,7 +784,7 @@ A filtered item's score can be useful diagnostically even though that score cann
 
 ## Detailed scoring diagnostics
 
-Each Preview result provides a **Diagnostics** control.
+Each Preview result provides a **Rule Details** control.
 
 Detailed diagnostics evaluate the item's rule conditions and can show the scoring contributions that produced its total.
 
@@ -965,7 +964,7 @@ When creating or refining a scoring model:
 8. Check for duplicate weighting across Article Type, Global, and feed rules.
 9. Run **Preview**.
 10. Inspect high- and low-ranked papers.
-11. Use **Diagnostics** to inspect unexpected scores.
+11. Use **Rule Details** to inspect unexpected scores.
 12. Adjust concepts or weights where necessary.
 13. Save the refined rules.
 14. Use the Zotero **Score** column and RSSrch Reader breakdown during normal research triage.

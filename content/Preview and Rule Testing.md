@@ -1,5 +1,5 @@
 ---
-updated: 08/27/2026 7:25 PM
+updated: 2026-11-30
 title: Preview and Rule Testing
 description: Test RSSrch Admission and Relevance Scoring rules against feed items, inspect detailed diagnostics, and audit rejected papers before committing rule changes.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/preview-and-rule-testing
@@ -35,7 +35,7 @@ Preview is designed to make the research model inspectable rather than treating 
 
 In Zotero, open:
 
-**Tools → RSSrch → Rule Manager…**
+**Tools → RSSrch → Edit Rules…**
 
 Then select:
 
@@ -149,29 +149,13 @@ Clicking:
 
 does not itself save the current rules.
 
-The Rule Manager provides separate controls:
-
-- **Preview**
-- **Save**
-- **Save + Preview**
-
-Their behavior differs.
-
-| Control | Saves rules | Runs Preview |
-|---|---:|---:|
-| Preview | No | Yes |
-| Save | Yes | No |
-| Save + Preview | Yes | Yes |
-
-Use **Preview** when you want to test experimental changes without persisting them.
-
-Use **Save + Preview** when you are ready to persist the current rule state and immediately verify it.
+Use **Preview** to test experimental changes. Choose **Save** to persist the current scope. You can then run **Preview** again.
 
 ## Rule scope determines what Preview tests
 
 The Rule Manager scope selector controls which rules are currently being edited.
 
-A scope can be:
+For feed Preview, choose one of the following scopes. The My Library scope opens a scoring-only editor.
 
 - **Global Rules**
 - an individual Zotero feed
@@ -297,18 +281,18 @@ Each rendered result card contains:
 - Admission status
 - Relevance Score
 - paper title
-- **Diagnostics**
+- **Rule Details**
 
 For example:
 
 ```text
-INCLUDED   +12   Example paper title   Diagnostics
+INCLUDED   +12   Example paper title   Rule Details
 ```
 
 or:
 
 ```text
-FILTERED   +8   Another paper title   Diagnostics
+FILTERED   +8   Another paper title   Rule Details
 ```
 
 The presence of a Score on a filtered paper is intentional.
@@ -353,7 +337,7 @@ A filtered paper with a very high Score deserves particular attention because th
 
 RSSrch evaluates the complete scope, but it intentionally limits how many detailed cards are initially rendered.
 
-In v1.0.0, Preview displays up to:
+Preview displays up to:
 
 ```text
 150 highest-scoring INCLUDED items
@@ -377,7 +361,7 @@ RSSrch does not construct full human-readable diagnostics for hundreds of papers
 
 Instead, each card provides:
 
-**Diagnostics**
+**Rule Details**
 
 Click it when you need to understand an individual result.
 
@@ -574,7 +558,7 @@ RSSrch uses an optimized compiled evaluator for the initial Preview scan.
 
 This allows large rule scopes to be evaluated without building detailed diagnostic structures for every item.
 
-When you click **Diagnostics**, RSSrch evaluates that specific item using the detailed rule evaluator.
+When you click **Rule Details**, RSSrch evaluates that specific item using the detailed rule evaluator.
 
 It then cross-checks:
 
@@ -660,7 +644,7 @@ Inspect high-ranked INCLUDED papers
 ↓
 Inspect suspicious FILTERED papers
 ↓
-Open Diagnostics
+Open Rule Details
 ↓
 Adjust rule
 ↓
@@ -686,7 +670,7 @@ Look for:
 - acronym collisions
 - conditions using the wrong metadata field
 
-Open Diagnostics and inspect the exact matched condition and tested field value.
+Open Rule Details and inspect the exact matched condition and tested field value.
 
 ### False negatives
 
@@ -737,17 +721,17 @@ A useful testing process is therefore:
 
 This is particularly important when feeds use different terminology, metadata conventions, or publication structures.
 
-## Quick Rule Preview
+## Copy Rule Report
 
 RSSrch also provides a separate:
 
-**Quick Rule Preview**
+**Copy Rule Report**
 
 Open:
 
-**Tools → RSSrch → Rules & Scoring → Quick Rule Preview**
+**Tools → RSSrch → Edit Rules… → More → Copy Rule Report…**
 
-Quick Rule Preview asks you to select an individual feed and evaluates that feed using its **saved** rules together with the saved Global rules.
+Copy Rule Report asks you to select an individual feed and evaluates that feed using its **saved** rules together with the saved Global rules.
 
 It then copies a plain-text report to the clipboard.
 
@@ -766,11 +750,11 @@ The report includes:
 - unmatched required terms where applicable
 - rejection reasons
 
-Quick Rule Preview is useful when you want a complete text report for an individual feed rather than the bounded visual card set in the Rule Manager.
+Copy Rule Report is useful when you want a complete text report for an individual feed rather than the bounded visual card set in the Rule Manager.
 
-## Quick Rule Preview uses saved rules
+## Copy Rule Report uses saved rules
 
-Unlike Rule Manager Preview, Quick Rule Preview does not operate on unsaved Rule Manager edits.
+Unlike Rule Manager Preview, Copy Rule Report does not operate on unsaved Rule Manager edits.
 
 It loads the saved feed rules and saved Global rules.
 
@@ -779,30 +763,30 @@ Therefore:
 ```text
 Unsaved Rule Manager changes
 ↓
-Quick Rule Preview
+Copy Rule Report
 ↓
 not included
 ```
 
-If you want Quick Rule Preview to reflect a new configuration, save the rules first.
+If you want Copy Rule Report to reflect a new configuration, save the rules first.
 
 Use normal Rule Manager Preview when testing unsaved changes.
 
-## Quick Rule Preview is primarily an Admission report
+## Copy Rule Report is primarily an Admission report
 
-Quick Rule Preview provides detailed Include and Exclude diagnostics for the full selected feed.
+Copy Rule Report provides detailed Include and Exclude diagnostics for the full selected feed.
 
 It should not be confused with the richer per-item Score diagnostics available through the Rule Manager Preview cards.
 
 Use:
 
-**Rule Manager Preview + Diagnostics**
+**Edit Rules Preview + Rule Details**
 
 when you want interactive Admission and Score analysis.
 
 Use:
 
-**Quick Rule Preview**
+**Copy Rule Report**
 
 when you want a complete saved-rule Admission report copied to the clipboard.
 
@@ -816,16 +800,16 @@ It evaluates rejected papers using the **saved** RSSrch rules and creates a deta
 
 From the Rule Manager, open:
 
-**Export → Export Rejected Items for Audit…**
+**Export → Export Rejected Articles…**
 
 The same maintenance tools are also available under:
 
-**Tools → RSSrch → Maintenance**
+**Tools → RSSrch → More → Advanced**
 
 where you can:
 
-- **Copy Rejected Items for Audit**
-- **Export Rejected Items for Audit…**
+- **Copy Rejected Articles**
+- **Export Rejected Articles…**
 
 ## Audit scopes
 
@@ -852,7 +836,7 @@ Edit Admission rules
 ↓
 Do not save
 ↓
-Export Rejected Items for Audit
+Export Rejected Articles
 ↓
 audit still uses previously saved rules
 ```
@@ -919,7 +903,7 @@ The three testing tools serve different purposes.
 | Tool | Unsaved rules | Scope | Primary output |
 |---|---|---|---|
 | Rule Manager Preview | Yes, for current scope | Global or one feed | Interactive Admission + Score testing |
-| Quick Rule Preview | No | One feed | Complete clipboard Admission report |
+| Copy Rule Report | No | One feed | Complete clipboard Admission report |
 | Rejected Items Audit | No | Feed, RSSrch folder, or Feeds view | Detailed rejected-item Markdown audit |
 
 All three are non-destructive with respect to feed items.
@@ -937,7 +921,7 @@ Use **Rule Manager Preview** when:
 - checking exact tested metadata values
 - comparing Included and Filtered rankings
 
-Use **Quick Rule Preview** when:
+Use **Copy Rule Report** when:
 
 - you want every item from one feed in a text report
 - the rules are already saved
@@ -950,31 +934,7 @@ Use **Rejected Items Audit** when:
 - examining a feed folder or broader feed view
 - exporting rejected papers for external analysis
 
-## Reset Current Rules as a local test
 
-The Rule Manager also provides:
-
-**Reset Current Rules**
-
-This resets the current editor state locally to the default empty rule set.
-
-The reset is not persisted until you click **Save**.
-
-This means you can, for example:
-
-```text
-Reset Current Rules
-↓
-Preview
-```
-
-to inspect how the scope behaves with the local default configuration before deciding whether to save anything.
-
-Do not confuse this with:
-
-**Clear Saved Rules**
-
-which removes the persisted rules for the current scope.
 
 ## Rule testing does not replace research judgment
 
@@ -1003,16 +963,16 @@ When developing or refining RSSrch rules:
 3. Compare the total Included and Filtered counts.
 4. Review the highest-ranked Included papers.
 5. Review high-scoring Filtered papers for false negatives.
-6. Open **Diagnostics** on unexpected results.
+6. Open **Rule Details** on unexpected results.
 7. Inspect the exact field value RSSrch tested.
 8. Check matched and unmatched terms.
 9. Inspect the Score breakdown.
 10. Adjust rules or weights.
 11. Run Preview again.
 12. Repeat until the model behaves as intended.
-13. Click **Save + Preview** when you are ready to persist the configuration.
-14. Use **Quick Rule Preview** for a complete saved-rule feed report when needed.
-15. Use **Rejected Items for Audit** for systematic false-negative review.
+13. Click **Save** when you are ready to persist the configuration.
+14. Use **Copy Rule Report** for a complete saved-rule feed report when needed.
+15. Use **Export Rejected Articles…** for systematic false-negative review.
 
 ## Next
 

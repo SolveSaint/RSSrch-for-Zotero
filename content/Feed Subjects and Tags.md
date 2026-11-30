@@ -1,5 +1,5 @@
 ---
-updated: 08/27/2026 7:26 PM
+updated: 2026-11-30
 title: Feed Subjects and Tags
 description: Understand how RSSrch uses Zotero automatic tags, manual tags, feed subjects, enrichment-derived subjects, and folder-scoped tag browsing.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/feed-subjects-and-tags
@@ -288,6 +288,12 @@ RSSrch also contains targeted cleanup for known provider-specific boilerplate wh
 
 The goal is to retain research-relevant classifications rather than filling Zotero's Tag Selector with metadata placeholders or source boilerplate.
 
+## Normalization of automatic tags
+
+RSSrch removes decorative quotes, HTML and encoded formatting from automatic subjects. It combines unambiguous capitalization variants. Common English research nouns such as *neuron* and *neurons* can share a tag when both forms occur. Ambiguous cases and manual spellings are preserved.
+
+With Zotero automatic tags enabled, an idle background cleanup applies these rules once to existing automatic feed tags. It saves progress across restarts and uses local tags. **Repair Subject Tags…** is the separate command for missing subjects that may need a publisher lookup.
+
 ## Feed Subjects in rules
 
 Feed Subjects can be used anywhere RSSrch conditions are supported.
@@ -458,13 +464,13 @@ This makes folder tag browsing a discovery feature rather than a metadata mutati
 
 See [[Feed Folders]] for the complete folder model.
 
-## Backfill Feed Subject Tags
+## Repair Subject Tags
 
 RSSrch provides a maintenance command for completing or repairing automatic subject metadata.
 
 Open:
 
-**Tools → RSSrch → Enrichment → Backfill Feed Subject Tags…**
+**Tools → RSSrch → More → Advanced → Repair Subject Tags…**
 
 Metadata enrichment must be enabled before the backfill can run.
 
@@ -512,7 +518,7 @@ Non-automatic tags are protected.
 
 Normal RSSrch processing already captures and enriches subject metadata as new feed items are processed.
 
-**Backfill Feed Subject Tags** is primarily useful when:
+**Repair Subject Tags** is primarily useful when:
 
 - RSSrch subject-tag behavior has been improved
 - older feed items predate the current subject-tag enrichment system

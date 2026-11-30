@@ -10,6 +10,8 @@ tags:
 
 Open **Settings → RSSrch → Appearance → Feeds in Separate Tab** to place Feeds beside My Library. With separate tabs enabled, Zotero starts in My Library and restores the Feeds workspace when you first select it. Each workspace remembers its source, search, tags, sort, selection and scroll position. Turn the setting off to use the combined sidebar.
 
+In **Settings → RSSrch → Appearance**, use **Show Provider Icons** to identify subscription sources in the sidebar. **Refresh Provider Icons** reloads them.
+
 ## Choose which articles to show
 
 Select **Feeds** for all subscriptions, a subscription for one source, or an RSSrch folder for its feeds and descendants. Use the **Items already in My Library** dropdown above the article list.

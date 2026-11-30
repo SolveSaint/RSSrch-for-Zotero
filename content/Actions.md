@@ -1,5 +1,5 @@
 ---
-updated: 11/30/2026 9:56 AM
+updated: 11/30/2026 10:10 AM
 title: Actions
 description: Respond to newly added admitted feed items with score thresholds, rule conditions, Zotero alerts, automatic My Library saves, and manual tags.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/actions
@@ -71,7 +71,7 @@ For a newly added feed item, the normal processing path is:
 ```text
 New Zotero feed item
 ↓
-RSSrch Active?
+RSSrch Processing?
 ↓
 Metadata enrichment required?
 ├── Yes → complete queued enrichment
@@ -100,7 +100,7 @@ Actions evaluate the item's Admission result and final Relevance Score before de
 
 In Zotero, open:
 
-**Tools → RSSrch → Rule Manager…**
+**Tools → RSSrch → Edit Rules…**
 
 Then select:
 
@@ -108,7 +108,7 @@ Then select:
 
 The Actions workspace is described as:
 
-**Respond to new admitted items**
+**Act on new included articles**
 
 Each Action rule can define its own trigger criteria and one or more effects.
 
@@ -119,7 +119,7 @@ An Action rule contains:
 ```text
 Enabled
 
-Action label
+Action name
 
 Minimum Score
 optional
@@ -174,9 +174,9 @@ A disabled Action remains in the rule configuration but is skipped during Action
 
 This can be useful when temporarily testing or suspending a workflow without deleting the rule.
 
-## Action label
+## Action name
 
-The **Action label** gives the rule a readable name.
+The **Action name** gives the rule a readable name.
 
 Examples:
 
@@ -357,11 +357,11 @@ They do not replace Admission.
 
 An Action rule can use:
 
-**ALL conditions must match (AND)**
+**All conditions match**
 
 or:
 
-**ANY condition may match**
+**Any condition matches**
 
 ### ALL conditions
 
@@ -420,14 +420,14 @@ Either condition is sufficient once Admission and any configured Score threshold
 
 Action condition groups support **ALL** and **ANY**.
 
-They do not use the Admission group's **NONE of conditions** mode.
+They do not use the Admission group's **No conditions match** mode.
 
 ## Complete Action matching logic
 
 A configured Action rule can therefore be understood as:
 
 ```text
-RSSrch Active
+RSSrch Processing
 AND
 New feed item
 AND
@@ -521,7 +521,7 @@ The notification includes information such as:
 
 - the paper title
 - its Relevance Score
-- the matching Action label or labels
+- the matching Action name or labels
 
 For example:
 
@@ -545,45 +545,11 @@ This makes alerts usable when several relevant papers arrive together.
 
 ## Add to My Library
 
-Enable:
-
-**Add to “My Library”**
-
-to automatically send a matching feed item through Zotero's normal feed-item **Add to My Library** save path.
-
-RSSrch does not implement a separate private paper importer for this Action.
-
-It delegates the operation to Zotero.
-
-Conceptually:
-
-```text
-Matching RSSrch Action
-↓
-Zotero feed-item translation/save path
-↓
-My Library
-```
-
-The destination is the user's Zotero **My Library**.
+Enable **Add to “My Library”** to save a matching article. RSSrch checks for an existing library match and uses its shared save queue for new translations. Zotero performs the translation and retrieves available attachments. An already-saved paper can be reused.
 
 ## Attachments and PDFs
 
-Zotero's normal feed-item save path can perform web translation and attachment saving when supported by the source and available translator.
-
-This can include translator-provided:
-
-- item metadata
-- attachments
-- PDFs
-
-when available.
-
-When normal translation is unavailable, Zotero's own fallback behavior can apply.
-
-RSSrch therefore does not guarantee that every automatic My Library save will contain a PDF.
-
-Attachment behavior depends on what Zotero can retrieve for that feed item and source.
+Publisher access and the Zotero translator determine whether a PDF is available. RSSrch checks for publisher challenge pages before saving. A saved bibliographic item can exist without a PDF. For manual saving and filing, see [[Reader Workflow]].
 
 ## Automatic My Library saves are queued
 
@@ -744,16 +710,16 @@ After enrichment completes, RSSrch invalidates any pre-enrichment evaluation sna
 
 If enrichment cannot obtain additional information, Action processing can still continue afterward using the data that is available.
 
-## RSSrch Active controls Actions
+## RSSrch Processing controls Actions
 
-The effective **RSSrch Active** state of a feed controls whether RSSrch performs its processing for newly received items.
+The effective **RSSrch Processing** state of a feed controls whether RSSrch performs its processing for newly received items.
 
 If a feed is effectively disabled:
 
 ```text
 New Zotero feed item
 ↓
-RSSrch Active = Disabled
+RSSrch Processing = Disabled
 ↓
 No RSSrch Action processing
 ```
@@ -762,7 +728,7 @@ Zotero still owns the feed subscription, retrieval, and storage.
 
 Disabling RSSrch processing does not disable Zotero feed refresh.
 
-See [[Feed Folders]] for the RSSrch Active inheritance model.
+See [[Feed Folders]] for the RSSrch Processing inheritance model.
 
 ## Admission still controls Actions when feed filtering is disabled
 
@@ -770,7 +736,7 @@ The setting that controls whether rejected items are hidden from Zotero's native
 
 If:
 
-**Filter Native Feed View**
+**Apply Filters**
 
 is disabled, a rejected item may remain visible in Zotero's item list.
 
@@ -890,9 +856,9 @@ For example:
 
 A failed effect is not falsely marked as completed.
 
-## Action labels and receipts
+## Action names and receipts
 
-The human-readable Action label is used to explain and identify matches to the user.
+The human-readable Action name is used to explain and identify matches to the user.
 
 It is not itself part of the Action's semantic receipt signature.
 
@@ -998,7 +964,7 @@ RSSrch processes it as follows:
 ```text
 New feed item
 ↓
-RSSrch Active
+RSSrch Processing
 ↓
 Queued enrichment completes
 ↓
@@ -1028,7 +994,7 @@ Add manual tag "rssrch:priority"
 
 Notification queue
 ↓
-Show matched paper with Score and Action label
+Show matched paper with Score and Action name
 ```
 
 After successful execution, RSSrch records the completed effects so duplicate processing does not simply perform them again.

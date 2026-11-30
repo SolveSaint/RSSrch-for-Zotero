@@ -1,5 +1,5 @@
 ---
-updated: 08/27/2026 7:27 PM
+updated: 2026-11-30
 title: Reader Workflow
 description: Review Zotero feed items with RSSrch effective metadata, rule highlights, relevance scores, read controls, research actions, and an integrated abstract-focused Reader.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/reader-workflow
@@ -114,12 +114,12 @@ Different selections produce different views.
 
 When no folder, feed, or feed item is selected, RSSrch displays its Reader home view.
 
-The home view provides quick reminders for:
+The home view offers **Research Setup…** and **Edit Rules…**. Its guides cover:
 
 - feed navigation
 - Unread Only
 - Feed Folders
-- RSSrch Active
+- RSSrch Processing
 - scoring
 - Admission
 - tag-based research context
@@ -144,7 +144,7 @@ Selecting a native Zotero feed without selecting a feed item displays the feed d
 The dashboard can show:
 
 - feed name
-- RSSrch Active state
+- RSSrch Processing state
 - effective processing state
 - visible item count
 - on-demand Score metrics
@@ -202,9 +202,10 @@ The upper-right area of the Article section contains the primary triage controls
 The available actions are:
 
 - **Open Article**
-- **Mark As Read** or **Mark As Unread**
+- **Mark Read** or **Mark Unread**
 - **Add to My Library**
-- **Copy Item**
+- **Add to Collection** (folder icon beside **Article**)
+- **Copy Article**
 - Reader theme selection
 
 These controls act on the currently selected Zotero feed item.
@@ -235,7 +236,7 @@ Article URL available?
 
 RSSrch delegates article opening to Zotero's normal URI handling.
 
-## Mark As Read and Mark As Unread
+## Mark Read and Mark Unread
 
 The Reader provides an explicit control for changing the Zotero feed item's read state.
 
@@ -243,10 +244,10 @@ The button changes according to the current state:
 
 ```text
 Unread item
-→ Mark As Read
+→ Mark Read
 
 Read item
-→ Mark As Unread
+→ Mark Unread
 ```
 
 RSSrch uses Zotero's feed-item read mechanism.
@@ -273,9 +274,7 @@ RSSrch provides an **Unread Only** triage mode.
 
 Open:
 
-**Tools → RSSrch → Feed View → Unread Only (U)**
-
-or press:
+the feed list or Reader and press:
 
 **U**
 
@@ -313,84 +312,25 @@ It is ignored while typing in editable controls.
 
 This prevents ordinary text entry elsewhere in Zotero from unexpectedly toggling Unread Only mode.
 
-## The selected item stays visible when marked read
+## Reading with Unread Only enabled
 
-Unread Only has special selection handling.
+Select an unread article yourself and leave it selected for three seconds to mark it read automatically. Moving sooner cancels the timer. A restored selection or a background list update does not start it. Use **Mark Unread** to undo the read state.
 
-Suppose you are reading an unread paper with Unread Only enabled:
+Articles you review stay visible for this visit, including after you move to another paper. Their styling and the unread count update immediately. Refresh the feed or folder, or leave and reopen the source, to see only the remaining unread articles. Use Up/Down to move through the list after scrolling the abstract. Search fields keep their normal keyboard controls.
 
-```text
-Paper selected
-↓
-Mark As Read
-```
+## Save a paper or add it to a collection
 
-RSSrch does not immediately remove the selected paper from underneath you.
+Choose **Add to My Library** to save a normal Zotero library item. To file it immediately, click the **Add to Collection** folder icon beside **Article** and choose a destination. Recent collections appear first, followed by the full hierarchy. RSSrch reuses an existing match. If several library copies match, choose which one to file. **Edit → Undo** reverses collection filing and keeps the saved library item. **Redo** files it again.
 
-The currently selected item remains temporarily pinned in the visible queue.
+Zotero’s translator and publisher access determine the attachments available. RSSrch checks for challenge pages. Under **Settings → RSSrch → Article saving**, **Save Fallback Page Snapshots** controls saving a publisher snapshot when a feed record is used. It is off by default. A saved paper may have no PDF.
 
-When you deliberately move to another item, the previously read paper can then disappear from the Unread Only presentation.
+Under **Hide Library**, the newly saved paper stays selected until you move away. A matching article offers **Show in My Library**. See [[Feeds Workspace and Filters]].
 
-Conceptually:
-
-```text
-Read current paper
-↓
-Current selection remains visible
-↓
-Move to another paper
-↓
-Previously read paper leaves Unread Only queue
-```
-
-This prevents a read-state update from automatically removing the current row, selecting the next paper, marking that paper read, and cascading through the unread list.
-
-It is specifically designed to make sequential feed triage stable.
-
-## Add to My Library
+## Copy Article
 
 Click:
 
-**Add to My Library**
-
-to save the selected feed item to Zotero's user library.
-
-RSSrch uses Zotero's normal feed-item translation path.
-
-Conceptually:
-
-```text
-Selected Zotero FeedItem
-↓
-Zotero FeedItem translation
-↓
-My Library
-```
-
-RSSrch does not create a separate imported-paper representation.
-
-The resulting item is a normal Zotero library item.
-
-## Attachments and PDFs
-
-Because the Reader uses Zotero's normal feed-item translation path, Zotero can retrieve translator-provided attachments or PDFs when they are available.
-
-Whether a PDF is obtained depends on:
-
-- the publisher
-- the article page
-- the available Zotero translator
-- the metadata and attachment access available to Zotero
-
-RSSrch does not independently guarantee a PDF.
-
-This is the same underlying Zotero behavior used by automatic Add to My Library [[Actions]].
-
-## Copy Item
-
-Click:
-
-**Copy Item**
+**Copy Article**
 
 to copy a Markdown representation of the selected feed item to the clipboard.
 
@@ -429,25 +369,7 @@ This can be useful for:
 
 ## Copy multiple feed items
 
-The Reader's **Copy Item** button operates on one selected article.
-
-RSSrch also supports copying multiple selected feed items.
-
-Open:
-
-**Tools → RSSrch → Feed View → Copy Selected Feed Items**
-
-or right-click selected feed items and choose:
-
-**Copy Selected Feed Items**
-
-The right-click label adapts to the selection.
-
-For a single item it appears as:
-
-**Copy Feed Item**
-
-For multiple items it reports the number of selected feed items.
+Right-click a feed article and choose **Copy Article**. For a selection of several articles, the command reads **Copy N Articles**, with the number selected.
 
 Each item is copied as a structured Markdown entry.
 
@@ -777,7 +699,7 @@ This allows research highlights to remain aligned with the text actually shown i
 
 The Reader has its own theme control in the Article action area.
 
-RSSrch 1.0.0 includes:
+Reader theme presets include:
 
 - **Zotero Default**
 - **Warm Graphite**
@@ -847,7 +769,7 @@ For example:
 ```text
 3 duplicate feed copies
 ↓
-Mark As Read
+Mark Read
 ↓
 all 3 copies marked read
 ```
@@ -855,7 +777,7 @@ all 3 copies marked read
 Likewise:
 
 ```text
-Mark As Unread
+Mark Unread
 ↓
 all represented copies marked unread
 ```
@@ -914,7 +836,7 @@ This avoids leaving the lower reading area empty when a feed or RSSrch folder is
 
 The feed dashboard can show:
 
-- RSSrch Active state
+- RSSrch Processing state
 - effective processing state
 - visible item count
 - Score metrics
@@ -926,7 +848,7 @@ The Active state can be changed directly from the dashboard.
 The folder dashboard can show:
 
 - folder name
-- folder RSSrch Active state
+- folder RSSrch Processing state
 - effective state after inheritance
 - direct feed count
 - item count
@@ -943,25 +865,26 @@ Feed and folder dashboards do not automatically calculate the more expensive Sco
 
 Click:
 
-**Load Current Score**
+**Calculate Scores**
 
 to calculate them.
 
 After metrics have been loaded, the control becomes:
 
-**Reload Current Score**
+**Recalculate Scores**
 
 The dashboard can then display:
 
-- Current Score
 - Total Score
 - Hit Rate
-- High Value
+- High-Scoring Articles
 - Max Score
 
 This separates ordinary navigation from additional score-history work.
 
 These dashboard metrics are part of RSSrch's Feed Value system and are distinct from the single-paper Relevance Score displayed in the Reader.
+
+For comparisons across subscriptions, see [[Feed Performance]].
 
 ## A practical triage workflow
 
@@ -1030,9 +953,9 @@ Open Article
 
 Add to My Library
 
-Copy Item
+Copy Article
 
-Mark As Read
+Mark Read
 ```
 
 without leaving the feed-review workspace.

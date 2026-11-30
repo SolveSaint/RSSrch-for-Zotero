@@ -1,7 +1,7 @@
 ---
-updated: 08/27/2026 5:51 PM
+updated: 2026-11-30
 title: Installation
-description: Install RSSrch 1.0.0 in Zotero 10 and prepare RSSrch for first-time setup.
+description: Install the public RSSrch release in Zotero and preserve your research model when upgrading.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/installation
 tags:
   - getting-started
@@ -10,61 +10,16 @@ tags:
   - rssrch
 ---
 
-RSSrch 1.0.0 is a research workflow plugin for **Zotero 10**.
+RSSrch 1.2.0 targets Zotero 10 or later on Windows 11.
 
-## Install RSSrch
+1. Download **rssrch-v1.2.0.xpi** from the [RSSrch 1.2.0 release](https://github.com/SolveSaint/RSSrch-for-Zotero/releases/tag/v1.2.0). If you also want the local assistant client, download and extract the release ZIP.
+2. Open **Tools → Plugins** in Zotero. In the Plugins menu, choose **Install Plugin From File…** and select the XPI.
+3. Restart Zotero if prompted. Open **Tools → RSSrch**. Choose **Research Setup…** to build a research model or **Edit Rules…** to enter rules yourself.
 
-1. Download the latest RSSrch `.xpi` file from the [RSSrch releases page](https://github.com/SolveSaint/RSSrch-for-Zotero/releases/latest).
-    
-2. Open **Zotero 10**.
-    
-3. Open **Tools → Plugins**.
-    
-4. Open the Plugins menu and choose **Install Plugin From File…**
-    
-5. Select the RSSrch `.xpi` file.
-    
+![The RSSrch submenu showing Research Setup, Edit Rules, Feed Performance and More](<assets/images/RSSrch 1.2.0 - Tools menu.png>)
 
-After installation, a new **RSSrch** submenu will appear under Zotero's **Tools** menu.
+## Upgrading and first use
 
-## First initialization
+Install the newer XPI over the existing version. RSSrch retains your rules, folder organization and settings. On a large library, individual views may take time to prepare counts or scores. You can open the workspace and use it as data becomes available. There is no required initialization scan.
 
-RSSrch may begin processing your existing feed library after installation.
-
-For large RSS libraries, initial processing can take some time because RSSrch may need to build or refresh:
-
-- feed-item metadata
-    
-- relevance and scoring data
-    
-- feed subjects and categories
-    
-- metadata enrichment information
-    
-- automatic tags
-    
-- deduplication data
-    
-- other local research indexes
-    
-
-This is expected.
-
-RSSrch stores reusable local state so this work does not need to be repeated unnecessarily.
-
-> [!warning] Large feed libraries  
-> A large existing Zotero RSS library can take several minutes or longer to initialize. Allow RSSrch to complete its initial processing before assuming something is wrong.
-
-## Next: Set up your research model
-
-Installing RSSrch does not define what is important to **your** research.
-
-RSSrch includes a guided setup system for this.
-
-Open:
-
-**Tools → RSSrch → Research Setup & Refinement…**
-
-This launches the **Research Setup Wizard**.
-
-➡️ Continue to [[First Steps]]
+You can add Zotero subscriptions before or after setup. To give Feeds its own tab, enable **Settings → RSSrch → Appearance → Feeds in Separate Tab**. Continue with [[First Steps]] or [[Feeds Workspace and Filters]].

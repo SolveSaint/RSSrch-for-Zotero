@@ -1,5 +1,5 @@
 ---
-updated: 08/27/2026 5:52 PM
+updated: 2026-11-30
 title: Feed Folders
 description: Organize Zotero RSS feeds into nested research folders and work with combined folder views in RSSrch.
 tags:
@@ -56,11 +56,7 @@ Right-click **Feeds** and choose:
 
 Enter a name for the new folder.
 
-### From the RSSrch menu
 
-Open:
-
-**Tools → RSSrch → Feed Folders → New Folder…**
 
 ## Create a subfolder
 
@@ -68,9 +64,7 @@ Right-click an existing RSSrch folder and choose:
 
 **New Subfolder…**
 
-You can also use:
 
-**Tools → RSSrch → Feed Folders → New Subfolder in Selected Folder…**
 
 The new folder is created inside the selected folder.
 
@@ -158,6 +152,10 @@ Selecting **ALS Research** displays items from:
 
 This lets a folder represent an entire research area rather than just a visual container.
 
+## Refresh a folder and interpret its count
+
+Right-click the folder and choose **Refresh Feeds** to refresh its subscriptions and descendants. Include and Exclude rules apply at every depth when **Apply Filters** is enabled. The sidebar count also reflects unread mode, hidden library matches and eligible duplicate groups. Temporary searches and tag selections narrow the list independently. See [[Feeds Workspace and Filters]] and [[Feed Refresh and Access]].
+
 ## Folder tags
 
 Selecting an RSSrch folder also expands Zotero's Tag Selector to the feeds represented by that folder.
@@ -166,7 +164,7 @@ The Tag Selector can therefore show tags from items across the selected folder a
 
 This makes it possible to explore the terminology appearing across an entire research area instead of examining one feed at a time.
 
-See [[Automatic Tags and Folder Tags]] for more information.
+See [[Feed Subjects and Tags]] for more information.
 
 ## Folder dashboard
 
@@ -195,28 +193,29 @@ Score metrics are loaded on demand.
 
 Click:
 
-**Load Current Score**
+**Calculate Scores**
 
 RSSrch can then display:
 
-- Current Score
     
 - Total Score
     
 - Hit Rate
     
-- High Value
+- High-Scoring Articles
     
 - Max Score
     
 
 After metrics have been calculated, the button becomes:
 
-**Reload Current Score**
+**Recalculate Scores**
 
 Loading these metrics on demand keeps normal folder navigation separate from the additional scoring work.
 
-## RSSrch Active
+## RSSrch Processing
+
+A feed or folder with **Inherit** follows its nearest explicit ancestor. When there is no override, processing defaults to enabled.
 
 Each RSSrch folder can control whether RSSrch processing applies to that part of the feed hierarchy.
 
@@ -236,7 +235,7 @@ The folder inherits its processing state from its parent.
 
 The current state can be changed from the folder dashboard or from the folder's right-click menu under:
 
-**RSSrch Active**
+**RSSrch Processing**
 
 The available options are:
 
@@ -244,21 +243,21 @@ The available options are:
     
 - **Off**
     
-- **Inherit from Parent**
+- **Inherit**
     
 
 The dashboard also shows the folder's **Effective** state after inheritance is resolved.
 
 > [!important]  
-> RSSrch Active controls RSSrch processing only. It does not enable or disable Zotero feed subscriptions and does not control Zotero's feed refresh behavior.
+> RSSrch Processing controls RSSrch processing only. It does not enable or disable Zotero feed subscriptions and does not control Zotero's feed refresh behavior.
 
-## Feed-level RSSrch Active settings
+## Feed-level RSSrch Processing settings
 
-Individual feeds can also have their own RSSrch Active setting.
+Individual feeds can also have their own RSSrch Processing setting.
 
 Right-click a Zotero feed and open:
 
-**RSSrch Active**
+**RSSrch Processing**
 
 The available options are:
 
@@ -266,7 +265,7 @@ The available options are:
     
 - **Off**
     
-- **Inherit from Folder**
+- **Inherit**
     
 
 This allows a feed to remain organized within a folder while using a different RSSrch processing state when needed.
@@ -277,9 +276,7 @@ Right-click an RSSrch folder and choose:
 
 **Rename…**
 
-You can also use:
 
-**Tools → RSSrch → Feed Folders → Rename Selected Folder…**
 
 Changing an RSSrch folder name does not rename the feeds contained inside it.
 
@@ -289,9 +286,7 @@ Right-click an RSSrch folder and choose:
 
 **Delete Folder…**
 
-You can also use:
 
-**Tools → RSSrch → Feed Folders → Delete Selected Folder…**
 
 RSSrch asks for confirmation before deleting the folder.
 
@@ -327,7 +322,7 @@ RSSrch can automatically group currently ungrouped feeds by provider.
 
 Open:
 
-**Tools → RSSrch → Feed Folders → Auto-Group Ungrouped Feeds by Provider**
+**Settings → RSSrch → Feed Folders → Group Unfiled Feeds**
 
 RSSrch examines ungrouped feeds and creates provider-based organization where appropriate.
 
@@ -339,7 +334,7 @@ RSSrch can export the feed-folder hierarchy as OPML.
 
 Open:
 
-**Tools → RSSrch → Setup & Export → Export Feed Folders as OPML…**
+**Tools → RSSrch → More → Export → Feeds as OPML…**
 
 The exported OPML preserves the RSSrch folder hierarchy and its feeds.
 
@@ -366,7 +361,7 @@ A folder can represent a research scope such as:
 
 Selecting that folder then gives you a combined item view and combined tag scope for the literature inside it.
 
-Combined with [[Rule Manager]], [[Relevance Scoring]], and [[Automatic Tags and Folder Tags]], this lets RSSrch organize incoming literature around the structure of the research itself.
+Combined with [[Rule Manager]], [[Relevance Scoring]], and [[Feed Subjects and Tags]], this lets RSSrch organize incoming literature around the structure of the research itself.
 
 ## Next
 

@@ -1,8 +1,7 @@
 ---
-updated: 08/26/2026 7:10 PM
+updated: 2026-11-30
 title: Rule Manager
 description: Create, edit, test, import, and export RSSrch admission, scoring, and action rules for global and individual feed scopes.
-siteurl:
 tags:
   - rule-manager
   - rules
@@ -22,17 +21,17 @@ Rules can determine:
     
 - what actions RSSrch should take when a new item meets specified criteria
     
-![[RSSrch - Rule Manager Example.png]]
+![The Edit Rules window, including its four feed workspaces and footer commands](<assets/images/RSSrch 1.2.0 - Edit Rules.png>)
 
 ## Open the Rule Manager
 
 In Zotero, open:
 
-**Tools → RSSrch → Rule Manager…**
+**Tools → RSSrch → Edit Rules…**
 
-The Rule Manager contains four workspaces:
+For Global Rules and individual feeds, the editor contains four workspaces:
 
-1. **Admission**
+1. **Filtering**
     
 2. **Score**
     
@@ -41,7 +40,7 @@ The Rule Manager contains four workspaces:
 4. **Preview**
     
 
-These represent the main stages of RSSrch rule processing.
+Preview tests the other three workspaces against stored feed articles.
 
 ## Rule scopes
 
@@ -53,6 +52,8 @@ You can edit:
     
 - rules for an individual Zotero feed
     
+
+**My Library** opens a scoring-only editor for saved papers. Choose which concepts contribute and save changes there. See [[My Library Scoring]].
 
 ### Global Rules
 
@@ -84,15 +85,13 @@ Feed-specific rules can therefore add:
 > [!important]  
 > Feed rules do not replace Global Rules. Both scopes contribute to the effective rules used for that feed.
 
-## 1. Admission
+## 1. Filtering
 
-The **Admission** workspace determines whether an item enters the RSSrch research view.
+The **1 Filtering** workspace determines whether an item enters the RSSrch research view.
 
 Admission follows this order:
 
 **Include gate → Exclude hard veto → admitted item**
-
-![[RSSrch - Rule Manager - Include Exclude.png]]
 
 The workspace contains two sections:
 
@@ -142,11 +141,11 @@ Both Include and Exclude sections allow you to control how their conditions are 
 
 Available modes are:
 
-- **ANY condition**
+- **Any condition matches**
     
-- **ALL conditions**
+- **All conditions match**
     
-- **NONE of conditions**
+- **No conditions match**
     
 
 ### ANY condition
@@ -165,7 +164,7 @@ The group matches only when none of its configured conditions match.
 
 Click:
 
-**+ Add condition**
+**Add Condition**
 
 Each condition can examine a specific Zotero or RSSrch metadata field.
 
@@ -208,7 +207,7 @@ Conditions can use:
     
 - **equals**
     
-- **matches regexp**
+- **matches regular expression**
     
 - **is empty**
     
@@ -227,6 +226,12 @@ A condition can require:
     
 
 Conditions can also be set to **Case sensitive** when needed.
+
+## Negate a condition or require terms near each other
+
+**Negate Condition** reverses one condition after its terms have been evaluated. For example, a negated Title condition with **Any term** passes when none of its terms appears. An empty field can pass a negated text test. Add **is not empty** under **All conditions match** if the field must also contain evidence.
+
+Choose **co-occurs within** when terms must occur together in one field. Create a group for each idea and enter alternatives separately in each group. Require the same sentence or set a maximum word window. For example, groups containing *soil moisture* and *measured* match “soil moisture was measured” in a four-word window. All groups must fit together, including the words inside matched phrases. Literal matching recognizes straight and curly apostrophes in keywords.
 
 ## Condition labels
 
@@ -270,7 +275,7 @@ A scoring concept contains:
 
 Click:
 
-**+ Add scoring concept**
+**Add Concept**
 
 to create one.
 
@@ -372,7 +377,7 @@ Actions can also run after metadata enrichment when an item was waiting for enri
 
 Click:
 
-**+ Add action rule**
+**Add Action**
 
 to create an action.
 
@@ -395,7 +400,7 @@ Their logic can be:
 
 - **ALL conditions must match**
     
-- **ANY condition may match**
+- **Any condition matches**
     
 
 If no additional conditions are configured, the action can operate using admission and an optional Score threshold alone.
@@ -489,27 +494,9 @@ Click:
 
 to save the current Rule Manager state for the selected scope.
 
-You can also choose:
+Use **Preview** to test the draft and **Save** to keep it.
 
-**Save + Preview**
-
-to save the rules and immediately evaluate them.
-
-## Reset Current Rules
-
-**Reset Current Rules** resets the Rule Manager editors to an empty/default rule state locally.
-
-It does not persist that reset until you click **Save**.
-
-This makes it possible to inspect a reset state without immediately replacing your saved rules.
-
-## Clear Saved Rules
-
-**Clear Saved Rules** removes the stored rules for the current scope.
-
-Unlike **Reset Current Rules**, this changes the saved rule state directly.
-
-Use this only when you intend to remove the configured rules from that scope.
+For a text report of the saved rules applied to a feed, choose **More → Copy Rule Report…**. For false negatives, see [[Preview and Rule Testing]].
 
 ## Import rules
 
@@ -517,12 +504,12 @@ Open the **Import** menu at the bottom of the Rule Manager.
 
 It provides:
 
-- **Import Rules From Paste…**
+- **Paste Rules…**
     
-- **Research Setup & Refinement Wizard…**
+- **Research Setup…**
     
 
-### Import Rules From Paste
+### Paste Rules
 
 RSSrch's current rule import format is:
 
@@ -534,26 +521,28 @@ Paste a compatible ruleset into the import window.
 
 Choose an import mode:
 
-- **Merge Into Current Scope**
+- **Merge**
     
-- **Replace Current Scope**
+- **Replace**
     
 
 Then click:
 
-**Validate Import**
+**Validate**
 
 RSSrch validates the complete import before changing any rules.
 
 If validation succeeds, review the summary and click:
 
-**Apply Import**
+**Apply**
 
 If validation fails, RSSrch does not partially apply the rules.
 
 ### Merge
 
 Merge preserves the existing rule model and combines compatible incoming rules with it while avoiding duplicate terms and rules where possible.
+
+Legacy v1–v4 imports are supported. When revising the meaning of an existing negated or proximity condition, use Replace with the complete intended scope. Merge retains distinct predicates.
 
 ### Replace
 
@@ -562,11 +551,11 @@ Replace makes the imported Include, Exclude, Score, and Actions sections authori
 > [!important]  
 > A complete AI-generated replacement research model should normally be imported as **Replace** when the instructions that generated the model specify replacement.
 
-## Research Setup & Refinement Wizard
+## Research Setup
 
 The Rule Manager also provides direct access to:
 
-**Import → Research Setup & Refinement Wizard…**
+**Import → Research Setup…**
 
 For most new users, the [[First Steps|Research Setup Wizard]] is the recommended way to create the initial research model.
 
@@ -576,7 +565,7 @@ The Rule Manager is then used to inspect, test, and manually refine that model.
 
 Open the **Export** menu for additional tools.
 
-### Copy Current Rules JSON
+### Copy Rules JSON
 
 Copies the complete current Rule Manager configuration to the clipboard using:
 
@@ -597,11 +586,11 @@ This is useful for:
 - development and troubleshooting
     
 
-### Export AI Setup Package
+### Rule Setup Package…
 
 Creates the RSSrch AI setup/refinement package used to analyze and refine the research model with an external AI system.
 
-### Export Rejected Items for Audit
+### Export Rejected Articles
 
 Exports information about items rejected by the rule model so the filtering behavior can be reviewed.
 
@@ -624,7 +613,7 @@ RSSrch separates three different questions:
 
 Use:
 
-**Admission → Include / Exclude**
+**Filtering → Include / Exclude**
 
 ### 2. How important is this paper to the research?
 
@@ -654,7 +643,7 @@ For a research model created through the Wizard:
     
 3. Open the **Rule Manager**.
     
-4. Review the **Admission** rules.
+4. Review the **Filtering** rules.
     
 5. Review the **Score** concepts and weights.
     
@@ -667,7 +656,7 @@ For a research model created through the Wizard:
 9. Save the refined rules.
     
 
-As your research develops, the Rule Manager can be used for targeted manual changes, while the **Research Setup & Refinement Wizard** can perform broader AI-assisted refinement of the model.
+As your research develops, the Rule Manager can be used for targeted manual changes, while the **Research Setup** can perform broader AI-assisted refinement of the model.
 
 ## Next
 

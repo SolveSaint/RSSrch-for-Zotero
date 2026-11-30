@@ -1,5 +1,5 @@
 ---
-updated: 08/27/2026 7:26 PM
+updated: 2026-11-30
 title: Metadata Enrichment
 description: Understand how RSSrch supplements sparse Zotero feed metadata with abstracts, creators, publication details, subjects, DOI information, and provenance-aware metadata from external sources.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/metadata-enrichment
@@ -44,23 +44,7 @@ Zotero remains responsible for:
 - feed refresh
 - native item management
 
-RSSrch adds an enrichment layer on top of that data.
-
-Conceptually:
-
-```text
-Zotero feed item
-↓
-Native feed metadata
-+
-RSSrch enrichment overlay
-↓
-Effective research metadata
-```
-
-Most enriched metadata is stored in RSSrch's persistent enrichment data rather than written back over Zotero's original feed fields.
-
-This allows RSSrch to improve research presentation, rules, and scoring without taking ownership of Zotero's feed records.
+RSSrch writes accepted titles, abstracts, creators, identifiers and other supported fields to the Zotero feed item. Open its right-hand **Info** pane to inspect the saved result. RSSrch records original values and the source of each accepted change separately from the expiring lookup cache.
 
 ## Enrichment does not create My Library items
 
@@ -218,200 +202,17 @@ use enriched creators
 
 RSSrch can also repair a recognizable inverted-initial pattern for effective feed presentation when appropriate.
 
-## The enrichment overlay
+## What Zotero saves
 
-A successful enrichment record can retain metadata such as:
+The native Info pane, Reader, and matching rules can all use accepted values. RSSrch keeps provenance and protects manual edits. On a feed reload it can restore accepted values from local records while RSSrch is enabled. Fields unavailable for the native item type can still appear in RSSrch. Selecting several articles together does not start a bulk write-back.
 
-```text
-Abstract
-DOI
-Publication / Source
-Publisher
-Section / Article Type
-Date
-Volume
-Issue
-Pages
-ISSN
-Language
-Rights
-Creators
-Subjects / Keywords
-```
+Accepted publisher subjects become automatic Zotero tags when Zotero’s automatic-tag setting permits them. See [[Feed Subjects and Tags]].
 
-RSSrch also records provenance for resolved fields.
+## Automatic attempts
 
-This allows the system to distinguish information obtained from sources such as:
+Enable **Settings → RSSrch → Article Details → Automatically Fetch Feed Article Details**. RSSrch checks eligible items from feeds with effective processing enabled. Missing titles and missing creators are independent reasons to fetch details, as are gaps in abstracts, identifiers or subjects when sufficient identity is available.
 
-```text
-feed
-publisher resolver
-structured page metadata
-PubMed / Europe PMC
-Zotero DOI search
-Zotero web translator
-```
-
-The RSSrch Reader can indicate that an item contains enriched metadata and identify the resolver or resolver chain that contributed it.
-
-## Automatic subject tags are different
-
-Most enrichment values remain in the RSSrch overlay.
-
-Accepted subject and keyword metadata can also be applied to the Zotero feed item as **automatic Zotero tags** when Zotero automatic tags are enabled.
-
-Conceptually:
-
-```text
-Publisher / structured subject metadata
-↓
-RSSrch validates subject term
-↓
-RSSrch enrichment overlay
-↓
-Zotero automatic tag
-```
-
-Those automatic tags become available through RSSrch's:
-
-**Feed Subjects**
-
-field.
-
-See [[Feed Subjects and Tags]] for the distinction between:
-
-- Feed Subjects
-- Tags
-- Manual Tags
-
-## What triggers automatic enrichment
-
-RSSrch does not automatically perform an expensive metadata lookup merely because any possible metadata field is empty.
-
-Automatic enrichment focuses on research-useful deficiencies.
-
-An item can be considered sparse when it has problems such as:
-
-```text
-Abstract missing
-Abstract weak
-Abstract brief
-
-Creators missing
-Creators low quality
-
-Publication / Source missing
-
-Publication date missing
-
-Subject-tag enrichment unresolved
-Subject tags discovered but not yet applied
-```
-
-The item must also provide enough external identity for lookup through:
-
-- an article URL
-- a DOI
-
-If neither is available, RSSrch does not attempt normal automatic external enrichment.
-
-## Some fields are recovered opportunistically
-
-Not every missing field independently triggers an automatic enrichment request.
-
-For example, a missing:
-
-```text
-DOI
-Publisher
-Section
-Volume
-Issue
-Pages
-ISSN
-Language
-```
-
-does not necessarily cause an otherwise complete feed item to enter the automatic sparse-item queue by itself.
-
-However, if the item is being enriched for another qualifying reason, RSSrch can recover those additional fields opportunistically.
-
-For example:
-
-```text
-Weak abstract
-↓
-Item requires enrichment
-↓
-Resolver also finds:
-DOI
-Publisher
-Volume
-Issue
-Subjects
-↓
-Those useful values can be retained too
-```
-
-This keeps automatic network processing focused on metadata gaps that materially affect the research workflow.
-
-## New feed items are enriched automatically when needed
-
-When Zotero receives a new feed item, RSSrch examines it through the new-item processing path.
-
-Conceptually:
-
-```text
-New Zotero feed item
-↓
-RSSrch Active?
-↓
-Metadata Enrichment enabled?
-↓
-Does item need enrichment?
-│
-├── No → continue RSSrch processing
-│
-└── Yes
-    ↓
-    Queue metadata enrichment
-    ↓
-    Resolve available metadata
-    ↓
-    Refresh evaluation data
-    ↓
-    Admission
-    ↓
-    Relevance Score
-    ↓
-    Actions
-```
-
-This ordering is important.
-
-If a new item is queued for enrichment, RSSrch waits for that enrichment operation before executing [[Actions]].
-
-The item is then evaluated with the best effective metadata available from that processing pass.
-
-## RSSrch Active also controls automatic enrichment
-
-Automatic enrichment is part of RSSrch processing.
-
-If a feed's effective **RSSrch Active** state is disabled:
-
-```text
-Zotero refreshes feed
-↓
-New feed item stored normally
-↓
-RSSrch processing disabled
-↓
-No automatic RSSrch enrichment
-```
-
-Zotero continues to manage the subscription and refresh it normally.
-
-See [[Feed Folders]] for the RSSrch Active inheritance model.
+Each eligible feed item receives one automatic attempt. RSSrch remembers the attempt across restarts, including incomplete results, errors and lookups with no data. On startup, it checks unhandled articles in small batches after Zotero is ready. A feed refresh or expired cache does not grant a second automatic attempt. Use a manual command to retry a particular paper.
 
 ## Enrichment can affect Admission and Score
 
@@ -468,215 +269,16 @@ This prevents an Action from firing prematurely based only on the sparse initial
 
 If enrichment finds no additional information, normal RSSrch processing still continues using the metadata that is available.
 
-## Open the Enrichment menu
-
-Open:
-
-**Tools → RSSrch → Enrichment**
-
-The normal release menu contains:
-
-- **Enrich Feed Metadata + Subjects**
-- **Enrich Selected Feed Metadata Now**
-- **Enrich Feed Metadata + Subjects Now…**
-- **Backfill Feed Subject Tags…**
-
-Each command serves a different purpose.
-
-## Enrich Feed Metadata + Subjects
-
-The checkbox:
-
-**Enrich Feed Metadata + Subjects**
-
-controls normal automatic/background metadata enrichment.
-
-It is enabled by default.
-
-When enabled, RSSrch can automatically process sparse new feed items and maintain enrichment data.
-
-When disabled, new automatic enrichment work is not queued.
-
-Disabling enrichment does not erase enrichment data that RSSrch has already resolved.
-
-It also does not remove automatic subject tags that have already been applied.
-
-Existing enrichment information therefore remains available even when future automatic enrichment is turned off.
-
-## Disabling enrichment cancels queued work
-
-When automatic enrichment is disabled, RSSrch removes work that is still waiting in the enrichment queue.
-
-An operation that is already actively resolving may still finish.
-
-Conceptually:
-
-```text
-Disable enrichment
-↓
-Queued items cancelled
-↓
-No new automatic work queued
-
-Already active lookup
-↓
-may finish
-```
-
-This avoids unnecessarily continuing a large waiting queue after the user has disabled the feature.
-
-## Enabling enrichment can perform a bounded catch-up scan
-
-When Metadata Enrichment is turned back on, RSSrch schedules a bounded scan for sparse feed metadata.
-
-The scan considers RSSrch-active feeds and prioritizes eligible items requiring enrichment.
-
-It does not launch an unbounded synchronous whole-library refresh.
-
-This allows enrichment to resume progressively without blocking Zotero with a full rescan.
-
-## Background priority
-
-The automatic queue prioritizes items according to research usefulness and metadata need.
-
-Higher priority is given to factors such as:
-
-- unread items
-- missing abstracts
-- weak abstracts
-- brief abstracts
-- missing or poor creators
-- missing publication information
-- missing publication date
-- unresolved subject-tag enrichment
-
-This means an unread article with no useful abstract normally receives attention before an older item with only a minor metadata deficiency.
-
-## Enrich Selected Feed Metadata Now
-
-To explicitly refresh selected feed items, use:
-
-**Tools → RSSrch → Enrichment → Enrich Selected Feed Metadata Now**
-
-The same operation is also available from the feed-item context menu as:
-
-**Enrich Feed Metadata Now**
-
-Select one or more Zotero feed items first.
-
-This command performs a **forced enrichment refresh** of the selected items.
-
-Unlike normal automatic processing, it does not require the item to pass the sparse-metadata test.
-
-This makes it useful when:
-
-- metadata appears incorrect or incomplete
-- a resolver has recently improved
-- you want to retry a specific article
-- you want the strongest available manual enrichment path
-
-## Manual enrichment can run even when automatic enrichment is disabled
-
-The selected-item command is an explicit user request.
-
-For that reason, it uses the forced enrichment path.
-
-The automatic **Enrich Feed Metadata + Subjects** toggle controls normal background processing, but it does not prevent an explicit selected-item forced refresh.
-
-So:
-
-```text
-Automatic enrichment:
-OFF
-
-User chooses:
-Enrich Selected Feed Metadata Now
-
-↓
-explicit enrichment can still run
-```
-
-This allows automatic enrichment to remain disabled while individual papers are enriched on demand.
-
-## Single-item manual enrichment has an additional fallback
-
-RSSrch deliberately avoids expensive browser-based translation during automatic background enrichment.
-
-However, when **one feed item** is explicitly selected for manual enrichment, RSSrch can use Zotero's browser-based web translator as a final fallback if lighter methods have not resolved the important metadata gaps.
-
-Conceptually:
-
-```text
-Single selected item
-↓
-DOI / structured / publisher resolvers
-↓
-Important gaps still remain?
-↓
-Zotero web translator fallback
-```
-
-This is reserved for a deliberate single-item operation because browser translation is substantially more expensive than structured metadata requests.
-
-## Multi-item enrichment avoids browser translation
-
-If multiple feed items are selected:
-
-```text
-Multiple selected items
-↓
-Forced enrichment
-↓
-Lightweight DOI / structured / publisher resolution
-↓
-No HiddenBrowser web-translation fallback
-```
-
-This prevents a large manual selection from launching many expensive browser translation operations.
-
-The same principle applies to normal automatic/background enrichment.
-
-Automatic queues do **not** launch the browser translator.
-
-## Enrich Feed Metadata + Subjects Now
-
-Open:
-
-**Tools → RSSrch → Enrichment → Enrich Feed Metadata + Subjects Now…**
-
-RSSrch asks you to choose a feed.
-
-It then identifies items in that feed that:
-
-- currently need metadata enrichment
-- do not already have a sufficiently fresh enrichment result
-
-Those sparse items are prioritized and added to the normal enrichment queue.
-
-This is useful when you want to process incomplete metadata for one particular feed without forcing a refresh of every item.
-
-Unlike **Enrich Selected Feed Metadata Now**, this command respects the normal sparse-item and enrichment-cache logic.
-
-## Backfill Feed Subject Tags
-
-Open:
-
-**Tools → RSSrch → Enrichment → Backfill Feed Subject Tags…**
-
-This is a specialized enrichment maintenance operation for subject metadata.
-
-It can:
-
-- clean rejected automatic placeholder subjects
-- complete stale subject-tag enrichment
-- retry eligible still-untagged articles through a bounded subject fallback
-- apply accepted terms as Zotero automatic tags
-
-The backfill requires Metadata Enrichment to be enabled.
-
-Manual Zotero tags are not removed or converted.
-
-See [[Feed Subjects and Tags]] for the complete subject-tag model.
+## Update details manually
+
+| What needs attention | What to do |
+| --- | --- |
+| One article | Right-click it and choose **Fetch Article Details**. This forces a retry, including when automatic fetching is off. A single explicit request can use Zotero’s web translator after lighter lookups. |
+| Several selected articles | Right-click and choose **Update N Articles**. RSSrch queues the selection and avoids launching a browser translator for each paper. |
+| One subscription | Choose **Tools → RSSrch → More → Advanced → Update Feed Details…** and select the feed to check for incomplete or stale details. |
+| Automatic subjects across feeds | Enable enrichment, then choose **Tools → RSSrch → More → Advanced → Repair Subject Tags…**. Confirm the operation. RSSrch reports preparation and processing progress and preserves manual tags. |
+
+If a publisher blocked the first attempt, see [[Feed Refresh and Access]]. After successful verification, retry **Fetch Article Details** on the article. RSSrch can reuse a verified session for the same HTTPS origin.
 
 ## How RSSrch resolves metadata
 
@@ -738,7 +340,7 @@ This is one of the primary lightweight enrichment paths.
 
 RSSrch also contains targeted resolver adapters for sources where a specialized path provides better or more efficient metadata.
 
-RSSrch 1.0.0 includes specialized support involving sources such as:
+RSSrch uses specialized resolvers for sources including:
 
 - Europe PMC / PubMed
 - bioRxiv
@@ -778,7 +380,7 @@ Zotero metadata search
 ↓
 translated metadata
 ↓
-RSSrch enrichment overlay
+identity and quality checks before accepted fields are saved
 ```
 
 The DOI path is one enrichment source among several.
@@ -876,55 +478,9 @@ Accepted subjects are deduplicated case-insensitively before they are retained.
 
 See [[Feed Subjects and Tags]] for more details.
 
-## Caching avoids unnecessary repeated requests
+## Caching and retries
 
-RSSrch maintains a persistent enrichment cache.
-
-Before performing a normal enrichment lookup, RSSrch checks whether a suitable recent result already exists.
-
-Possible cached states include:
-
-```text
-success
-no data
-error
-```
-
-Successful enrichment, unsuccessful lookups, and failures use different retry behavior.
-
-This prevents RSSrch from repeatedly requesting the same unavailable metadata every time an item is displayed or evaluated.
-
-## Manual selected-item enrichment bypasses normal freshness
-
-The explicit:
-
-**Enrich Selected Feed Metadata Now**
-
-command is different.
-
-It uses a forced refresh.
-
-So:
-
-```text
-Fresh cached result
-+
-normal background processing
-↓
-reuse cache
-```
-
-while:
-
-```text
-Fresh cached result
-+
-explicit selected-item enrichment
-↓
-perform forced refresh
-```
-
-This gives the user a direct way to retry an article without deleting enrichment state manually.
+RSSrch caches resolved metadata and lookup outcomes to reduce repeated requests. The persistent record of an automatic attempt is separate. A manual **Fetch Article Details** can retry a paper even if a prior attempt returned no data or a cache entry is still fresh.
 
 ## Session request caching
 
@@ -1067,9 +623,7 @@ Enriched via [resolver]
 
 ### Zotero feed item list
 
-RSSrch can display effective enrichment-derived creator and date information in Zotero's native feed-item columns without rewriting the underlying feed fields.
-
-This improves the feed list while preserving Zotero's native data record.
+Accepted fields supported by the Zotero item type appear on the native feed item. The list and Info pane can therefore show the improved data. Original-value records preserve what came from the feed.
 
 ### Rules and scoring
 
@@ -1085,49 +639,7 @@ That means enrichment can improve the evidence available to:
 
 Accepted subject metadata can be applied as automatic Zotero tags and becomes available through the **Feed Subjects** field.
 
-## Native data and effective data are different concepts
-
-It is useful to distinguish:
-
-```text
-Native feed data
-```
-
-from:
-
-```text
-Effective RSSrch data
-```
-
-For example:
-
-```text
-Native abstract:
-short publisher summary
-
-Enrichment abstract:
-full structured abstract
-
-Effective RSSrch abstract:
-full structured abstract
-```
-
-The native Zotero feed record can remain unchanged while RSSrch uses the better effective value for research processing and presentation.
-
-This separation is central to the enrichment design.
-
-## Recommended workflow
-
-For normal use:
-
-1. Leave **Enrich Feed Metadata + Subjects** enabled.
-2. Allow new feed items to be enriched automatically when they contain research-relevant metadata gaps.
-3. Use the RSSrch Reader and rule diagnostics to inspect the resulting effective metadata.
-4. Use **Enrich Selected Feed Metadata Now** when a specific paper still appears incomplete.
-5. Use the single-item manual command when the strongest browser-translation fallback may be useful.
-6. Use **Enrich Feed Metadata + Subjects Now…** when one feed contains many sparse items that should be processed.
-7. Use **Backfill Feed Subject Tags…** only when subject-tag completion or cleanup is needed.
-8. Keep Zotero automatic tags enabled if enrichment-derived Feed Subjects should be written as automatic tags.
+For one article, compare Zotero’s **Info** pane with the Reader’s metadata and subjects. For a later manual retry, use **Fetch Article Details** and inspect the fields again.
 
 ## Metadata Enrichment as part of the research pipeline
 

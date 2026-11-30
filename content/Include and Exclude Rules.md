@@ -1,5 +1,5 @@
 ---
-updated: 08/27/2026 7:24 PM
+updated: 2026-11-30
 title: Include and Exclude Rules
 description: Control which feed items are admitted by the RSSrch research model using Include admission gates and Exclude hard vetoes.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/include-and-exclude-rules
@@ -32,7 +32,7 @@ After that, RSSrch checks the Exclude rules.
 
 If an applicable Exclude rule matches, the item is rejected even if it passed the Include gate.
 
-When **Filter Native Feed View** is enabled, which it is by default, items that fail Admission are filtered from the Zotero feed item view.
+When **Apply Filters** is enabled, which it is by default, items that fail Admission are filtered from the Zotero feed item view.
 
 Admission also controls downstream RSSrch behavior such as Actions, regardless of whether native feed-view filtering is currently enabled.
 
@@ -51,18 +51,18 @@ Admission rules are configured in the [[Rule Manager]].
 
 In Zotero, open:
 
-**Tools → RSSrch → Rule Manager…**
+**Tools → RSSrch → Edit Rules…**
 
-Select the **Admission** workspace.
+Select the **1 Filtering** workspace.
 
-The Admission workspace contains two sections:
+The Filtering workspace contains two sections:
 
 1. **Include**
     
 2. **Exclude**
     
 
-![[RSSrch - Rule Manager - Include Exclude.png]]
+![Edit Rules with the Filtering workspace selected](<assets/images/RSSrch 1.2.0 - Edit Rules.png>)
 
 ## Include rules
 
@@ -104,7 +104,7 @@ motor neuron disease
 motor neuron degeneration
 ```
 
-With **ANY condition** or **ANY term** logic, an item matching one of those signals could pass the Include gate.
+With **Any condition matches** or **ANY term** logic, an item matching one of those signals could pass the Include gate.
 
 The exact rule design depends on the scope of the research model.
 
@@ -232,11 +232,11 @@ Both Include and Exclude sections allow conditions to be combined using group lo
 
 Available modes are:
 
-- **ANY condition**
+- **Any condition matches**
     
-- **ALL conditions**
+- **All conditions match**
     
-- **NONE of conditions**
+- **No conditions match**
     
 
 ### ANY condition
@@ -251,7 +251,7 @@ Condition 2: Abstract contains amyotrophic lateral sclerosis
 Condition 3: Feed Subjects contains motor neuron disease
 ```
 
-With **ANY condition**, matching any one of these conditions is sufficient for the group to match.
+With **Any condition matches**, matching any one of these conditions is sufficient for the group to match.
 
 ### ALL conditions
 
@@ -266,7 +266,7 @@ Condition 1: Abstract contains stress terminology
 Condition 2: Abstract contains receptor regulation terminology
 ```
 
-With **ALL conditions**, the item must satisfy both conditions.
+With **All conditions match**, the item must satisfy both conditions.
 
 ### NONE of conditions
 
@@ -280,7 +280,7 @@ Use this mode carefully, especially in Exclude rules, because negative logic can
 
 Click:
 
-**+ Add condition**
+**Add Condition**
 
 Each condition examines a specific Zotero or RSSrch metadata field.
 
@@ -365,7 +365,7 @@ Requires the complete field value to match.
 
 This can be useful for structured metadata such as a publication name or DOI.
 
-### matches regexp
+### matches regular expression
 
 Evaluates the field using a regular expression.
 
@@ -382,6 +382,12 @@ No term list is required.
 Matches when the selected field contains a value.
 
 No term list is required.
+
+## Negate a condition or require terms near each other
+
+**Negate Condition** reverses one condition after its terms have been evaluated. For example, a negated Title condition with **Any term** passes when none of its terms appears. An empty field can pass a negated text test. Add **is not empty** under **All conditions match** if the field must also contain evidence.
+
+Choose **co-occurs within** when terms must occur together in one field. Create a group for each idea and enter alternatives separately in each group. Require the same sentence or set a maximum word window. For example, groups containing *soil moisture* and *measured* match “soil moisture was measured” in a four-word window. All groups must fit together, including the words inside matched phrases. Literal matching recognizes straight and curly apostrophes in keywords.
 
 ## Multiple terms
 
@@ -577,11 +583,11 @@ Review article filter
 
 Clear labels become increasingly useful as the research model grows.
 
-## Filter Native Feed View
+## Apply Filters
 
 Admission and feed-view filtering are related but separate concepts.
 
-When **Filter Native Feed View** is enabled, RSSrch uses Admission results to filter rejected items from Zotero's native feed item view.
+Under **Settings → RSSrch → Feed View**, **Apply Filters** controls visibility in subscriptions, the Feeds root and nested folders. When enabled, RSSrch uses Admission results to filter rejected items from Zotero's native feed item view.
 
 This setting is enabled by default.
 
@@ -678,7 +684,7 @@ RSSrch can export rejected items for detailed false-negative review.
 
 In the Rule Manager, open the **Export** menu and choose:
 
-**Export Rejected Items for Audit…**
+**Export Rejected Articles…**
 
 The rejected-items audit evaluates the **saved** RSSrch rules for the selected feed view.
 
@@ -743,7 +749,7 @@ Admission also determines whether downstream RSSrch Actions are eligible to run.
 
 An item rejected by Include or Exclude rules does not proceed as an admitted item for Actions.
 
-This remains true even if **Filter Native Feed View** is disabled.
+This remains true even if **Apply Filters** is disabled.
 
 Feed-view visibility therefore should not be confused with Admission status.
 
@@ -773,7 +779,7 @@ When building or refining Admission rules:
     
 11. Save the refined model.
     
-12. Use **Export Rejected Items for Audit** when you want to inspect false negatives under the saved rule configuration.
+12. Use **Export Rejected Articles** when you want to inspect false negatives under the saved rule configuration.
     
 
 ## Next
