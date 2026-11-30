@@ -21,6 +21,8 @@ assistant-tools\assistant-client.bat capabilities
 assistant-tools\assistant-client.bat authorize
 ```
 
+![Assistant access in Zotero Settings with Copy Connection Instructions and the Read RSSrch Data checkbox](<assets/images/RSSrch 1.2.0 - Assistant access.png>)
+
 ## Choose what the assistant can do
 
 | Setting | What it enables |
@@ -32,6 +34,19 @@ assistant-tools\assistant-client.bat authorize
 | **Recalculate Scores** | Recalculate stored scores for chosen feeds. |
 | **Edit Rules & Scoring** | Preview and apply Global or per-feed rule changes, including Actions. |
 | **Manage Subscriptions** | Preview and apply additions, edits or removals. Removing a subscription deletes its stored feed items. |
+
+## Find the right command
+
+| Task | Client commands |
+| --- | --- |
+| Check the connection | `capabilities`, `authorize` |
+| Find sources and destinations | `feeds`, `folders`, `searches`, `collections` |
+| Read articles and request details | `query`, `next`, `get`, `enrich` |
+| Save one article or a batch | `save`, `save-status`, `save-batch`, `save-batch-status` |
+| Recover a missing PDF | `pdf-recover`, `pdf-recover-status` |
+| Review and change rules | `rules-get`, `rules-preview`, `rules-apply`, `rules-history` |
+| Review and change subscriptions | `feed-get`, `feed-preview`, `feed-apply` |
+| Compare feeds and update score history | `feed-value-ranking`, `feed-value-history`, `feed-value-refresh`, `feed-value-status` |
 
 ## Check the result
 

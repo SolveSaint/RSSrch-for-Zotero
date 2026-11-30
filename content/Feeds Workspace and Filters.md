@@ -26,6 +26,8 @@ RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded
 
 **Settings → RSSrch → Feed View → Apply Filters** controls whether Include and Exclude rules hide rejected articles. Turn it off to inspect the original feed alongside its scores. **Hide Duplicates** controls which copies appear. Press **U** in the feed list or Reader for **Unread Only**. Reviewed articles stay visible for the rest of that visit. Refresh or reopen the source to start again with unread articles.
 
+![Feed View settings showing Hide Duplicates, Apply Filters and the separate Group Unfiled Feeds command](<assets/images/RSSrch 1.2.0 - Feed view settings.png>)
+
 ## Why the count can differ from the rows on screen
 
 A sidebar count follows the source’s normal visibility settings, including rules, duplicate hiding, library membership and unread mode. An article you just read stops contributing to the unread count immediately, even while it remains on screen. Temporary tag selections and searches narrow the list without changing the sidebar count. An ellipsis means the count is being prepared or is unavailable.

@@ -24,4 +24,4 @@ A scope can cover all feeds, a subscription, a folder with its current descendan
 
 **Save / Load → Export…** writes the last saved or loaded feed search to JSON. Use **Advanced** for clipboard commands and all-search exports. For a specific definition, use its commands in **Manage Searches**. The file contains the name, scope and criteria. Someone opening it runs the search against their own articles.
 
-Use **Import…** to review the proposed names, scopes and any missing sources before saving. Imports add copies and number conflicting names. Subscription scopes can resolve by exact URL. Folder scopes use a local folder ID, so an identically named folder on another installation may need to be selected when rebuilding the scope.
+Use **Import…** to review the proposed names, scopes and any missing sources before saving. Imports add copies and number conflicting names. Subscription scopes can resolve by exact URL. Folder scopes use a stable folder ID. To repair a missing scope, open Advanced Search on the intended source, set the intended criteria, then choose **Advanced → Manage Searches → Replace with Current…** under **Save / Load**.

@@ -214,6 +214,8 @@ Enable **Settings → RSSrch → Article Details → Automatically Fetch Feed Ar
 
 Each eligible feed item receives one automatic attempt. RSSrch remembers the attempt across restarts, including incomplete results, errors and lookups with no data. On startup, it checks unhandled articles in small batches after Zotero is ready. A feed refresh or expired cache does not grant a second automatic attempt. Use a manual command to retry a particular paper.
 
+![RSSrch Settings showing the automatic article details option beside the separate library scoring and snapshot options](<assets/images/RSSrch 1.2.0 - Article and library settings.png>)
+
 ## Enrichment can affect Admission and Score
 
 Metadata Enrichment is not merely cosmetic.
