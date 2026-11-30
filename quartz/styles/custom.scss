@@ -1,25 +1,90 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
-
-.lightbox-image {
+.lightbox-trigger {
+  display: inline-block;
+  max-width: 100%;
+  margin: 1rem 0;
+  vertical-align: middle;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: zoom-in;
+
+  img {
+    display: block;
+    margin: 0;
+  }
 }
 
-.image-lightbox-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.85);
+html:has(.image-lightbox[open]) {
+  overflow: hidden;
+}
+
+.image-lightbox {
+  box-sizing: border-box;
+  width: 96vw;
+  height: 94vh;
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &::backdrop {
+    background: rgb(0 0 0 / 90%);
+  }
+}
+
+.image-lightbox-controls {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  cursor: zoom-out;
+  justify-content: flex-end;
+  gap: 0.5rem;
+
+  button {
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 1px solid #aaa;
+    border-radius: 0.35rem;
+    color: white;
+    background: #242428;
+    font: inherit;
+    cursor: pointer;
+  }
 }
 
-.image-lightbox-overlay img {
-  max-width: 95vw;
-  max-height: 95vh;
-  object-fit: contain;
+.image-lightbox-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+
+  img {
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    border-radius: 0;
+  }
+
+  &.actual-size img {
+    flex: none;
+    width: auto;
+    height: auto;
+  }
+}
+
+.lightbox-trigger:focus-visible,
+.image-lightbox button:focus-visible {
+  outline: 3px solid #66baff;
+  outline-offset: -3px;
 }

@@ -603,7 +603,7 @@ img {
   content-visibility: auto;
 }
 
-p > img + em {
+p > :is(img, .lightbox-trigger) + em {
   display: block;
   transform: translateY(-1rem);
 }

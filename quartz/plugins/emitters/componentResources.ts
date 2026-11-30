@@ -11,6 +11,7 @@ import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
 import { BuildCtx } from "../../util/ctx"
 import { QuartzComponent } from "../../components/types"
+import Lightbox from "../../components/lightbox"
 import { normalizeResource } from "../../util/resources"
 import { componentRegistry } from "../../components/registry"
 import {
@@ -275,6 +276,7 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
 export const ComponentResources: QuartzEmitterPlugin = () => {
   return {
     name: "ComponentResources",
+    getQuartzComponents: () => [Lightbox()],
     async *emit(ctx, _content, resources) {
       const cfg = ctx.cfg.configuration
       // component specific scripts and styles
