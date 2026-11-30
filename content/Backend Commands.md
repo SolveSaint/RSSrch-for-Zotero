@@ -14,11 +14,9 @@ Use the RSSrch backend from Windows Command Prompt or through an assistant with 
 
 ## Connect to Zotero
 
-Keep Zotero open. Enable its local API under **Settings → Advanced**. Under **Settings → RSSrch → Assistant access**, enable **Read RSSrch Data** for catalog and data commands. [[Assistant Access]] shows the settings and connection steps.
-
 ### capabilities
 
-Check which backend features and permissions the running profile offers. This command works with assistant permissions off. Look for `nativeAuthSupported`, `enabled`, and the permission for the task. `queryFeatures` lists supported features. Turn off Zotero debug logging if `debugLogging` is true before requesting access.
+Check which backend features and permissions the running profile offers. This command works with assistant permissions off. Look for `nativeAuthSupported`, `enabled`, and the permission for the task. `queryFeatures` lists supported features. If `debugLogging` is true, turn off Zotero debug logging before authorization or data requests.
 
 ```bat
 assistant-tools\assistant-client.bat capabilities
@@ -74,7 +72,7 @@ For a first read-only workflow, run `feeds`, run `query` with a subscription fro
 
 ### query
 
-Find articles already stored in Zotero. Choose all subscriptions, specific feeds, a folder, or a saved search. For unread articles, add `"readState": "unread"` to the feed request. Use `"scoreMode": "cached"` to read stored scores. A missing or stale score is different from a calculated zero. To limit results by when Zotero received them, add `"dateAdded": {"from": "2026-01-01T00:00:00Z"}` with your chosen date. Feed queries return the newest stored entries first. The response supplies item keys and feed references. For feed results, pass `page.cursor` to `next` when present.
+Find articles already stored in Zotero. Choose all subscriptions, specific feeds, a folder, or a saved search. For unread articles, add `"readState": "unread"` to the feed request. Use `"scoreMode": "cached"` to read stored scores. A missing or stale score is different from a calculated zero. To limit results by when Zotero received them, add `"dateAdded": {"from": "2026-01-01T00:00:00Z"}` with your chosen date. Feed queries return the newest stored entries first. To filter by publication date, use a Zotero search condition or a saved search. The response supplies item keys and feed references. For feed results, pass `page.cursor` to `next` when present.
 
 To list **saved papers**, enable **Score My Library items** and **Read My Library scores**, then use the `myLibrary` scope. Add `collectionKey` for direct members of one collection. Results are ordered by item key. Repeat `query` with the same scope and the returned `nextAfterItemKey` as `afterItemKey` until it is null. See [[My Library Scoring]].
 
@@ -229,7 +227,7 @@ assistant-tools\assistant-client.bat save --request save-item.json
 
 ### save-status
 
-Check the outcome of a single save. Inspect `result.libraryItem` for the saved or reused record, `result.libraryItem.pdfAttachmentCount` for verified PDF files, and `result.pdf` and `result.warnings` for download details. If the receipt was lost, check My Library before repeating the save.
+Check the outcome of a single save. Inspect `result.libraryItem` for the saved or reused record, `result.libraryItem.pdfAttachmentCount` for verified PDF files, and `result.pdf` and `result.warnings` for download details. The paper can save successfully even if the PDF download fails. If the receipt was lost, check My Library before repeating the save.
 
 ```bat
 assistant-tools\assistant-client.bat save-status --job COPY_JOB_ID
@@ -270,7 +268,7 @@ assistant-tools\assistant-client.bat save-batch-status --job COPY_JOB_ID
 
 ### pdf-recover
 
-Retry a missing PDF for an existing saved parent. Use the original feed article reference and the saved parent’s `libraryID` and `itemKey`. Verify its current DOI and exact title in Zotero. Give each newly requested attempt a fresh `requestID`. Generate one in Command Prompt with `powershell -NoProfile -Command "[guid]::NewGuid().ToString()"`. Use `pdf-recover-status` to check the outcome. If `queryFeatures.verifiedSourcePDFRecovery` is enabled, an independently reviewed publisher PDF can also be supplied through `verifiedSource`. The packaged `assistant-tools/README.md` gives the required identity, checksum, size, and page-count fields.
+Retry a missing PDF for an existing saved parent. Use the original feed article reference and the saved parent’s `libraryID` and `itemKey`. Verify its current DOI and exact title in Zotero. Give each newly requested attempt a fresh `requestID`. Generate one in Command Prompt with `powershell -NoProfile -Command "[guid]::NewGuid().ToString()"`. Use `pdf-recover-status` to check the outcome. If `queryFeatures.verifiedSourcePDFRecovery` is enabled, you can also supply an independently checked publisher PDF through `verifiedSource`. The packaged `assistant-tools/README.md` gives the required identity, checksum, size, and page-count fields.
 
 ```bat
 assistant-tools\assistant-client.bat pdf-recover --request recovery.json

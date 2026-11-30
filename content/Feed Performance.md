@@ -18,9 +18,9 @@ Set **High-score threshold** to the lowest score you consider a useful hit (defa
 
 - **Yield and precision.** Look at both the number of high-scoring papers and their share of the feed. A broad journal can deliver more valuable papers than a narrow feed even if its median score is lower.
 - **Strongest papers.** **P90** is the 90th percentile. About nine out of ten scored papers fall at or below it. **Top 10 Mean** averages the ten highest scores, or all scores if there are fewer than ten. Compare these with **Max** to see whether one exceptional paper is driving the result.
-- **Time observed.** **Backlog** counts articles already present when tracking began. **New Articles** counts later arrivals. A feed with two days of tracking offers little evidence about its long-run yield.
+- **Time observed.** **Backlog** counts articles already present when tracking began. **New Articles** counts later arrivals. Use **Tracking Stage** alongside **Assessment**. A large backlog can show strong matches immediately, but a **Low yield** assessment requires evidence from articles that arrived during tracking.
 - **Changes to rules.** Scores from different model configurations can differ for the same paper. Compare results under the same configuration where possible. Historical observations can outlive the articles retained in Zotero.
 
 ## Export for review
 
-Choose **Export for AI…** in Feed Performance, or **Tools → RSSrch → More → Export → Feed Analysis Package…**. The ZIP includes the ranking, item-level history, rules, settings and interpretation guide. Use it to review which subscriptions deliver papers useful to your research. Feed Performance leaves subscription decisions to you. For command-line rankings, history and recalculation, see [[Backend Commands#Compare feeds and recalculate scores|Feed Performance commands]].
+Choose **Export for AI…** in Feed Performance, or **Tools → RSSrch → More → Export → Feed Analysis Package…**. RSSrch refreshes current scores before writing the ZIP. It includes the ranking, item-level history, rules, settings and an interpretation guide. Use it to review which subscriptions deliver papers useful to your research. Feed Performance leaves subscription decisions to you. For command-line rankings, history and recalculation, see [[Backend Commands#Compare feeds and recalculate scores|Feed Performance commands]].

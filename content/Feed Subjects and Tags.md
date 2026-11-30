@@ -28,7 +28,7 @@ In **Edit Rules…**, choose **Feed Subjects** to match publisher classification
 
 ## How subjects are kept current
 
-In Zotero’s **Settings → General**, enable **Automatically tag items with keywords and subject headings** to allow automatic subjects. With that setting enabled, RSSrch reads categories supplied by the feed and can add article-level subjects recovered through [[Metadata Enrichment]]. On refresh, feed-supplied subjects can change. RSSrch preserves manual tags and protects accepted enrichment subjects. If a matching manual tag already exists, it stays manual.
+In Zotero’s **Settings → General**, enable **Automatically tag items with keywords and subject headings** to let RSSrch use categories from the feed and add subjects recovered through [[Metadata Enrichment]]. On refresh, feed-supplied subjects can change. RSSrch preserves manual tags and protects accepted enrichment subjects. If a matching manual tag already exists, it stays manual.
 
 RSSrch removes placeholder subjects and decorative formatting. Unambiguous case variants and common pairs such as *neuron* and *neurons* can share one automatic tag. An idle cleanup applies these rules to existing automatic feed tags and remembers its progress across restarts.
 

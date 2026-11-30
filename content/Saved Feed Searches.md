@@ -8,7 +8,7 @@ tags:
   - rssrch
 ---
 
-Select the source you want to search, then click the **filter icon at the right of Quick Search**. In the Advanced Search panel, enter Zotero conditions, choose whether all or any must match, and press **Search** or **Enter**. Nested groups and date conditions are supported. Clear or close the panel to return to the source view.
+Select the source you want to search, then click the **filter icon at the right of Quick Search**. In the Advanced Search panel, enter Zotero conditions, choose whether all or any must match, and press **Search** or **Enter**. Use a nested group when some conditions belong together. The result level also matters. A new search starts at **Top-Level Items**. **Any Items** lets Zotero consider all item levels within the selected source. The saved search keeps that choice. Clear or close the panel to return to the source view.
 
 For example, select a journal folder, require a title term and add **Date → is in the last → 3 months**. Saving that search keeps the relative date condition and the folder scope. The next time you open it, Zotero evaluates the conditions against the articles then available.
 

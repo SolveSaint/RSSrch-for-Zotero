@@ -12,9 +12,13 @@ tags:
   - rssrch
 ---
 
-Choose **Tools → RSSrch → Research Setup…**. If Global Rules and all feed rules are empty, the wizard starts a Global model. If either already contains rules, it opens **Update Research Rules**. To create rules manually, open [[Rule Manager|Edit Rules]] instead. Global Rules are available even before you subscribe to a feed.
+Choose **Tools → RSSrch → Research Setup…**. If Global Rules and all feed rules are empty, the wizard starts a Global model. If either already contains rules, it opens **Update Research Rules**. Global Rules are available even before you subscribe to a feed.
 
 To add a first subscription, open **File → New Feed → From URL…** in Zotero and enter the RSS or Atom address. For a list of subscriptions, see [[OPML Import and Export]].
+
+## Try one rule without the wizard
+
+Open **Tools → RSSrch → Edit Rules…**, choose a subscription, then **2 Score → Add Concept**. Choose a word from an article title already in that subscription. For example, for a title containing *temperature*, name the concept *Water temperature*, choose **Strong (+4)** and set **Title → contains** to `temperature`. Click **Preview** at the bottom and open **Rule Details** on a matching article. The concept should contribute +4. Click **Save** to use it in the feed. See [[Relevance Scoring]] for scoring across multiple feeds.
 
 ## Create a model with the wizard
 

@@ -15,7 +15,7 @@ An exported [[First Steps|setup package]] gives an assistant a snapshot to revie
 2. In **Settings → Advanced**, enable **Allow other applications on this computer to communicate with Zotero**.
 3. Open **Settings → RSSrch → Assistant access**. Enable **Read RSSrch Data**, then select the additional permissions needed for your task.
 4. To use an assistant, click **Copy Connection Instructions**, paste the text into a local assistant session, and specify the task and scope. To run the client yourself, open Command Prompt in the extracted RSSrch folder.
-5. Run `capabilities` to check the enabled permissions. If the client needs authorization, turn off Zotero debug logging, run `authorize`, and answer the prompt in Zotero.
+5. Run `capabilities` to check the enabled permissions. If `debugLogging` is true, turn off Zotero debug logging before authorization or data requests. Run `authorize` when the client needs access, then answer the prompt in Zotero.
 
 ```bat
 assistant-tools\assistant-client.bat capabilities
@@ -28,7 +28,7 @@ assistant-tools\assistant-client.bat authorize
 
 | Setting | What it enables |
 | --- | --- |
-| **Read RSSrch Data** | List feeds, folders and searches, read stored articles, and inspect feed rankings and history. |
+| **Read RSSrch Data** | Required for data requests. List feeds, folders and searches, read stored articles, and inspect feed rankings and history. |
 | **Read My Library scores** | Read a saved paper’s score, identifiers, title and DOI. Also enable **Score My Library items**. |
 | **Update Article Details** | Queue metadata and automatic tag updates for selected feed articles. Also enable **Automatically Fetch Feed Article Details**. |
 | **Save to My Library** | List destination collections, save articles individually or in batches of up to 200, and retry a missing PDF. |

@@ -27,7 +27,7 @@ Select **Feeds** for all subscriptions, a subscription for one source, or an RSS
 | **Show Library** | All articles that pass the other active filters |
 | **Only Library** | Articles that match a saved library item |
 
-RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded saves and exact normalized titles. Group-library items, notes, attachments and trashed papers do not establish membership. When an article matches, the Reader offers **Show in My Library**. With **Hide Library** selected, a paper you just saved stays visible until you move away.
+RSSrch checks identifiers such as DOI, PMID and arXiv ID, article URLs, recorded saves and exact normalized titles. Group-library items, notes, attachments and trashed papers do not establish membership. To see matches at a glance, choose **Show Library** and enable **Library** in the article list’s column picker. A matching row displays **In My Library**. In the Reader, **Show in My Library** opens the saved paper. With **Hide Library** selected, a paper you just saved stays visible until you move away.
 
 **Settings → RSSrch → Feed View → Apply Filters** is on by default and controls whether Include and Exclude rules hide rejected articles. Turn it off to include rejected articles alongside the qualifying ones. The other visibility filters still apply.
 
