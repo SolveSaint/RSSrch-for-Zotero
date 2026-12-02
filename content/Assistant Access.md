@@ -1,12 +1,11 @@
 ---
 title: Assistant Access
-updated: 12/02/2026 1:18 AM
+updated: 12/02/2026 1:19 AM
 description: Connect a local assistant to Zotero, choose permissions, and check results from the RSSrch client.
 tags:
   - assistant
   - rssrch
 ---
-
 An exported [[First Steps|setup package]] gives an assistant a snapshot to review. For live access, run the companion client on the same Windows computer as Zotero. It requires Node.js and Windows PowerShell.
 
 ## Connect the client
