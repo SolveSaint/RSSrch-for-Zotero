@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-02
 title: Feed Folders
 description: Organize Zotero RSS feeds into nested research folders and work with combined folder views in RSSrch.
 tags:
@@ -11,6 +11,8 @@ tags:
 ---
 
 Select a folder in **Feeds** to see articles from its subscriptions and subfolders. The Tag Selector uses the same selection. Feed folders are separate from My Library collections.
+
+In the sidebar or the separate **Feeds** tab, click the chevron beside a folder to expand or collapse it. The chevron appears when the folder contains feeds or subfolders. You can also double-click the folder name or select it and press **Enter**. A collapsed folder still includes articles from its nested feeds in its article list and sidebar count.
 
 ## Create and organize folders
 
