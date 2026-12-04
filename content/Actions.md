@@ -29,7 +29,7 @@ An attached action requires that particular condition to match and the paper to 
 
 | Effect | Result |
 | --- | --- |
-| **Show Zotero alert** | Shows a popup in Zotero. [Customize the alert](#customize-a-zotero-alert) to choose its title, body and display time. |
+| **Show Zotero alert** | Shows a popup in Zotero. See [[#Customize a Zotero alert]] to choose its title, body and display time. |
 | **Add to “My Library”** | Queues a library save. A matching library item can be reused. Attachment and PDF availability depend on the source. |
 | **Highlight article** | Colors a matching article in the list. Choose a color or reuse one under **Colors in use**. A minimum score of 8 highlights qualifying rows scoring 8 or more. |
 | **Play sound** | Plays the selected sound for a qualifying arrival. Closely spaced arrivals can share a single cue. |
