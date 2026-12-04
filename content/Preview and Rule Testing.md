@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-04
 title: Preview and Rule Testing
 description: Test filters and scores on stored articles and find out why a paper was excluded.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/preview-and-rule-testing
@@ -27,9 +27,9 @@ Use **Preview** in **Tools → RSSrch → Edit Rules…** to test draft feed rul
 
 ## Preview a Discord post
 
-Inside a **Send to Discord** action, the **Preview** beside the sample selector renders one message using the current template. To use an actual article, select its row in the middle Feeds list before opening the editor. **Send test to Discord** posts that preview to the selected webhook. See [[Send to Discord#Preview the current template]].
+Inside a **Send to Discord** action, the **Preview** beside the sample selector renders one message using the current template. Choose either built-in sample to preview a layout even if your feeds are empty. To use an actual article, select its row in the middle Feeds list before opening the editor. **Send test to Discord** posts that preview to the selected webhook. See [[Send to Discord#Preview the current template]].
 
-To compare abstract cleanup, choose **Selected feed article** and preview an entry that includes a citation or identifier footer. Toggle **Clean abstract and summary like the reader**, then click **Preview** again. You can compare both versions locally before sending a test.
+If an entry in your feed includes a citation or identifier footer, select it before opening the editor and choose **Selected feed article** to compare abstract cleanup. Toggle **Clean abstract and summary like the reader**, then click **Preview** again. You can compare both versions locally before sending a test.
 
 ## Inspect saved rules
 

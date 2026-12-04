@@ -1,6 +1,6 @@
 ---
 created: 2026-08-24
-updated: 2026-12-03
+updated: 2026-12-04
 title: RSSrch for Zotero
 description: How to use RSSrch to organize Zotero feeds, filter and score articles, and review papers for My Library.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/
@@ -21,7 +21,7 @@ RSSrch helps you decide which articles in your Zotero feeds deserve a closer loo
 2. Choose **Research Setup…** to build a model with the wizard, or **Edit Rules…** to enter your own filters and scoring concepts. See [[First Steps]].
 3. Open **Feeds**, a subscription, or a folder. Sort the articles by **Score**, and select a paper to read its abstract and inspect its matches. See [[Reader Workflow]].
 
-![Feeds sorted by Score with the selected article’s abstract open](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
+![Example feed list sorted by Score with the selected article’s abstract open](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
 
 ## Find and review articles
 

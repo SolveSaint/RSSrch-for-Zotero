@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-04
 title: Actions
 description: Highlight, tag, save or announce new feed articles that match your rules.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/actions
@@ -16,7 +16,7 @@ Use **Tools → RSSrch → Edit Rules… → 3 Actions** to respond when a newly
 
 ## Attach actions to an Include condition
 
-In **1 Filtering**, open **Actions** on the Include condition and choose **Add Action**. For example, on a condition matching a paper title, select a highlight color and enter a manual tag. To send only the higher-scoring matches to Discord, add a second action there with its own minimum score. Both actions also appear in **3 Actions** with the name of their Include condition.
+In **1 Filtering**, create or select an Include condition for what you want to match. Open **Actions** on that condition and choose **Add Action**. For example, on a condition matching a paper title, select a highlight color and enter a manual tag. To send only the higher-scoring matches to Discord, add a second action there with its own minimum score. Both actions also appear in **3 Actions** with the name of their Include condition.
 
 An attached action requires that particular condition to match and the paper to pass filtering in both scopes. With **Any condition matches**, each attached action follows its own condition. With **No conditions match**, the only admitted papers miss every condition in that section, so its attached actions cannot run. Use a standalone action to respond to those admitted papers. Editing the condition updates what triggers its actions. Removing the condition removes its attached actions when you save. Saving a rule does not send existing papers to Discord.
 

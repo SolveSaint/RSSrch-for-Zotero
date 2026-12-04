@@ -17,7 +17,7 @@ Right-click a subscription or folder in **Feeds** and choose **Color and icon…
 | Provider icon or none (individual feeds) | Displays the feed’s available provider artwork and leaves the icon space empty when it is missing. |
 | Use provider icon (folders) | The provider’s artwork. For a folder, click the icon preview to choose among its feeds. **First available** follows feed order. |
 | Custom icon | A recolorable design from the icon picker. |
-| Custom image | An image from your custom library. |
+| Custom image | An image from RSSrch’s **Images** folder. |
 | No icon | The name appears without an icon. |
 
 To show a provider logo on one folder, open **Color and icon…** for that folder and choose **Use provider icon**. Click the icon preview, choose a feed in the folder that has a logo, then click **Save**. To use provider icons as the folder default, enable **Settings → RSSrch → Feed View → Use provider icons for folders**. A provider icon starts with its original colors. Applying an icon color adds a small underline beneath a provider logo or custom image.

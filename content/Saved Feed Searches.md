@@ -1,6 +1,6 @@
 ---
 title: Saved Feed Searches
-updated: 2026-11-30
+updated: 2026-12-04
 description: Build, save, reopen and share Advanced Search criteria for subscriptions and RSSrch folders.
 tags:
   - feeds
@@ -13,7 +13,7 @@ tags:
 3. Leave **Top-Level Items** selected to search top-level records, or choose **Any Items** to include all item levels in the source. The saved search remembers this choice.
 4. Click **Search** or press **Enter**. Clear or close the panel to return to the source view.
 
-For example, select a journal folder, require a title term and add **Date → is in the last → 3 months**. Saving that search keeps the relative date condition and the folder scope. The next time you open it, Zotero evaluates the conditions against the articles then available.
+To find recent entries on a topic, select a subscription or folder you want to search, enter a title term of your choice and add **Date → is in the last → 3 months**. Saving that search keeps the relative date condition and the selected scope. The next time you open it, Zotero evaluates the conditions against the articles then available.
 
 ## Save and reopen
 

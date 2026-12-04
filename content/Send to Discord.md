@@ -8,7 +8,7 @@ tags:
   - rssrch
 ---
 
-To share new entries with a channel, open **Tools → RSSrch → Edit Rules…** and choose the subscription or **Global Rules**. For a journal club, attach an Action to the Include condition that identifies the topic, then set its minimum score. For a game updates channel, attach it to an Include condition for “patch notes” in the developer feed. See [[Actions]] for how filtering and thresholds work together.
+To share new entries with a channel, open **Tools → RSSrch → Edit Rules…** and choose a subscription or **Global Rules**. To share entries about one topic, create or select an Include condition for a term used by your feed, then attach the Discord action to it. Set a minimum score if you want to share only the higher-scoring matches. See [[Actions]] for how filtering and thresholds work together.
 
 For a list of what you can put in a message, open [[Template Field Guide#Article and rule fields|Article and rule fields]]. It explains each placeholder, from `[TITLE]` and `[ABSTRACT]` to `[SOURCE]`, `[TAGS]` and `[SCORE]`.
 
@@ -31,7 +31,7 @@ The full rich Research and General presets look for artwork in the feed entry, t
 
 Under **Send to Discord**, just above **Message template**, check **Clean abstract and summary like the reader** to use the abstract body shown in the RSSrch reader. The checkbox starts off and is saved separately for each action. It works with rich embeds and Markdown.
 
-For example, a PubMed feed may put a journal citation above the abstract and a line of identifiers below it. With cleanup enabled, `[ABSTRACT]` starts with the paper’s opening sentence. Put `[DOI]`, `[PMID]` or `[PMCID]` elsewhere in the template if you want to show them. RSSrch can recover a missing identifier from an unambiguous citation header or footer.
+If a feed puts a journal citation above the abstract or a line of identifiers below it, cleanup can remove those lines from `[ABSTRACT]`. Put `[DOI]`, `[PMID]` or `[PMCID]` elsewhere in the template if you want to show them. RSSrch can recover a missing identifier from an unambiguous citation header or footer.
 
 The same checkbox applies to `[SUMMARY]` and `[DESCRIPTION]` in news or blog templates. RSSrch cleans the text before bolding matching terms or applying character limits, so a repeated byline or citation uses none of the summary’s budget. Cleanup affects the outgoing message only.
 

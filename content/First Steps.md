@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-04
 title: First Steps
 description: Create or refine a research model with the setup wizard, or enter rules yourself in Zotero.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/first-steps
@@ -19,7 +19,7 @@ To add a first subscription, open **File → New Feed → From URL…** in Zoter
 ## Try one rule without the wizard
 
 1. Open **Tools → RSSrch → Edit Rules…**, choose a subscription, and select **2 Score → Add Concept**.
-2. Pick a word from a title in that feed. For example, if a title contains *temperature*, name the concept *Water temperature*, choose **Strong (+4)** and set **Title → contains** to `temperature`.
+2. Pick an article in that feed and copy a distinctive word from its title. Name the concept, choose **Strong (+4)** and paste the word into **Title → contains**.
 3. Click **Preview** and open **Rule Details** on the matching paper. Check that the concept contributes +4, then click **Save**. See [[Relevance Scoring]] to use concepts across feeds.
 
 To spot those matches in the feed list, reopen the concept, turn on **Highlight article**, choose a color and save. To announce future arrivals above a score you choose, add an [[Actions|Action]] with that minimum score. For a response to one particular Include condition, open **Actions** on that condition in **1 Filtering**.

@@ -29,7 +29,7 @@ In **Send to Discord → Message template**, start with the preset closest to yo
 
 ## Article and rule fields
 
-Use the uppercase placeholders below in an alert title, alert body or Discord template. When the source has no value, the substitution is empty.
+Use the uppercase placeholders below in an alert title, alert body or Discord template. The tables use a fictional study and a blog post to illustrate the output. In your template, the feed and folder names, tags, and rule results come from the selected or matching item and your rules. When the source has no value, the substitution is empty.
 
 ### Article text and people
 
