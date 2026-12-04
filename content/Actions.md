@@ -18,6 +18,8 @@ Use **Tools → RSSrch → Edit Rules… → 3 Actions** to respond when a newly
 
 In **1 Filtering**, create or select an Include condition for what you want to match. Open **Actions** on that condition and choose **Add Action**. For example, on a condition matching a paper title, select a highlight color and enter a manual tag. To send only the higher-scoring matches to Discord, add a second action there with its own minimum score. Both actions also appear in **3 Actions** with the name of their Include condition.
 
+![An Include condition for “migration” has its Actions section expanded, with an alert and a reading-list tag selected.](<assets/images/RSSrch 1.2.2 - Linked Include action.png>)
+
 An attached action requires that particular condition to match and the paper to pass filtering in both scopes. With **Any condition matches**, each attached action follows its own condition. With **No conditions match**, the only admitted papers miss every condition in that section, so its attached actions cannot run. Use a standalone action to respond to those admitted papers. Editing the condition updates what triggers its actions. Removing the condition removes its attached actions when you save. Saving a rule does not send existing papers to Discord.
 
 ## Set up an Action
@@ -43,6 +45,8 @@ An attached action requires that particular condition to match and the paper to 
 For a ready-made alert, open **Show Zotero alert → Customize alert → Message template**. **Research** shows the paper title, first author and journal/year. **Headline** shows the story title and feed name. **Score** shows the article title, signed score, matching Action name and feed.
 
 Choose **Article Details** when you want more context before opening the item. Its **Title** field uses `[TITLE:FIT]` to keep the article title on one line. Clicking the title selects the article in its feed. Underneath it, the alert shows the signed score and matching Action, the feed and year, a 96-character excerpt, and the DOI when available. The preset stays visible for 12 seconds. New alerts start with **Default**.
+
+![Article Details alert with the one-line title field and its Feeds destination outlined.](<assets/images/RSSrch 1.2.2 - Article Details alert.png>)
 
 In a grouped alert, each title selects its own article. All four presets use **Open → Feeds**. To open the article online, choose **DOI / URL**, **URL** or **DOI**. **None** gives you a plain title. **Save template** keeps your choice.
 
@@ -77,6 +81,8 @@ Saving a highlight updates matching rows already in the feed list. It requires p
 ## Choose and manage a sound
 
 Enable **Play sound**, select a sound, and drag **Sound volume** or type a whole percentage from 0 to 100. Click **Preview** to hear the level, then save the rule. Each action has its own volume, even when two actions use the same file. The default is 100%. At 0%, other effects on the same action can still run. **Import sound…** copies your file into `rssrch/custom/Sounds`. It then appears in the picker for other actions. The file picker accepts WAV, MP3, Ogg (including Opus), FLAC, M4A and AAC. You can also place a supported audio file directly in **Sounds** and reopen the picker. The bundled choices include **Soft chime**, **Keys arrival.mp3**, and **Piano arrival.mp3**.
+
+![Play sound with Soft chime selected and the per-action volume set to 70%.](<assets/images/RSSrch 1.2.2 - Sound volume.png>)
 
 To remove a sound from the library, select it and click **Delete…**, then confirm the filename. A rule pointing to a missing sound stays silent until you replace the file or select another sound. An update restores missing bundled sounds. You can also use **Settings → RSSrch → Feed View → Restore default sounds**.
 

@@ -45,6 +45,8 @@ The top dropdown selects the template. The dropdown beside **Preview** selects t
 
 Click **Preview** beside the data dropdown to render the current draft locally. You can do this before adding a webhook. To see the result in Discord, select the saved destination, preview the item, then click **Send test to Discord**. Anyone who can read that channel can see the test. The **Preview** button at the bottom of the rule editor tests filtering and scoring; see [[Preview and Rule Testing]].
 
+![A sample research item fills the Research · Citation template. The outlined selector chooses the preview data.](<assets/images/RSSrch 1.2.2 - Discord template preview.png>)
+
 Save the rule when ready. Saving an action does not post previously stored articles. Future qualifying arrivals can trigger it. RSSrch records successful delivery for the item and webhook so matching rules targeting the same webhook share a post.
 
 ## If a post is missing
