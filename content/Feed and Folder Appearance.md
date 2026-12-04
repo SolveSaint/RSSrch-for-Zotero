@@ -1,6 +1,6 @@
 ---
 title: Feed and Folder Appearance
-updated: 2026-12-03
+updated: 2026-12-04
 description: Choose feed and folder icons, set independent name colors, and share a folder’s appearance with its child feeds.
 tags:
   - feeds
@@ -20,7 +20,7 @@ Right-click a subscription or folder in **Feeds** and choose **Color and icon…
 | Custom image | An image from your custom library. |
 | No icon | The name appears without an icon. |
 
-For example, to give **bioRxiv** its provider logo while keeping other folders as outlines, choose **Use provider icon** on that folder and save. To use provider icons as the folder default, enable **Settings → RSSrch → Feed View → Use provider icons for folders**. A provider icon starts with its original colors. Applying an icon color adds a small underline beneath a provider logo or custom image.
+To show a provider logo on one folder, open **Color and icon…** for that folder and choose **Use provider icon**. Click the icon preview, choose a feed in the folder that has a logo, then click **Save**. To use provider icons as the folder default, enable **Settings → RSSrch → Feed View → Use provider icons for folders**. A provider icon starts with its original colors. Applying an icon color adds a small underline beneath a provider logo or custom image.
 
 ## Set or share colors
 
