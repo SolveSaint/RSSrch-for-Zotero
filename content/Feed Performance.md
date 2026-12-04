@@ -8,7 +8,7 @@ tags:
   - rssrch
 ---
 
-Select a feed or folder and choose **Calculate Scores** in its dashboard. After changing the model, use **Recalculate Scores** to update that feed or folder.
+Open **Score Metrics** on a feed or folder to see its current totals. RSSrch refreshes them automatically as scores change.
 
 **Total Score** adds the scores recorded under the current rules. **High-Scoring Articles** counts papers that reach the threshold. **Hit Rate** is the percentage of scored papers that reach it. **Max Score** is the highest individual score.
 

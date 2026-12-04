@@ -16,6 +16,8 @@ Open **Tools → RSSrch → Edit Rules…**, choose a Global or feed scope, and 
 
 **Example.** To show papers about motor neurons, add an Include condition on **Abstract** for *motor neuron*. To keep papers available even when their abstracts lack that phrase, leave Include empty and award points for *motor neuron* in a [[Relevance Scoring|scoring concept]]. A positive score cannot rescue a paper rejected by filtering.
 
+Open **Actions** on an Include condition to attach a highlight, tag, or other response to that specific match. The same action is editable in the [[Actions|Actions tab]].
+
 ## Combine conditions
 
 Click **Add Condition** and choose a field. Available fields include Title, Abstract, Author, URL, Publication / Source, Publisher, Section / Article Type, DOI and the three [[Feed Subjects and Tags|tag fields]].
