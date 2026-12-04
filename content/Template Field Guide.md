@@ -9,7 +9,7 @@ tags:
   - rssrch
 ---
 
-Zotero alerts and Discord messages share the same placeholders. For example, `[TITLE]` becomes the article title and `[RULE]` becomes the name of the matching Action. See the [field list](#article-and-rule-fields) for examples.
+Zotero alerts and Discord messages share the same placeholders. For example, `[TITLE]` becomes the article title and `[RULE]` becomes the name of the matching Action. See the [[#Article and rule fields|field list]] for examples.
 
 ## Fields in Zotero alerts
 
