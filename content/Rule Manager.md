@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-03
 title: Rule Manager
 description: Create, test, import and export filters, scoring concepts and Actions for all feeds or a single subscription.
 tags:
@@ -21,7 +21,7 @@ Open **Tools → RSSrch → Edit Rules…** and choose a **Rule scope**. **Globa
 | --- | --- |
 | **1 Filtering** | Decide which articles qualify. Include sets the requirements. Exclude can veto an otherwise qualifying article. See [[Include and Exclude Rules]]. |
 | **2 Score** | Add or find a concept, set its points and define the evidence that earns them. See [[Relevance Scoring]]. |
-| **3 Actions** | Choose an alert, a library save or a manual tag for new qualifying articles. See [[Actions]]. |
+| **3 Actions** | Set up highlights, sounds, Discord posts, alerts, library saves or tags for qualifying arrivals. Actions attached to Include conditions are also editable here. See [[Actions]]. |
 | **Preview** | Test the draft on stored feed articles and inspect unexpected matches. See [[Preview and Rule Testing]]. |
 
 Click **Save** before switching **Rule scope** or closing the editor. Changing scope loads that scope’s saved rules and clears the previous draft.
@@ -34,5 +34,7 @@ Choose **Global Rules** or a subscription to see the **Import**, **Export** and 
 - To change a negated condition or a proximity test, use **Replace** with the complete rules for that scope. **Merge** can keep both the old and new conditions.
 - Click **Validate** and review the summary. **Apply** saves the imported rules immediately.
 - **Export → Copy Rules JSON** copies the current editor contents, including draft edits. Keep a copy before replacing a model. For a guided setup or refinement package, use **Import → Research Setup…** or **Export → Rule Setup Package…**. See [[First Steps]].
+
+When sharing a model, export the Include condition together with its attached Actions. One Include condition can supply several actions through the same `includeConditionID`. The link uses a condition ID, so keep the identifier with its original condition when editing JSON. After import, check attached actions in **1 Filtering** or **3 Actions**. Sound actions carry the filename. Discord actions carry their template and format. On another profile, copy the sound into `rssrch/custom/Sounds` and select a local webhook in the imported action. [[Data and Backups]] explains which files to copy.
 
 Under **More**, **Article Type Scores…** changes the shared article-type weights. **Copy Rule Report…** produces a report for one feed using saved rules. To investigate papers that the saved filters reject, use **Export → Export Rejected Articles…**.

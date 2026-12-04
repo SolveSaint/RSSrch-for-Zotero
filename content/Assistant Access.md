@@ -1,6 +1,6 @@
 ---
 title: Assistant Access
-updated: 12/02/2026 8:11 AM
+updated: 2026-12-03
 description: Connect a local assistant to Zotero, choose permissions, and check results from the RSSrch client.
 tags:
   - assistant
@@ -33,7 +33,9 @@ assistant-tools\assistant-client.bat authorize
 | **Update Article Details** | Queue metadata and automatic tag updates for selected feed articles. Also enable **Automatically Fetch Feed Article Details**. |
 | **Save to My Library** | List destination collections, save articles individually or in batches of up to 200, and retry a missing PDF. |
 | **Recalculate Scores** | Recalculate stored scores for chosen feeds. |
-| **Edit Rules & Scoring** | Preview and apply Global or per-feed rule changes, including Actions. |
-| **Manage Subscriptions** | Preview and apply additions, edits or removals. Removing a subscription deletes its stored feed items. |
+| **Edit Rules & Scoring** | Preview and apply Global or per-feed rule changes, including Actions. Removing a saved rule set requires confirmation in Zotero. |
+| **Manage Subscriptions** | Preview and apply additions, edits or removals. Zotero asks you to confirm before deleting a subscription and its stored feed items. Cancel keeps both. |
+
+**Reset Options** on the RSSrch settings page also turns off Assistant access and its permissions. To reconnect after a reset, enable **Read RSSrch Data** and the permissions you want, then check `capabilities` again. See [[Data and Backups#Upgrades and resets]].
 
 See [[Backend Commands]] for all 27 commands, example requests, and the results to check.

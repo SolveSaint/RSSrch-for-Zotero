@@ -1,6 +1,6 @@
 ---
 title: Feeds Workspace and Filters
-updated: 2026-11-30
+updated: 2026-12-03
 description: Choose a feed view, filter by library membership or read state, group duplicate articles, and interpret sidebar counts.
 aliases:
   - Aggregate Feed Deduplication
@@ -11,11 +11,13 @@ tags:
   - rssrch
 ---
 
-Open **Settings → RSSrch → Appearance → Feeds in Separate Tab** to place Feeds beside My Library. With separate tabs enabled, Zotero starts in My Library and restores the Feeds workspace when you first select it. Each workspace remembers its source, search, tags, sort, selection and scroll position. Turn the setting off to use the combined sidebar.
+Open **Settings → RSSrch → Feed View → Feeds in Separate Tab** to place Feeds beside My Library. With separate tabs enabled, Zotero starts in My Library and restores the Feeds workspace when you first select it. Each workspace remembers its source, search, tags, sort, selection and scroll position. Turn the setting off to use the combined sidebar.
 
 ![Feeds open in a separate tab beside My Library](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
 
-In **Settings → RSSrch → Appearance**, use **Show Provider Icons** to identify subscription sources in the sidebar. **Refresh Provider Icons** reloads them.
+In **Settings → RSSrch → Feed View**, use **Show Provider Icons** to identify subscription sources in the sidebar. **Refresh Provider Icons** reloads them.
+
+For a separate window, choose **View → Open Feeds in Separate Window**. The same command is available by right-clicking the Feeds root or its tab. **Return Feeds to Main Window** brings it back. With separate tabs enabled, you can also drag the Feeds tab outside the main window to detach it and drop it on the main tab bar to return. Closing the window restores the layout chosen in Settings. To change an individual source’s icon or color, see [[Feed and Folder Appearance]].
 
 ## Choose which articles to show
 
@@ -47,7 +49,7 @@ Hiding duplicates preserves the underlying records and their read states. A grou
 
 ## Unread Only
 
-Press **U** in the feed list or Reader to toggle **Unread Only**. During a visit, articles you mark read stay in the list so you can move back to them. They stop contributing to the unread count immediately. Refreshing, reopening the source, or changing the search or filter starts a fresh list.
+Press **U** in the feed list or Reader to toggle **Unread Only**. Zotero remembers this setting for the profile. During a visit, articles you mark read stay in the list so you can move back to them. They stop contributing to the unread count immediately. Refreshing, reopening the source, or changing the search or filter starts a fresh list.
 
 ## Why the count can differ from the rows on screen
 

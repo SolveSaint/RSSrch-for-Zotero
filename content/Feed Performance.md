@@ -1,6 +1,6 @@
 ---
 title: Feed Performance
-updated: 2026-11-30
+updated: 2026-12-03
 description: Read score dashboards, compare subscriptions and export the evidence behind a feed ranking.
 tags:
   - feeds
@@ -10,11 +10,15 @@ tags:
 
 Open **Score Metrics** on a feed or folder to see its current totals. RSSrch refreshes them automatically as scores change.
 
+In the dashboard table, the signed number beside each feed name is its total score across stored feed items. The far-right number is the sidebar’s item count after the active visibility filters. For example, switching to **Unread Only** can lower the count while the score still includes read papers. With **Hide Duplicates** enabled, a folder can count one article shared by two feeds once even though it appears in both subscriptions’ counts.
+
+RSSrch reads cached scores first and fills in missing scores in the background. A dash in a score cell means its total is pending or unavailable; a numeric zero is a completed total. Click either **RSSrch Processing** or **Score Metrics** to fold the pair. The chevron beside **Feeds** folds the table independently. These choices carry over when you select another feed or folder.
+
 **Total Score** adds the scores recorded under the current rules. **High-Scoring Articles** counts papers that reach the threshold. **Hit Rate** is the percentage of scored papers that reach it. **Max Score** is the highest individual score.
 
 Open **Tools → RSSrch → Feed Performance…** to compare subscriptions over time. A paper’s [[Relevance Scoring|Relevance Score]] describes how it matches your model. Feed Performance summarizes the papers a subscription has produced.
 
-Set **High-score threshold** to the lowest score you consider a useful match. The default is **8**. Changing the threshold updates the ranking. Click a column heading to sort.
+Set **High-score threshold** to the lowest score you consider a useful match. The default is **8**. Changing the threshold updates the ranking and the dashboard’s high-scoring count and hit rate. An Action’s minimum score is set separately in [[Actions]]. Click a column heading to sort.
 
 If no scores have been recorded, opening Feed Performance can start the history with articles already stored. Use **Recalculate Scores** in this window to update scores across subscriptions.
 

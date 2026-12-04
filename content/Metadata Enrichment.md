@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-03
 title: Metadata Enrichment
 description: Fill in missing abstracts, authors, identifiers and subjects, and check where the details came from.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/metadata-enrichment
@@ -39,7 +39,7 @@ RSSrch stores original values and field sources separately from the lookup cache
 
 To keep the enriched article in your personal library, choose **Add to My Library**.
 
-Updated fields can change filters, scores, highlights and Feed Performance even for an offscreen article. For a newly arrived article waiting on enrichment, RSSrch evaluates pending [[Actions]] after the lookup finishes.
+Updated fields can change filters, scores, highlights and Feed Performance even for an offscreen article. For a newly arrived article waiting on enrichment, RSSrch evaluates pending [[Actions]] after the lookup finishes. A Discord template then uses the available title, author and abstract, including accepted updates. Fetching details for an older article does not turn it into a new arrival or post it. To see how that article would look, use [[Send to Discord#Preview the current template|Selected feed article]] in the template preview.
 
 ## When a lookup returns no data
 

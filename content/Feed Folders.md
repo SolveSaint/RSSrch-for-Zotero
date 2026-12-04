@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-02
+updated: 2026-12-03
 title: Feed Folders
 description: Organize Zotero RSS feeds into nested research folders and work with combined folder views in RSSrch.
 tags:
@@ -26,6 +26,8 @@ In the sidebar or the separate **Feeds** tab, click the chevron beside a folder 
 
 Under **Settings → RSSrch → Feed Folders**, choose **Group Unfiled Feeds** to group subscriptions by provider. A provider needs at least two unfiled subscriptions to form a group. Single subscriptions stay at the root, and feeds already filed stay in their folders.
 
+For provider logos, independent name colors and inherited feed themes, see [[Feed and Folder Appearance]].
+
 To transfer your folder structure, see [[OPML Import and Export]].
 
 ## Processing, refresh and counts
@@ -34,6 +36,6 @@ Use **RSSrch Processing** in the dashboard or right-click menu. Choose **On** or
 
 To pause rules, scoring and Actions for a folder, set it to **Off** and leave its feeds on **Inherit**. Feeds with an explicit setting keep that setting. Zotero continues fetching subscriptions on its usual schedule.
 
-Right-click a folder and choose **Refresh Feeds** to fetch new articles from its subscriptions and subfolders. Use **Calculate Scores** in the dashboard to update score metrics for articles already stored. See [[Feed Refresh and Access]] and [[Feed Performance]].
+Right-click a folder and choose **Refresh Feeds** to fetch new articles from its subscriptions and subfolders. Open **Score Metrics** for automatically updated totals. The dashboard table shows a row for each feed, with its signed score total and a right-aligned item count that follows feed visibility. Click a feed name in the table to open its [[Feed and Folder Appearance|appearance settings]]. The processing and metrics cards fold together. Fold the feed table separately. RSSrch remembers both choices as you move between sources. See [[Feed Refresh and Access]] and [[Feed Performance]].
 
 Sidebar counts follow visibility, unread mode and duplicate hiding. If two children contain the same eligible paper, the parent may count it once. See [[Feeds Workspace and Filters]].

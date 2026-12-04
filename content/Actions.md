@@ -1,7 +1,7 @@
 ---
-updated: 11/30/2026 10:10 AM
+updated: 2026-12-03
 title: Actions
-description: Set up alerts, library saves and tags for new feed articles that meet your rules.
+description: Highlight, tag, save or announce new feed articles that match your rules.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/actions
 tags:
   - actions
@@ -29,12 +29,36 @@ An attached action requires that particular condition to match and the paper to 
 
 | Effect | Result |
 | --- | --- |
-| **Show Zotero alert** | Displays the article title, score and matching Action name. Alerts triggered close together can appear in one notification. |
+| **Show Zotero alert** | Shows a popup in Zotero. [Customize the alert](#customize-a-zotero-alert) to choose its title, body and display time. |
 | **Add to “My Library”** | Queues a library save. A matching library item can be reused. Attachment and PDF availability depend on the source. |
-| **Send to Discord** | Posts a templated paper summary to a connected Discord channel. See [[#Discord message templates]]. |
-| **Add manual tag** | Adds the specified tag to the original **feed item**. A library copy is filed separately. |
+| **Highlight article** | Colors a matching article in the list. Choose a color or reuse one under **Colors in use**. A minimum score of 8 highlights qualifying rows scoring 8 or more. |
+| **Play sound** | Plays the selected sound for a qualifying arrival. Closely spaced arrivals can share a single cue. |
+| **Send to Discord** | Posts the selected template to a saved webhook. See [[Send to Discord]]. |
+| **Add manual tag** | Select the checkbox and enter the tag to add to the original **feed item**. You can also select **Add to “My Library”** to save a library copy. |
 
 **Example.** To flag high-ranking reviews for a reading list, set the minimum to 8, add a condition on **Section / Article Type** for *Review*, and select **Show Zotero alert** and **Add manual tag** with the value `priority-review`. A new review that passes filtering and scores 8 triggers both effects. A review scoring 7 triggers neither.
+
+## Customize a Zotero alert
+
+For a ready-made alert, open **Show Zotero alert → Customize alert → Message template**. **Research** shows the paper title, first author and journal/year. **Headline** shows the story title and feed name. **Score** shows the article title, signed score, matching Action name and feed.
+
+Choose **Article Details** when you want more context before opening the item. Its **Title** field uses `[TITLE:FIT]` to keep the article title on one line. Clicking the title selects the article in its feed. Underneath it, the alert shows the signed score and matching Action, the feed and year, a 96-character excerpt, and the DOI when available. The preset stays visible for 12 seconds. New alerts start with **Default**.
+
+In a grouped alert, each title selects its own article. All four presets use **Open → Feeds**. To open the article online, choose **DOI / URL**, **URL** or **DOI**. **None** gives you a plain title. **Save template** keeps your choice.
+
+Long titles wrap by default. To keep an article title on one line, enter `[TITLE:FIT]` in **Title**. The alert shows an ellipsis when the text exceeds the available width. Hover over it to read the rendered title. The same setting applies to each article title in a grouped alert.
+
+Select **Show Zotero alert**, then expand **Customize alert**. Enter plain text and article fields in **Title** and **Body**. Select **Insert field…** to add a field at the cursor. A blank title or body uses the standard wording for that part of the notification.
+
+For example, use `[TITLE]` as the title so you can recognize the article at a glance. In the body, put `[FEED] · Score [SCORE]` on the first line and `[ABSTRACT:fit]` on the next. The excerpt uses the space left after the feed name and score. Choose **Preview** to see a sample popup in Zotero. For the available fields, examples and character limits, see the [[Template Field Guide#Fields in Zotero alerts|Template Field Guide for alerts]].
+
+Under **Display time**, choose **Default** (7 seconds for one article or 9 for a batch), **Seconds** (enter a whole number from 1 to 86,400), or **Until dismissed**. Close a persistent alert with its × button. The duration belongs to this action.
+
+To reuse the title, body and display time, enter a name and choose **Save template**. In another action, open **Show Zotero alert → Customize alert** and select that name under **Message template**. Choose **Save** at the bottom of the rule editor to apply the loaded settings to the rule.
+
+Saving under an existing name replaces that alert template. **Delete…** asks for confirmation before removing a named template from the picker. Each rule keeps its own copy of the settings it used. Alert and Discord templates can share a name because each action has its own list.
+
+When several articles match the same alert in quick succession, RSSrch groups up to eight article entries in one popup and shows a count of the rest. Alerts with different durations appear separately.
 
 ## When an Action runs
 
@@ -44,64 +68,24 @@ Actions run when **RSSrch Processing** is on for the feed, either directly or th
 
 [[Preview and Rule Testing|Preview]] tests filters and scores without running Actions. Adding an Action or changing its threshold affects new arrivals. To file an article already in the feed, use the [[Reader Workflow|Reader]].
 
+## Highlight matching rows
+
+For a topic, enable **Highlight article** on its Include condition. For a scoring concept, enable it on that concept in **2 Score**. For a total such as +8 or higher, use an enabled Action with a **Minimum score** of 8. Start with the muted teal or choose a swatch under **Colors in use** to reuse a feed, folder or rule color.
+
+Saving a highlight updates matching rows already in the feed list. It requires processing to be on and the article to pass filtering. If several colors match, a feed-specific rule takes priority over a Global rule. Within each scope, RSSrch checks Actions, then Score concepts, then Include conditions and displays the first matching color. Changing the color does not send an alert or a Discord post for an old item.
+
+## Choose and manage a sound
+
+Enable **Play sound**, select a sound, and drag **Sound volume** or type a whole percentage from 0 to 100. Click **Preview** to hear the level, then save the rule. Each action has its own volume, even when two actions use the same file. The default is 100%. At 0%, other effects on the same action can still run. **Import sound…** copies your file into `rssrch/custom/Sounds`. It then appears in the picker for other actions. The file picker accepts WAV, MP3, Ogg (including Opus), FLAC, M4A and AAC. You can also place a supported audio file directly in **Sounds** and reopen the picker. The bundled choices include **Soft chime**, **Keys arrival.mp3**, and **Piano arrival.mp3**.
+
+To remove a sound from the library, select it and click **Delete…**, then confirm the filename. A rule pointing to a missing sound stays silent until you replace the file or select another sound. An update restores missing bundled sounds. You can also use **Settings → RSSrch → Feed View → Restore default sounds**.
+
 ## Discord message templates
 
-Use **Send to Discord** to share new entries from RSS or Atom subscriptions with a Discord text channel. A research community might share papers scoring at least 12. A gaming community might attach the action to an Include condition matching “patch notes” in a developer blog. Only qualifying arrivals trigger the action.
+Follow [[Send to Discord]] to connect a destination, choose a preset, and test the current layout with a sample or a real feed article.
 
-1. In Discord, open the text channel’s **Edit Channel → Integrations → Webhooks**, create a webhook, and copy its URL. Creating one requires the channel’s **Manage Webhooks** permission.
-2. In the RSSrch Action, enable **Send to Discord**. Open **Add webhook**, enter a recognizable channel name and the URL, and click **Save**. Other rules in this Zotero profile can select the same channel.
-3. Open **Message template** in the rule. **Research** is the default for new rules. **General** shows the entry title, source, summary and link, and works for blogs, news and game updates. **None** sends the entry link alone. Selecting a named template loads its text. Edit it directly, or enter a name and choose **Save template** to reuse it in other rules. Saving under an existing name updates the library copy. Each rule keeps the version you selected when you saved that rule.
-4. Place the cursor where you want a field. Optionally enter **Max characters**, then choose **Insert field**. For example, `[ABSTRACT:500]` allows up to 500 characters, including the final ellipsis if the abstract needs shortening. Each occurrence can have its own limit. Leave the limit blank to use the complete field.
-5. Use **Preview** to expand the template with a selected feed article or the first visible article. **Save template** and the rule’s **Save** check the complete expanded messages for matching papers already in scope. Validation runs locally. Posting begins with future matching arrivals.
-
-The two built-in templates appear as cards in Discord. Choose **Preview** to inspect the layout with a feed item. Editing the template switches to **Custom**, where your text and Discord Markdown control the layout. Named templates also use that text layout.
-
-Choose **Discord formatting guide** in the editor to open the official syntax reference. For examples of headings, emphasis, and links, see [Discord's Markdown guide](https://support.discord.com/hc/en-us/articles/210298617).
-
-**Research** uses a periwinkle citation card. The journal and year introduce the paper title, which opens the DOI when available and the article URL otherwise. The abstract sits directly below the title and can use the full 4,096-character Discord description. Longer abstracts end in an ellipsis. The headline has its own 256-character allowance. Authors and score appear in labeled fields below the abstract. A row of buttons opens the DOI or article and any available PubMed or PMC records. If the journal is missing, the subscription name identifies the source.
-
-```text
-**[TITLE:256]**
-[ABSTRACT:4096]
-[AUTHOR:180]
-[JOURNAL] · [YEAR] · [SCORE]
-[DOI_URL]
-```
-
-**General** uses a teal Discord Components V2 card. The feed name and publication date sit above a linked headline. A divider introduces the summary, followed by the byline and a source button. Missing fields are omitted. Both templates can display the cached provider logo when its public HTTPS address shares the article's origin.
-
-Both built-in layouts can also show a story image. RSSrch first checks the item's original feed description. If it has no suitable image, Preview and delivery briefly check the linked article for its advertised sharing image (Open Graph or Twitter Card). The image appears beneath the article details. An unavailable image leaves the text and links usable. The **None** template sends the bare article URL for Discord's own link preview.
-
-```text
-**[TITLE:180]**
-[SOURCE:100]
-[SUMMARY:500]
-[LINK]
-```
+If a feed repeats the citation or authors inside its abstract, turn on [[Send to Discord#Clean the abstract or summary|Clean abstract and summary like the reader]] for that Discord action.
 
 ### Shortcut reference
 
-| Shortcut | Value from the matching RSS item |
-| --- | --- |
-| `[TITLE]` | Normalized article title. |
-| `[SUMMARY]`, `[DESCRIPTION]` | Entry text Zotero imported from RSS or Atom, formatted as plain text using the same value as `[ABSTRACT]`. Zotero can use the full content when both content and a summary are present. |
-| `[SOURCE]`, `[LINK]` | Subscription name and entry link, equivalent to `[FEED]` and `[URL]`. |
-| `[CREATOR]`, `[PUBLISHED]`, `[CATEGORIES]` | Imported author list, publication date and automatic subject tags, equivalent to `[AUTHOR]`, `[DATE]` and `[SUBJECTS]`. Categories appear when available on the Zotero item. |
-| `[AUTHOR]`, `[FIRST_AUTHOR]` | Full author list in source order, separated by semicolons, or just the first author. Organization authors are supported. |
-| `[ABSTRACT]`, `[ABSTRACT_SHORT]` | Full abstract from RSSrch’s feed/details selection, or a 400-character excerpt. Use `[ABSTRACT:500]` for another length. |
-| `[JOURNAL]`, `[PUBLISHER]`, `[SECTION]` | Publication title, publisher, and the source’s section or article category. |
-| `[DATE]`, `[YEAR]` | Publication date as supplied, or its four-digit year. |
-| `[VOLUME]`, `[ISSUE]`, `[PAGES]` | Citation fields when supplied by the source. |
-| `[DOI]`, `[DOI_URL]`, `[URL]` | DOI, DOI resolver link, and article link. The article link falls back to the DOI link. |
-| `[PMID]`, `[PMCID]` | PubMed and PubMed Central identifiers. RSSrch also recognizes labeled identifiers in Extra and supported article URLs. |
-| `[ISSN]`, `[LANGUAGE]` | Journal serial identifier and publication language. |
-| `[FEED]`, `[FOLDER]` | Subscription name and its RSSrch folder path. |
-| `[SUBJECTS]`, `[TAGS]` | Automatic feed subject tags, or all item tags including manual tags, separated by semicolons. |
-| `[SCORE]`, `[RULE]`, `[CONCEPTS]` | Signed relevance score, Action name, and the names of matching labeled scoring concepts. |
-
-Use uppercase shortcut names. Your template can include ordinary text, line breaks, and Discord Markdown. Missing fields expand to empty text. A line whose recognized shortcuts are all empty is omitted, including a label such as `DOI: [DOI]`. Put optional fields on their own lines if you want their labels to disappear with them.
-
-Discord allows **2,000 characters per text message**. RSSrch counts repeated fields, whitespace, and the Markdown escaping it adds to article data. The editor reports the expanded length, maximum, and an example paper if a submission exceeds the limit. Each future arrival is checked again. An oversized message is skipped and reported. Use a field limit to keep the paper link and the rest of the message intact. RSSrch disables Discord mentions in these posts. [Discord webhook documentation](https://docs.discord.com/developers/resources/webhook#execute-webhook)
-
-A successful delivery is recorded for that feed item and webhook. Multiple matching rules targeting the same webhook share one post for that item. The first qualifying queued message supplies the template. Exports carry the template. Connect a channel locally after loading a shared rule.
-
+See [[Template Field Guide#Article and rule fields|Article and rule fields]] for all 35 placeholders with examples. The guide also shows how to keep the full title and shorten a long abstract.

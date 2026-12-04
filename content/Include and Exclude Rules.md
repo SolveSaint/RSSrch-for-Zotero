@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-03
 title: Include and Exclude Rules
 description: Choose which articles appear in your feeds by matching words, phrases and other conditions.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/include-and-exclude-rules
@@ -16,7 +16,7 @@ Open **Tools → RSSrch → Edit Rules…**, choose a Global or feed scope, and 
 
 **Example.** To show papers about motor neurons, add an Include condition on **Abstract** for *motor neuron*. To keep papers available even when their abstracts lack that phrase, leave Include empty and award points for *motor neuron* in a [[Relevance Scoring|scoring concept]]. A positive score cannot rescue a paper rejected by filtering.
 
-Open **Actions** on an Include condition to attach a highlight, tag, or other response to that specific match. The same action is editable in the [[Actions|Actions tab]].
+To color articles that match an Include condition, enable **Highlight article** and choose a color. Open **Actions** on an Include condition to attach a highlight, tag, or other response to that specific match. The same action is editable in the [[Actions|Actions tab]]. You can attach several actions to one Include condition. An Exclude match vetoes delivery even if that Include condition matched. See [[Actions#Attach actions to an Include condition]].
 
 ## Combine conditions
 

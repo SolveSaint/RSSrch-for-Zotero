@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-03
 title: Installation
 description: Install RSSrch in Zotero and keep your research model when updating the plugin.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/installation
@@ -22,6 +22,6 @@ To update RSSrch, install the new `.xpi` using the steps above. Your rules, feed
 
 In a large library, you can use a view while RSSrch prepares its counts or scores.
 
-You can add subscriptions before or after setup. To give Feeds its own tab, enable **Settings → RSSrch → Appearance → Feeds in Separate Tab**. Continue with [[First Steps]].
+You can add subscriptions before or after setup. To give Feeds its own tab, enable **Settings → RSSrch → Feed View → Feeds in Separate Tab**. Continue with [[First Steps]].
 
-To reopen this guide, click **Instructions** in RSSrch settings or beside **Support RSSrch** on the Reader home panel. For the optional command-line client, see [[Assistant Access#Connect the client|Connect the client]].
+To reopen this guide, click **Instructions** at the top of RSSrch settings or beside **Support RSSrch** on the Reader home panel. For the optional command-line client, see [[Assistant Access#Connect the client|Connect the client]].

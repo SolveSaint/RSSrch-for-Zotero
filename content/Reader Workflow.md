@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-03
 title: Reader Workflow
 description: Read abstracts, check rule matches, mark articles read and save papers to Zotero collections.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/reader-workflow
@@ -24,11 +24,11 @@ Select an article in a feed or RSSrch folder to read its abstract beneath Zotero
 - Highlights in the title and abstract identify matching Include terms. To understand the numerical score, expand **Score Breakdown**. The Reader uses saved rules. Use [[Preview and Rule Testing]] for a draft.
 - **Copy Article** copies a Markdown record with available metadata and abstract. To copy several papers, select them in the list, right-click and choose **Copy N Articles**.
 
-With no article selected, a feed or folder can show its dashboard and **Calculate Scores**. The Reader home offers **Research Setup…** and **Edit Rules…**. At the bottom, **Instructions** opens this guide and **Support RSSrch** opens the project’s Ko-fi page.
+To inspect one article from the item list, right-click its row and choose **Score Breakdown**. With no article selected, a feed or folder can show its dashboard. Even an individual feed has a one-row table with its signed total score and item count. The Reader home offers **Research Setup…** and **Edit Rules…**. At the bottom, **Instructions** opens this guide and **Support RSSrch** opens the project’s Ko-fi page.
 
 ## Change the Reader theme
 
-Click the color swatch at the right end of the **Article** toolbar or on the Reader home screen. Choose a theme. **Warm Paper** and **Soft Paper** are the light themes. **Zotero Default** restores the default colors. The change applies immediately and persists when Zotero reopens.
+Click the color swatch at the right end of the **Article** toolbar or on the Reader home screen. Choose a theme. **Warm Paper** and **Soft Paper** are the light themes. **Zotero Default** restores the default colors. The change applies immediately and persists when Zotero reopens. The feed table’s alternating rows and the outlines around **RSSrch Processing** and **Score Metrics** also follow the Reader theme.
 
 ![Reader theme picker on the Article toolbar](<assets/images/RSSrch - Reader theme menu.png>)
 
@@ -46,4 +46,4 @@ If the paper is already in My Library, you can file the existing item. If severa
 
 With **Hide Library** enabled, the paper you just saved stays visible while it is selected. Choose **Show in My Library** to open the saved item and check its attachments for a PDF. PDF availability depends on the publisher and what Zotero can retrieve.
 
-**Save Fallback Page Snapshots** is off by default. To keep a copy of the publisher’s web page when Zotero saves an item from its feed record, enable this option under **Settings → RSSrch → Article saving**.
+To keep a web snapshot when the publisher import fails or is unavailable, enable **Settings → RSSrch → Article saving → Attach an Offline Copy of the Publisher Page**. This option is off by default. It applies when Zotero saves from the feed record and skips CAPTCHA and security pages. PDF retrieval is separate.

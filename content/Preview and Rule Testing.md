@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-03
 title: Preview and Rule Testing
 description: Test filters and scores on stored articles and find out why a paper was excluded.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/preview-and-rule-testing
@@ -25,11 +25,19 @@ Use **Preview** in **Tools → RSSrch → Edit Rules…** to test draft feed rul
 
 **Example.** A high-scoring paper appears under *filtered*. **Rule Details** shows that it passed Global Include but matched a feed-specific Exclude condition in the abstract. Narrow that exclusion and preview again. Raising the score would still leave the paper filtered out.
 
+## Preview a Discord post
+
+Inside a **Send to Discord** action, the **Preview** beside the sample selector renders one message using the current template. To use an actual article, select its row in the middle Feeds list before opening the editor. **Send test to Discord** posts that preview to the selected webhook. See [[Send to Discord#Preview the current template]].
+
+To compare abstract cleanup, choose **Selected feed article** and preview an entry that includes a citation or identifier footer. Toggle **Clean abstract and summary like the reader**, then click **Preview** again. You can compare both versions locally before sending a test.
+
 ## Inspect saved rules
 
 | Question | Command | Output |
 | --- | --- | --- |
 | How did the saved filters treat every article in one feed? | **Edit Rules… → More → Copy Rule Report…**, then choose the feed | Clipboard report of included and filtered articles, with condition results and tested values. |
 | Which articles did the saved rules reject in this feed, folder or across Feeds? | Select that source in Zotero. Choose **Tools → RSSrch → More → Advanced → Copy Rejected Articles** or **Export Rejected Articles…** | Markdown with rejected articles, their metadata, and the rules that rejected them. |
+
+For Discord delivery problems, start with [[Send to Discord#If a post is missing]]. A successful template preview verifies how one message looks. Use the rule preview above to check whether its article passes filtering and reaches the action threshold.
 
 The rejected-article export is also available under **Edit Rules… → Export**. Its scope comes from the Zotero source view. Both reports use saved rules. Use the editor’s **Preview** for unsaved changes.

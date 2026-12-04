@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-30
+updated: 2026-12-03
 title: Relevance Scoring
 description: Rank feed articles by matching research concepts and adjusting scores by article type.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/relevance-scoring
@@ -47,7 +47,7 @@ RSSrch checks **Section / Article Type** first. An unrecognized value adds no po
 
 Feeds with scoring rules show the **Score** column by default. If it is hidden, enable **Score** in the column picker at the right end of the headers. Click **Score** to sort and click again to reverse the order.
 
-When you reopen Feeds with this sort selected, RSSrch uses cached scores first and updates the order as missing scores become available. A new title or abstract can also change a score. Open **Score Breakdown** in the [[Reader Workflow|Reader]] to check which concepts contributed.
+When you reopen Feeds with this sort selected, RSSrch uses cached scores first and updates the order as missing scores become available. A new title or abstract can also change a score. Enable **Highlight article** on a concept to color matching articles in the feed list. To highlight by total score, set a minimum score on an [[Actions|Action]] and enable its highlight. If the paper matches several colors, see [[Actions#Highlight matching rows|how RSSrch chooses the row color]]. Open **Score Breakdown** in the [[Reader Workflow|Reader]] to check which concepts contributed.
 
 ![Feed articles sorted by Score, highest first](<assets/images/RSSrch - Item List - Score Column Example.png>)
 

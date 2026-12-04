@@ -1,6 +1,6 @@
 ---
 created: 2026-08-24
-updated: 11/30/2026 1:18 PM
+updated: 2026-12-03
 title: RSSrch for Zotero
 description: How to use RSSrch to organize Zotero feeds, filter and score articles, and review papers for My Library.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/
@@ -29,6 +29,7 @@ RSSrch helps you decide which articles in your Zotero feeds deserve a closer loo
 | --- | --- |
 | Open Feeds in its own tab, filter the list, or understand a sidebar count | [[Feeds Workspace and Filters]] |
 | Organize subscriptions into nested folders | [[Feed Folders]] · [[OPML Import and Export]] |
+| Change a provider logo, color a feed name, or share a folder theme | [[Feed and Folder Appearance]] |
 | See why several copies appear as one article | [[Feeds Workspace and Filters#Hide Duplicates]] |
 | Find articles with a set of conditions and reopen that search later | [[Saved Feed Searches]] |
 | Read abstracts, mark articles read, or file a paper in a collection | [[Reader Workflow]] |
@@ -44,13 +45,15 @@ Open **Tools → RSSrch → Edit Rules…** and choose the **Rule scope**. Use *
 - [[Rule Manager]] covers editing, saving, importing and exporting rules.
 - [[Include and Exclude Rules]] explains conditions, negation and nearby terms.
 - [[Relevance Scoring]] shows how matching concepts and article type contribute points.
-- [[Actions]] covers alerts, automatic saves and manual tags.
+- [[Actions]] covers highlights, sounds, library saves, manual tags and Discord posts. To choose what a Zotero popup says and how long it stays on screen, see [[Actions#Customize a Zotero alert|Customize a Zotero alert]].
+- [[Send to Discord]] walks through choosing a channel and previewing a post.
+- The [[Template Field Guide]] lists all 35 placeholders for Zotero alerts and Discord messages, with examples of what each one displays.
 - [[Preview and Rule Testing]] shows how to inspect matches and audit rejected articles.
 
 ## Work with saved papers and feed history
 
 - [[My Library Scoring]] — rank saved papers and inspect a paper’s Score Breakdown.
-- [[Feed Performance]] — compare subscriptions, examine score history and export a feed analysis.
+- [[Feed Performance]] — read the dashboard’s score totals and visible item counts, compare subscriptions over time, and export a feed analysis.
 - [[Data and Backups]] — locate local data and keep a copy of your research rules.
 
 ## Use the backend

@@ -342,6 +342,8 @@ assistant-tools\assistant-client.bat rules-get --request scope.json
 
 Use the scope and revision from `rules-get` to preview a configuration change. Each section you supply replaces the stored section. For example, include every concept you want to keep in `changes.score`. Omitted sections keep their current settings. For shared article-type weights, use the `articleTypes` scope and supply the `weights`, `enabled`, or `titleFallback` values you want to change.
 
+For actions attached to Include conditions, keep the original `includeConditionID` on the source condition and every action that uses it. Each linked condition needs its own ID and a usable match. Review preview warnings if you change a linked predicate. A changed predicate can clear its local Discord destination, even if its ID is the same. Reconnect it in **Edit Rules…** before expecting future posts. Previewing or applying a rule change does not post stored articles.
+
 Review the before-and-after values and keep the returned `previewID` for `rules-apply`. To test the effect on articles, use [[Preview and Rule Testing|Preview in Edit Rules]].
 
 ```bat

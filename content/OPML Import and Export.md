@@ -1,6 +1,6 @@
 ---
 title: OPML Import and Export
-updated: 2026-11-30
+updated: 2026-12-03
 description: Transfer subscriptions and their nested folder organization with an OPML file.
 tags:
   - feeds
@@ -17,5 +17,7 @@ With RSSrch enabled, choose **File → New Feed → From OPML…** in Zotero and
 Expand **Feeds** to check the result. RSSrch reuses matching folders under the same parent and places subscriptions by URL. Importing again can move an existing subscription to the folder named in the file.
 
 OPML includes folder names, feed names and subscription addresses. After importing on another computer, refresh the feeds in Zotero to retrieve available articles.
+
+Folder and feed appearance choices are stored locally in `rssrch/feed-appearance.json`. OPML carries the subscription hierarchy; keep a separate [[Data and Backups|backup of your RSSrch data]] for appearance settings and custom media.
 
 To transfer a research model, use the rule export in [[Rule Manager]]. To transfer saved search criteria, use the JSON export in [[Saved Feed Searches]].

@@ -1,6 +1,6 @@
 ---
 title: My Library Scoring
-updated: 2026-11-30
+updated: 2026-12-03
 description: Rank saved papers and collection members using Global Rules, My Library concepts or both.
 tags:
   - my-library
@@ -26,7 +26,7 @@ In My Library or a personal collection, click **Score** to sort by score. If the
 
 Pinned rows keep their priority. Unscored items, including notes, follow scored papers in either sort order. A paper with a calculated score of zero sorts with the scored papers.
 
-Right-click a saved paper and choose **Score Breakdown** to see which concepts matched and how article type contributed.
+Right-click a saved paper and choose **Score Breakdown** to see which concepts matched and how article type contributed. The same command works when one article is selected under **Feeds**. There the popup shows the subscription, matching Global and feed concepts, article-type adjustments and the feed article’s total. My Library uses the scoring sources selected above.
 
 ![Score Breakdown showing how two title matches contribute to a saved paper’s score](<assets/images/RSSrch 1.2.0 - My Library score breakdown.png>)
 
