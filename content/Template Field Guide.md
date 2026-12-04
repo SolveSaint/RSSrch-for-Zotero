@@ -1,6 +1,6 @@
 ---
 title: Template Field Guide
-updated: 12/04/2026 1:53 AM
+updated: 12/04/2026 2:25 AM
 description: Choose article and rule fields for Zotero alerts and Discord messages, with examples and character limits for each output.
 tags:
   - alerts
@@ -17,7 +17,7 @@ Enter the text to display in **Title** and choose its destination in **Open**. *
 
 Choose a saved layout under **Message template**, or enter your own title and body. **Save template** stores both fields and the display time for reuse in other Zotero alert actions.
 
-In **Show Zotero alert → Customize alert**, the same article and rule fields work in the plain-text title and body. For example, `[RULE] · [SCORE]` names the match, and `[TITLE]` displays the article title. Use `[ABSTRACT:100]` for a short excerpt or `[ABSTRACT:fit]` to use the space left in that part of the alert. RSSrch shortens each rendered title to 120 characters and each body to 600. **Preview** uses sample data to display the popup locally. See [[RSSrch-for-Zotero/Next Version/Actions#Customize a Zotero alert|Customize a Zotero alert]] for display times and dismissal.
+In **Show Zotero alert → Customize alert**, the same article and rule fields work in the plain-text title and body. For example, `[RULE] · [SCORE]` names the match, and `[TITLE]` displays the article title. Use `[ABSTRACT:100]` for a short excerpt or `[ABSTRACT:fit]` to use the space left in that part of the alert. RSSrch shortens each rendered title to 120 characters and each body to 600. **Preview** uses sample data to display the popup locally. See [[Actions#Customize a Zotero alert|Customize a Zotero alert]] for display times and dismissal.
 
 `[TITLE]` wraps by default. To keep the heading on one line, use `[TITLE:FIT]` in **Title**. An ellipsis marks text beyond the available width. Hover to read the rendered title. In a title such as `[SCORE] [TITLE:FIT]`, the score appears first. Using `:FIT` in the body affects the body’s character budget only.
 
