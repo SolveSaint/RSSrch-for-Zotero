@@ -1,6 +1,6 @@
 ---
 title: Send to Discord
-updated: 12/12/2026 7:04 PM
+updated: 12/12/2026 7:06 PM
 description: Send qualifying feed articles to a Discord channel and test the message before enabling the rule.
 tags:
   - actions
@@ -15,7 +15,7 @@ For a list of what you can put in a message, open [[Template Field Guide#Article
 ## Connect a destination
 
 1. In the Discord channel’s integration settings, create an incoming webhook for RSSrch and copy its URL. Use a dedicated webhook if another tool posts to the same channel. RSSrch sets the incoming webhook’s Discord name and avatar to RSSrch when it connects.
-2. In the RSSrch Action, enable **Send to Discord**, open **Add webhook**, and paste the complete URL. **Pasting starts registration automatically.** If you type the URL by hand, press **Enter** or leave the field when you finish typing. Once Discord accepts the URL, the **Webhook** dropdown selects the new destination. It is already saved for every Action in this Zotero profile, even if you close **Edit Rules** without saving the rule.
+2. In the RSSrch Action, enable **Send to Discord**, open **Add webhook**, and paste the complete URL. **Pasting starts registration automatically.** If you type the URL by hand, press **Enter** or leave the field when you finish typing. RSSrch verifies the webhook, saves it in this Zotero profile, and selects it in the **Webhook** dropdown for the current Action. You can choose it in other Actions even if you close **Edit Rules** without saving this rule.
 3. Choose a layout from **Message template**. New actions start with **Research** in the rich format. Click **Open template editor…** to edit the message or preview it. You can keep working in Edit Rules with the editor open. Opening the editor for another Action reuses the same window.
 
 The picker displays destinations as `Research - science - 123456`. The final digits identify the webhook. If two saved webhook IDs have the same ending, RSSrch expands that part to the full webhook ID. Unknown names are omitted.
