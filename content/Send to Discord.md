@@ -18,11 +18,9 @@ For a list of what you can put in a message, open [[Template Field Guide#Article
 2. In the RSSrch Action, enable **Send to Discord**, open **Add webhook**, and paste the complete URL. **Pasting starts registration automatically.** If you type the URL by hand, press **Enter** or leave the field when you finish typing. RSSrch verifies the webhook, saves it in this Zotero profile, and selects it in the **Webhook** dropdown for the current Action. You can choose it in other Actions even if you close **Edit Rules** without saving this rule.
 3. Choose a layout from **Message template**. New actions start with **Research** in the rich format. Click **Open template editor…** to edit the message or preview it. You can keep working in Edit Rules with the editor open. Opening the editor for another Action reuses the same window.
 
-The picker displays destinations as `Research - science - 123456`. The final digits identify the webhook. If two saved webhook IDs have the same ending, RSSrch expands that part to the full webhook ID. Unknown names are omitted.
+After you add a webhook, the **Webhook** dropdown may show only a number, such as `123456`. These are the last six digits of the webhook ID.
 
-Discord returns the server and channel IDs during registration. RSSrch looks up their names through the server’s public widget and, when available, the widget’s invite. It can also reuse names already known for those IDs in this Zotero profile. If neither name is available, the dropdown can show just the webhook ID ending. You can still use or rename that destination.
-
-To choose the entire dropdown label yourself, select the webhook and click **Rename…**. The single field contains the current label. Replace it with the exact name you want and click **Save**. For example, entering `Paper alerts` makes the dropdown show `Paper alerts`. Clear the field and save to return to automatic naming. The local label applies to every Action using that webhook in this Zotero profile.
+We recommend giving the destination a name you’ll recognize. Select the number, click **Rename…**, enter a name such as `Research - #science`, and click **Save** beside the name. The dropdown shows exactly what you entered. Every Action in this Zotero profile uses that label for the same webhook. To restore the original label, clear the name and save.
 
 ## Choose a message template
 
