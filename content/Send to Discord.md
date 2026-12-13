@@ -8,7 +8,7 @@ tags:
   - rssrch
 ---
 
-To share new entries with a channel, open **Tools → RSSrch → Edit Rules…** and choose a subscription or **Global Rules**. To share entries about one topic, create or select an Include condition for a term used by your feed, then attach the Discord action to it. Set a minimum score if you want to share only the higher-scoring matches. See [[Actions]] for how filtering and thresholds work together.
+To share new entries with a channel, open **Tools → RSSrch → Edit Rules…** and choose a subscription or **Global Rules**. In **3 Actions**, click **Add Action**. To share only entries matching a particular Include condition, open that condition in **1 Filtering** and add the Action there. Set a minimum score if you want to share only the higher-scoring matches. See [[Actions]] for how filtering and thresholds work together.
 
 For a list of what you can put in a message, open [[Template Field Guide#Article and rule fields|Article and rule fields]]. It explains each placeholder, from `[TITLE]` and `[ABSTRACT]` to `[SOURCE]`, `[TAGS]` and `[SCORE]`.
 
@@ -20,7 +20,7 @@ For a list of what you can put in a message, open [[Template Field Guide#Article
 
 The picker displays destinations as `Research - science - 123456`. The final digits identify the webhook. If two saved webhook IDs have the same ending, RSSrch expands that part to the full webhook ID. Unknown names are omitted.
 
-RSSrch looks for names through Discord’s public server widget and, when available, its channel invite. It also reuses matching names saved in this Zotero profile. A private server or a widget that points to a different channel can leave one or both names missing.
+Discord returns the server and channel IDs during registration. RSSrch looks up their names through the server’s public widget and, when available, the widget’s invite. It can also reuse names already known for those IDs in this Zotero profile. If neither name is available, the dropdown can show just the webhook ID ending. You can still use or rename that destination.
 
 To choose the entire dropdown label yourself, select the webhook and click **Rename…**. The single field contains the current label. Replace it with the exact name you want and click **Save**. For example, entering `Paper alerts` makes the dropdown show `Paper alerts`. Clear the field and save to return to automatic naming. The local label applies to every Action using that webhook in this Zotero profile.
 
@@ -39,7 +39,9 @@ To choose the entire dropdown label yourself, select the webhook and click **Ren
 
 When upgrading from 1.2.2, the original Research and General presets pick up the revised defaults. Edited templates keep their chosen headings and date fields. A divider you moved stays in its chosen position. To adopt the new layout in an existing Action, select the built-in preset, preview it, then save the rule.
 
-The full rich Research and General presets look for artwork in the feed entry, then for a share image on the linked page. When no article image is available, the template can supply a fallback. The compact Citation and Headline presets omit the story image. Under **Article text**, enable **Bold rule terms and tags in the abstract** to show readers why a passage is relevant. For a URL alone choose **None · [URL]**. For a YouTube entry, RSSrch can use the video’s thumbnail when it is available. Find personal layouts under **Message template → Saved templates**. The [[Template Field Guide#Discord template substitutions|template guide]] explains how to edit fields and save a copy under a distinct name.
+Where the template uses `[IMAGE:@article]`, RSSrch looks for an image in the feed entry. If needed, it checks the linked page for a share image or a YouTube entry for its video thumbnail. Research, Field Notes and Neuroscience Brief each supply a fallback panel. General skips the image when none is available. Citation and Headline omit the article image by design.
+
+For a URL alone, choose **None · [URL]**. To edit a layout, open the template editor and choose **Discord Embed (JSON)** or **Markdown**. The format picker shows the text budget for each format. Personal layouts appear under **Message template → Saved templates**. See [[Template Field Guide#Discord template substitutions|Discord template substitutions]] for field and length options.
 
 ## General feed example
 
@@ -89,20 +91,20 @@ Under **Send to Discord → Article text**, check **Clean abstract and summary l
 
 If a feed puts a journal citation above the abstract or a line of identifiers below it, cleanup can remove those lines from `[ABSTRACT]`. Put `[DOI]`, `[PMID]` or `[PMCID]` elsewhere in the template if you want to show them. RSSrch can recover a missing identifier from an unambiguous citation header or footer.
 
-The same checkbox applies to `[SUMMARY]` and `[DESCRIPTION]` in news or blog templates. RSSrch cleans the text before bolding matching terms or applying character limits, so a repeated byline or citation uses none of the summary’s budget. Cleanup affects the outgoing message only.
+The same checkbox applies to `[SUMMARY]` and `[DESCRIPTION]` in news or blog templates. Turn on **Bold rule terms and tags in the abstract** if you also want to emphasize matches. RSSrch cleans the text before applying emphasis and length limits. Preview shows the result. The stored feed entry keeps its original text.
 
 ## Import template artwork
 
 1. In **Send to Discord**, click **Open template editor…**.
 2. Expand **Artwork** and click **Import artwork…**. Choose a PNG, JPEG, GIF, or WebP image up to **20 MiB**.
 3. Copy the new image’s `[IMAGE:filename]` token from the gallery. The [[Discord Template Artwork Placement|artwork placement guide]] shows how to insert it before the title, inside the body, between metadata rows, or after the footer, with a complete template for each position.
-4. Click **Preview** to check the placement. Click **Save** to keep your edits or **Save as…** to name a new copy. Saving an edited built-in template creates a copy.
+4. Click **Preview** to check the placement. In the template editor, **Save** updates a personal template in place. Saving an edited built-in creates a personal copy and selects it for this Action. Use **Save as…** to give a copy your own name. Choose a name distinct from the built-in presets and your existing templates.
 
 ![The detached Discord template editor with Artwork expanded. Import artwork sits beside Open template images folder, above the image gallery and its copyable IMAGE tokens.](assets/images/rssrch-1-2-3-discord-artwork-import.png)
 
-RSSrch copies imported files to **Template Images** under the profile’s RSSrch custom folder. Use **Open template images folder** to find them. A different image with the same filename gets a numbered name, so existing templates still find the original. Use the exact token shown in the gallery.
+RSSrch copies imported files to `rssrch/custom/Template Images` in your Zotero data directory. Click **Open template images folder** to open that exact folder. If a different image already has the same filename, RSSrch gives the import a numbered name. Paste the exact token shown beneath its thumbnail at the position you want in the template.
 
-RSSrch accepts up to **20 MiB per image** and **10 attached files per message**. Its **25 MiB** limit includes attachments, message text and upload overhead. If the preview reports a size error, use smaller images or fewer attachments before sending.
+RSSrch checks that each imported image opens and that its contents match its extension. It allows up to **20 MiB per image** and **10 attached files per message**. Its **25 MiB** limit includes attachments, message text and upload overhead. Preview checks these limits locally. If Discord rejects an upload that passed Preview, try a smaller file.
 
 ## Preview the current template
 
@@ -113,9 +115,11 @@ Choose **Message template** in the rule and open the template editor. The menu b
 - **Sample item · Without artwork** uses the Research sample without its article image so you can check the template’s fallback.
 - **Selected feed article** uses a real item. Before opening **Edit Rules…**, select an article title in Zotero’s middle feed list. Selecting only its subscription or folder leaves the preview without an article.
 
-Choosing a sample or feed article previews it immediately. After editing the draft, click **Preview** to render it again. You can do this before adding a webhook. To see the result in Discord, select the saved destination, preview the item, then click **Send test to Discord**. Anyone who can read that channel can see the test. The **Preview** button at the bottom of the rule editor tests filtering and scoring; see [[Preview and Rule Testing]].
+Choosing a sample or feed article previews it immediately. After editing the draft, click **Preview** to render it again. You can preview before adding a webhook.
 
-When the Action is ready, click **Save** at the bottom of **Edit Rules** to keep its settings, including which webhook it uses. Qualifying arrivals can then trigger it. If the Action includes a **Read status** condition, marking an existing article read or unread can also trigger a post when the full rule starts matching. Rules targeting the same webhook share one post for that change. Switching away from the matching state and back can send another post.
+To post a test, select a saved destination, preview the item, then click **Send test to Discord**. This sends the current draft to the channel even if you have yet to save the rule. To check whether an article would trigger the Action, use **Preview** at the bottom of **Edit Rules**. It shows the filtering result, score and matching Actions without posting. See [[Preview and Rule Testing]].
+
+When the Action is ready, click **Save** at the bottom of **Edit Rules** to keep its destination, template and conditions. New qualifying entries can then trigger a post after any queued article-detail lookup. Saving the rule does not post articles already in your feeds. With a **Read status** condition, an existing article can trigger a post when a change to read or unread makes the rule match. If several Actions match the same article on the same arrival or read-status change, RSSrch sends at most one automatic post per webhook for that event. Leaving the matching state and returning to it can trigger another post.
 
 ## If a post is missing
 
@@ -127,4 +131,4 @@ For automatic delivery, check that processing was enabled, the article passed th
 
 ## Remove a saved webhook
 
-Select the destination, click **Remove webhook**, and review the saved destination name and the count of saved actions that reference it in the confirmation. Removing it from RSSrch stops actions using it from posting there. Select a replacement in each action you want to keep sending. Manage the webhook itself in Discord’s channel settings.
+Select the destination and click **Remove webhook**. The confirmation shows its name and how many saved Actions use it. Confirming immediately removes the destination from RSSrch. For each Action that should keep sending, select a replacement and save the rule. To delete the webhook from Discord itself, use the channel’s integration settings.
