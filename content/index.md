@@ -1,6 +1,6 @@
 ---
 created: 2026-08-24
-updated: 2026-12-04
+updated: 2026-12-12
 title: RSSrch for Zotero
 description: How to use RSSrch to organize Zotero feeds, filter and score articles, and review papers for My Library.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/
@@ -30,7 +30,8 @@ RSSrch helps you decide which articles in your Zotero feeds deserve a closer loo
 | Open Feeds in its own tab, filter the list, or understand a sidebar count | [[Feeds Workspace and Filters]] |
 | Organize subscriptions into nested folders | [[Feed Folders]] · [[OPML Import and Export]] |
 | Change a provider logo, color a feed name, or share a folder theme | [[Feed and Folder Appearance]] |
-| See why several copies appear as one article | [[Feeds Workspace and Filters#Hide Duplicates]] |
+| See which feeds supplied copies of the same article | [[Feeds Workspace and Filters#Review Duplicate Items in Feeds\|Duplicate Items]] |
+| Reopen a feed article you recently read | [[Feeds Workspace and Filters#Recently Read in Feeds\|Recently Read]] |
 | Find articles with a set of conditions and reopen that search later | [[Saved Feed Searches]] |
 | Read abstracts, mark articles read, or file a paper in a collection | [[Reader Workflow]] |
 | Recover missing article details and use publisher subjects | [[Metadata Enrichment]] · [[Feed Subjects and Tags]] |
@@ -47,7 +48,7 @@ Open **Tools → RSSrch → Edit Rules…** and choose the **Rule scope**. Use *
 - [[Relevance Scoring]] shows how matching concepts and article type contribute points.
 - [[Actions]] covers highlights, sounds, library saves, manual tags and Discord posts. To choose what a Zotero popup says and how long it stays on screen, see [[Actions#Customize a Zotero alert|Customize a Zotero alert]].
 - [[Send to Discord]] walks through choosing a channel and previewing a post.
-- The [[Template Field Guide]] lists all 35 placeholders for Zotero alerts and Discord messages, with examples of what each one displays.
+- The [[Template Field Guide]] lists the placeholders for Zotero alerts and Discord messages, with examples of what each one displays.
 - [[Preview and Rule Testing]] shows how to inspect matches and audit rejected articles.
 
 ## Work with saved papers and feed history

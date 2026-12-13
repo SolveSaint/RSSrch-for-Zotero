@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-12
 title: Reader Workflow
 description: Read abstracts, check rule matches, mark articles read and save papers to Zotero collections.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/reader-workflow
@@ -27,6 +27,8 @@ Select an article in a feed or RSSrch folder to read its abstract beneath Zotero
 To inspect one article from the item list, right-click its row and choose **Score Breakdown**. With no article selected, a feed or folder can show its dashboard. Even an individual feed has a one-row table with its signed total score and item count. The Reader home offers **Research Setup…** and **Edit Rules…**. At the bottom, **Instructions** opens this guide and **Support RSSrch** opens the project’s Ko-fi page.
 
 ## Change the Reader theme
+
+Click the [[Feeds Workspace and Filters#Use the home panel Settings menu|Settings gear]] on the RSSrch home, article, feed or folder panel to change feed visibility or automatic article fetching.
 
 Click the color swatch at the right end of the **Article** toolbar or on the Reader home screen. Choose a theme. **Warm Paper** and **Soft Paper** are the light themes. **Zotero Default** restores the default colors. The change applies immediately and persists when Zotero reopens. The feed table’s alternating rows and the outlines around **RSSrch Processing** and **Score Metrics** also follow the Reader theme.
 

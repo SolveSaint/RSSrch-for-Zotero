@@ -1,6 +1,6 @@
 ---
 title: Feed Performance
-updated: 2026-12-03
+updated: 2026-12-11
 description: Read score dashboards, compare subscriptions and export the evidence behind a feed ranking.
 tags:
   - feeds
@@ -19,6 +19,10 @@ RSSrch reads cached scores first and fills in missing scores in the background. 
 Open **Tools → RSSrch → Feed Performance…** to compare subscriptions over time. A paper’s [[Relevance Scoring|Relevance Score]] describes how it matches your model. Feed Performance summarizes the papers a subscription has produced.
 
 Set **High-score threshold** to the lowest score you consider a useful match. The default is **8**. Changing the threshold updates the ranking and the dashboard’s high-scoring count and hit rate. An Action’s minimum score is set separately in [[Actions]]. Click a column heading to sort.
+
+![Feed Performance with the threshold set to 8. Coastal Birds has three scored articles, two at or above 8, and a 66.7% hit rate.](assets/images/rssrch-1-2-3-feed-performance.png)
+
+With the threshold set to **8**, two of the three Coastal Birds articles qualify. Read across that row to compare **Scored**, **≥8** and **Hit %**.
 
 If no scores have been recorded, opening Feed Performance can start the history with articles already stored. Use **Recalculate Scores** in this window to update scores across subscriptions.
 

@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-04
+updated: 2026-12-12
 title: Preview and Rule Testing
 description: Test filters and scores on stored articles and find out why a paper was excluded.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/preview-and-rule-testing
@@ -13,7 +13,7 @@ tags:
   - rssrch
 ---
 
-Use **Preview** in **Tools → RSSrch → Edit Rules…** to test draft feed rules on articles already in Zotero. It evaluates filtering and scores without saving the rules, changing an article, or running an Action.
+Use **Preview** in **Tools → RSSrch → Edit Rules…** to test draft feed rules on articles already in Zotero. It shows which articles pass, their scores, and the effects of matching Actions. You can check article highlights, icons, title colors, folder styling and which Actions would run on arrival. The preview leaves the articles and folders untouched.
 
 ## Test a change before saving
 
@@ -25,9 +25,13 @@ Use **Preview** in **Tools → RSSrch → Edit Rules…** to test draft feed rul
 
 **Example.** A high-scoring paper appears under *filtered*. **Rule Details** shows that it passed Global Include but matched a feed-specific Exclude condition in the abstract. Narrow that exclusion and preview again. Raising the score would still leave the paper filtered out.
 
+With the [[Include and Exclude Rules|title filter]] set to `migration`, two of these three sample papers pass. Open **Rule Details** beside *Forest canopy surveys* to see why it was filtered.
+
+![Preview shows two migration titles included and Forest canopy surveys filtered. Each result has a Rule Details button.](assets/images/rssrch-1-2-3-preview-results.png)
+
 ## Preview a Discord post
 
-Inside a **Send to Discord** action, the **Preview** beside the sample selector renders one message using the current template. Choose either built-in sample to preview a layout even if your feeds are empty. To use an actual article, select its row in the middle Feeds list before opening the editor. **Send test to Discord** posts that preview to the selected webhook. See [[Send to Discord#Preview the current template]].
+In a **Send to Discord** Action, click **Open template editor…**. Choose **Sample item · Research**, **Sample item · General** or **Sample item · Without artwork** to preview the layout with sample data. The last choice shows where the fallback lands when the article has no image. To use an actual article, select its row in the middle Feeds list before opening the editor. **Send test to Discord** posts that preview to the selected webhook. See [[Send to Discord#Preview the current template]].
 
 If an entry in your feed includes a citation or identifier footer, select it before opening the editor and choose **Selected feed article** to compare abstract cleanup. Toggle **Clean abstract and summary like the reader**, then click **Preview** again. You can compare both versions locally before sending a test.
 

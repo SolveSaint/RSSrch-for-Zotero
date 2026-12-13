@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-12
 title: Rule Manager
 description: Create, test, import and export filters, scoring concepts and Actions for all feeds or a single subscription.
 tags:
@@ -21,7 +21,7 @@ Open **Tools → RSSrch → Edit Rules…** and choose a **Rule scope**. **Globa
 | --- | --- |
 | **1 Filtering** | Decide which articles qualify. Include sets the requirements. Exclude can veto an otherwise qualifying article. See [[Include and Exclude Rules]]. |
 | **2 Score** | Add or find a concept, set its points and define the evidence that earns them. See [[Relevance Scoring]]. |
-| **3 Actions** | Set up highlights, sounds, Discord posts, alerts, library saves or tags for qualifying arrivals. Actions attached to Include conditions are also editable here. See [[Actions]]. |
+| **3 Actions** | Style matching articles and folders. Run sounds, Discord posts, alerts, library saves or tags on arrival or when a read-status change makes an Action match. Actions attached to Include conditions are also editable here. See [[Actions]]. |
 | **Preview** | Test the draft on stored feed articles and inspect unexpected matches. See [[Preview and Rule Testing]]. |
 
 Click **Save** before switching **Rule scope** or closing the editor. Changing scope loads that scope’s saved rules and clears the previous draft.

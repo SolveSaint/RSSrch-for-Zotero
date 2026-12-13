@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-11
 title: Feed Folders
 description: Organize Zotero RSS feeds into nested research folders and work with combined folder views in RSSrch.
 tags:
@@ -16,6 +16,10 @@ In the sidebar or the separate **Feeds** tab, click the chevron beside a folder 
 
 ## Create and organize folders
 
+Here **Ecology** is a subscription inside **Field studies**, which is inside **Research**. Both folders show three articles because they contain the same three feed items. The gold stars come from a [[Actions#Change the appearance of matching articles and folders|Color and icon Action]].
+
+![Expanded sidebar tree showing Research, its Field studies subfolder, and the Ecology subscription indented beneath it. Each row shows a count of three.](assets/images/rssrch-1-2-3-nested-folders.png)
+
 | Task | In the Feeds sidebar |
 | --- | --- |
 | Create a top-level folder | Right-click **Feeds**, choose **Add folder…** and enter a name. |
@@ -27,6 +31,8 @@ In the sidebar or the separate **Feeds** tab, click the chevron beside a folder 
 Under **Settings → RSSrch → Feed Folders**, choose **Group Unfiled Feeds** to group subscriptions by provider. A provider needs at least two unfiled subscriptions to form a group. Single subscriptions stay at the root, and feeds already filed stay in their folders.
 
 For provider logos, independent name colors and inherited feed themes, see [[Feed and Folder Appearance]].
+
+RSSrch keeps each subscription in its folder when you update. If you recreate a subscription, RSSrch uses its full feed address to recover its folder. If an older version saved only the start of a long address and the original subscription is gone, drag the recreated feed into its folder.
 
 To transfer your folder structure, see [[OPML Import and Export]].
 

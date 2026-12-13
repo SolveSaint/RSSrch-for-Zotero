@@ -1,6 +1,6 @@
 ---
 title: Template Field Guide
-updated: 12/04/2026 2:25 AM
+updated: 2026-12-12
 description: Choose article and rule fields for Zotero alerts and Discord messages, with examples and character limits for each output.
 tags:
   - alerts
@@ -13,19 +13,73 @@ Zotero alerts and Discord messages share the same placeholders. For example, `[T
 
 ## Fields in Zotero alerts
 
-Enter the text to display in **Title** and choose its destination in **Open**. **Feeds** selects the article in its original Zotero feed. **DOI / URL** prefers the DOI and falls back to the article page. **URL** and **DOI** select a specific web destination. **None** displays plain text. For an optional one-line excerpt, add `[ABSTRACT:80]` to the body.
+In **Show Zotero alert → Customize alert**, the **Title** is the popup heading and the **Body** is the text below it. Ordinary fields display their full text. For example, use `[TITLE]` for a heading that wraps and `[ABSTRACT]` for the full abstract.
 
-Choose a saved layout under **Message template**, or enter your own title and body. **Save template** stores both fields and the display time for reuse in other Zotero alert actions.
+| To display | Enter | Result |
+| --- | --- | --- |
+| A title on one line | `[TITLE:FIT]` in **Title** | The heading fits the popup’s width. An ellipsis marks the overflow. Hover to read the full heading. |
+| A short excerpt | `[ABSTRACT:100]` in **Body** | Up to 100 characters of the abstract. Other fields keep their text. |
+| An excerpt after the feed and score | `[FEED] · [SCORE]` on the first body line and `[ABSTRACT:fit]` on the next | If the first line and its line break use 80 characters, up to 520 remain for the abstract. |
 
-In **Show Zotero alert → Customize alert**, the same article and rule fields work in the plain-text title and body. For example, `[RULE] · [SCORE]` names the match, and `[TITLE]` displays the article title. Use `[ABSTRACT:100]` for a short excerpt or `[ABSTRACT:fit]` to use the space left in that part of the alert. RSSrch shortens each rendered title to 120 characters and each body to 600. **Preview** uses sample data to display the popup locally. See [[Actions#Customize a Zotero alert|Customize a Zotero alert]] for display times and dismissal.
+![Customize alert with a fitted title. The Body has the feed and score on the first line and a fitted abstract on the second.](assets/images/rssrch-1-2-3-alert-template-fields.png)
 
-`[TITLE]` wraps by default. To keep the heading on one line, use `[TITLE:FIT]` in **Title**. An ellipsis marks text beyond the available width. Hover to read the rendered title. In a title such as `[SCORE] [TITLE:FIT]`, the score appears first. Using `:FIT` in the body affects the body’s character budget only.
+The 600-character body budget applies when you ask a field to fit. RSSrch keeps the ordinary text first and uses the remaining space for fields marked `:fit`. If the ordinary text already takes 600 characters or more, it stays in full and the fitted field can be empty. The title has its own 120-character budget for fitted fields such as `[RULE:fit]`. The special `[TITLE:FIT]` heading shown above uses the actual popup width.
+
+Under **Open**, choose **Feeds** to select the article in its original Zotero feed. **DOI / URL** prefers the DOI and falls back to the article page. **URL** and **DOI** select a specific web destination. The full web address for a title link, including the DOI resolver prefix when used, can be up to 2,048 characters. A longer address leaves the title visible as plain text. **Feeds** opens the item inside Zotero and works independently of its web address. **None** displays a plain title.
+
+Choose a saved layout under **Message template** or enter your own title and body. **Preview** displays the popup locally using sample data. **Save template** stores the layout and display time for other Zotero alert actions. See [[Actions#Customize a Zotero alert|Customize a Zotero alert]] for display times and dismissal.
 
 To offer both destinations, choose **Feeds** for the title and put `[ARTICLE_URL]` on its own line in the body. A full web address or DOI in the body opens online when clicked. A shortened address ending in an ellipsis stays plain text.
 
 ## Discord template substitutions
 
-In **Send to Discord → Message template**, start with the preset closest to your layout. Choose **Discord Embed (JSON)** for a card or the Markdown text format for a regular message. Open **Advanced**, place the cursor in the editor, and use **Insert field…**. Preview the draft before using **Save template** to keep a named copy. To remove a template, select it, open **Advanced**, choose **Delete…** beside **Save template**, and confirm. An update or reinstall restores the four bundled presets. Deleted personal templates can be saved again from any rule that still uses that layout. A saved rule keeps its own template. To apply later revisions, load the revised template into that rule and save it again.
+Under **Send to Discord**, choose a **Message template** and click **Open template editor…**. Choose **Discord Embed (JSON)** for a card or **Markdown** for a text format. Place the cursor in the template and use **Insert field…** to add a substitution.
+
+Use **Artwork → Import artwork…** to add a local image, then place its `[IMAGE:filename]` token in the template. `[IMAGE:@article]` uses the article’s image and can use the template’s fallback when one is configured. See [[Send to Discord#Import template artwork|Import template artwork]] for file types and size limits. See the [[Send to Discord#General feed example|General embed and preview]] for a feed update. Try the [[Discord Template Artwork Placement|artwork placement demos]] for complete templates that put images, separators, and text in specific places.
+
+**Save** updates a personal template or creates a copy of an edited built-in template. With **Save as…**, enter a name for the new copy. The Action selects it immediately. In another Discord Action, find it under **Message template → Saved templates**.
+
+Choose a name distinct from the built-in choices. For example, `Research digest` is available if you have not used it, while `RESEARCH` is reserved. RSSrch recognizes the English and current translated preset names regardless of capitalization or extra spaces. If an older personal template already uses a reserved name, open it and use **Save as…** to keep your edits under a new name.
+
+Use **Delete…** to remove a template from the selector. Each saved rule keeps its own message. To apply a later revision to a rule, load the revised template and save the rule again.
+
+If the editor says **The saved template has changed**, another edit has updated the reusable template since this rule loaded it. Choose **Save as…** to keep the rule’s draft under a new name. To load the newer version, switch **Message template** to another entry and then back to the one you want. You can now edit it and click **Save**.
+
+If a template shows **Unavailable**, the rule still has its own message. Use **Save as…** to add that message to your template library under a new name.
+
+## Built-in Markdown examples
+
+In the template editor, choose **Markdown** to use either layout below. Research places the molecular divider just above the abstract. General puts the source and dated byline above the summary. Each line in the editor becomes a line in the message.
+
+<details>
+<summary>Copy the Research Markdown template</summary>
+
+```markdown
+**[[TITLE]](<[ARTICLE_URL]>)**
+[IMAGE:@article]
+[AUTHOR]
+[JOURNAL] [PUBLICATION_DATE:60]
+
+[IMAGE:molecular-divider.webp]
+[ABSTRACT:fit]
+
+Score [SCORE]
+```
+
+</details>
+
+<details>
+<summary>Copy the General Markdown template</summary>
+
+```markdown
+**[[TITLE:256]](<[LINK]>)**
+[SOURCE:120]
+[CREATOR:120] [PUBLISHED:48]
+
+**Summary** — [SUMMARY:fit]
+```
+
+</details>
 
 ## Article and rule fields
 
@@ -37,6 +91,7 @@ Use the uppercase placeholders below in an alert title, alert body or Discord te
 | --- | --- | --- |
 | `[TITLE]` | The title of the paper or the headline of the feed entry. | How songbirds choose a stopover |
 | `[ABSTRACT]` | The abstract or summary RSSrch selected from the feed item and any available enrichment. With **Clean abstract and summary like the reader** enabled, this supplies the reader’s abstract body. Use `[ABSTRACT:fit]` to give it the space left after the title and other fields. | Tagged birds spent longer at sites with more insects. |
+| `[BODY_HEADING]` | The Research embed uses this above the body. It displays **Abstract** for a paper with research metadata or **Summary** for a general entry. An empty body leaves the heading empty. | Summary |
 | `[ABSTRACT_SHORT]` | The same abstract shortened to at most 400 characters, including the ellipsis when one is needed. | Tagged birds spent longer at sites with more insects. |
 | `[SUMMARY]` | The feed entry’s summary. This is another name for `[ABSTRACT]`, useful in news and blog templates. | The update adds a photo mode and three harbor scenes. |
 | `[DESCRIPTION]` | Another name for `[ABSTRACT]`. Use it when your feed calls its summary a description. | The update adds a photo mode and three harbor scenes. |
@@ -54,6 +109,7 @@ The action’s [[Send to Discord#Clean the abstract or summary|abstract cleanup 
 | `[PUBLISHER]` | The organization recorded as the item’s publisher. | Harbor University Press |
 | `[DATE]` | The publication date as stored on the item. Its precision depends on the feed. | 2026-04-18 |
 | `[PUBLISHED]` | Another name for `[DATE]`, useful for a news or blog post’s publication date. | 2026-04-18 |
+| `[PUBLICATION_DATE]` | The Research layout uses the year when the entry supplies a DOI, PMID, PMCID, ISSN, or a journal with a volume or issue. Otherwise it uses the date as supplied. Use `[PUBLISHED]` to show the supplied date for every entry. | 2026 for the sample study, 2026-04-18 for the sample game update |
 | `[YEAR]` | The first four-digit year in `[DATE]`. | 2026 |
 | `[VOLUME]` | The journal volume containing the paper. | 18 |
 | `[ISSUE]` | The issue number or designation within the volume. | 2 |
@@ -72,6 +128,8 @@ The action’s [[Send to Discord#Clean the abstract or summary|abstract cleanup 
 | `[DOI_URL]` | The DOI as a resolver URL. In message text it is empty if there is no DOI. In an embed’s `url` property, the exact value `[DOI_URL]` also allows the article URL as a fallback. | `https://doi.org/10.0000/eej.2026.00417` |
 | `[PMID]` | The numeric identifier for the PubMed record, when RSSrch can identify one. | `39876543` |
 | `[PMCID]` | The identifier for the PubMed Central full-text record, including its `PMC` prefix. | `PMC1234567` |
+
+If the feed leaves either identifier blank, **Fetch Article Details** can fill it when the provider supplies it. Preview the same article again to see the value in your template. A paper can have a PMID even when it has no PMCID.
 
 ### Feeds, folders and tags
 
@@ -119,7 +177,7 @@ Put an optional value on its own line when its label should disappear with it. F
 
 ## Build and check a rich template
 
-Under **Advanced**, edit a preset or start a **Custom** template in the JSON format. This example makes the title clickable, gives the remaining description space to the abstract, and puts the author list underneath.
+In the template editor, edit a preset or start with **Custom** in **Discord Embed (JSON)** format. This example makes the title clickable, gives the remaining description space to the abstract, and puts the author list underneath.
 
 ```json
 {
@@ -134,4 +192,4 @@ Under **Advanced**, edit a preset or start a **Custom** template in the JSON for
 
 RSSrch accepts an `embeds` array of 1–10 cards, optional message `content`, and an optional `allowed_mentions` with an empty `parse` list. Inside each card you can use `title`, `url`, `description`, `color`, `author`, `fields`, `footer`, `thumbnail` and `image`. For example, `"color": 3447003` sets the accent and `"thumbnail": {"url": "https://example.org/cover.png"}` supplies an image URL. The **Discord formatting guide** opens the reference for the selected format. The webhook address belongs only in **Add webhook**.
 
-**Save template** keeps a reusable named copy, including the format and field limits. **Save** at the bottom of the rule editor applies the rule. RSSrch checks expanded output and, when needed, checks matching items already in scope. If the editor reports a length error, identify the field or message limit in the error, shorten that field or use `:fit`, and preview again. Each future item still has to fit when rendered. The built-in Research rich presets can move a title longer than 256 characters into the description to keep it intact when space permits. For custom JSON, size your own title to fit its slot, for example `[TITLE:256]`.
+**Save** or **Save as…** in the template editor stores the reusable template. **Save** at the bottom of the rule editor applies it to the rule. RSSrch checks expanded output and, when needed, checks matching items already in scope. If the editor reports a length error, identify the field or message limit in the error, shorten that field or use `:fit`, and preview again. Each future item still has to fit when rendered. The built-in Research rich presets can move a title longer than 256 characters into the description to keep it intact when space permits. For custom JSON, size your own title to fit its slot, for example `[TITLE:256]`.

@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-12
 title: Metadata Enrichment
 description: Fill in missing abstracts, authors, identifiers and subjects, and check where the details came from.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/metadata-enrichment
@@ -17,6 +17,8 @@ When a feed supplies only a title and link, RSSrch can look up the article’s a
 
 ## Choose how to fetch details
 
+To switch automatic fetching on or off while browsing feeds, open the [[Feeds Workspace and Filters#Use the home panel Settings menu|home panel Settings menu]] and select **Automatically Fetch Feed Article Details**. Its checkmark reflects the same setting shown in Zotero Settings.
+
 | Scope | Command | When to use it |
 | --- | --- | --- |
 | Incoming and previously unhandled articles | **Settings → RSSrch → Article Details → Automatically Fetch Feed Article Details** | Let RSSrch check eligible articles in feeds with processing enabled. This is on by default. |
@@ -29,7 +31,7 @@ When a feed supplies only a title and link, RSSrch can look up the article’s a
 
 RSSrch makes **one automatic attempt per eligible article** and remembers that attempt across restarts. At startup it checks previously unhandled articles in small batches. A missing title or missing creator information can each qualify an article for lookup.
 
-If the lookup fails or leaves important fields empty, use a manual command to try again.
+If the lookup fails or leaves important fields empty, right-click the article and choose **Fetch Article Details** to retry. Reading the article or refreshing the feed leaves the automatic attempt on record.
 
 ## What changes on the feed item
 

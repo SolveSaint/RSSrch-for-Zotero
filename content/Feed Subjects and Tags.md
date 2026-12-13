@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-11
 title: Feed Subjects and Tags
 description: Browse feed subjects and use publisher keywords or manual tags in your rules.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/feed-subjects-and-tags
@@ -25,6 +25,10 @@ RSSrch uses Zotero tags in filtering, scoring and Actions. Choose the field acco
 Select a subscription and use Zotero’s Tag Selector to narrow the list. Select an [[Feed Folders|RSSrch folder]] to browse tags from the folder and its descendants. Select **Feeds** to browse across subscriptions. A tag selection changes the article list while the sidebar count continues to describe the source.
 
 In **Edit Rules…**, choose **Feed Subjects** for publisher classifications or **Manual Tags** for tags added by a person or an Action. To include papers from feeds without subject tags, add a separate **Abstract** condition and choose **Any condition matches** so either the subject or the abstract can qualify the paper.
+
+![Include condition with Feed Subjects selected, the contains operator, and migration entered as the term.](assets/images/rssrch-1-2-3-feed-subject-match.png)
+
+This condition includes an article when one of its automatic subject tags contains `migration`.
 
 ## Show tags in a Discord post
 

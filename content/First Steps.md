@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-04
+updated: 2026-12-11
 title: First Steps
 description: Create or refine a research model with the setup wizard, or enter rules yourself in Zotero.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/first-steps
@@ -25,6 +25,8 @@ To add a first subscription, open **File → New Feed → From URL…** in Zoter
 To spot those matches in the feed list, reopen the concept, turn on **Highlight article**, choose a color and save. To announce future arrivals above a score you choose, add an [[Actions|Action]] with that minimum score. For a response to one particular Include condition, open **Actions** on that condition in **1 Filtering**.
 
 ## Create a model with the wizard
+
+![Research Setup wizard on the Welcome step, with Get Started highlighted and the remaining steps visible.](assets/images/rssrch-1-2-3-research-setup.png)
 
 1. Choose **Get Started** and review your feeds and folders. You can return to the wizard later.
 2. Choose **Export Package…** to save the ZIP. Open `research-profile.md` before sharing the package. Depending on the library, it can include notes, tags and PDF annotations as well as bibliographic records. The wizard also offers **Skip** on the export step.

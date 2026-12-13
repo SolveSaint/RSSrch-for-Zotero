@@ -1,6 +1,6 @@
 ---
 title: Saved Feed Searches
-updated: 2026-12-04
+updated: 2026-12-11
 description: Build, save, reopen and share Advanced Search criteria for subscriptions and RSSrch folders.
 tags:
   - feeds
@@ -16,6 +16,8 @@ tags:
 To find recent entries on a topic, select a subscription or folder you want to search, enter a title term of your choice and add **Date → is in the last → 3 months**. Saving that search keeps the relative date condition and the selected scope. The next time you open it, Zotero evaluates the conditions against the articles then available.
 
 ## Save and reopen
+
+![Feed Advanced Search with Title set to contains migration and Save / Load highlighted beside Search and Clear.](assets/images/rssrch-1-2-3-saved-search.png)
 
 1. In feed Advanced Search choose **Save / Load → Save Search…** and enter a name. Confirm replacement if you reuse an existing name.
 2. Choose **Save / Load → Load Search** to run the saved definition. It restores the scope and criteria, clears temporary Quick Search and tag selections, and uses your current visibility and duplicate settings.

@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-12
 title: Include and Exclude Rules
 description: Choose which articles appear in your feeds by matching words, phrases and other conditions.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/include-and-exclude-rules
@@ -13,6 +13,10 @@ tags:
 ---
 
 Open **Tools → RSSrch → Edit Rules…**, choose a Global or feed scope, and select **1 Filtering**. Use **Include** for evidence an article must contain and **Exclude** for evidence that disqualifies it. Leave Include empty to admit articles by default. An empty Exclude section rejects nothing.
+
+To try a simple title filter, choose **Title**, leave the operator on **contains**, and enter `migration`. Run [[Preview and Rule Testing#Test a change before saving|Preview]] to see which articles pass.
+
+![Include condition with Title and contains selected and the single term migration entered.](assets/images/rssrch-1-2-3-include-condition.png)
 
 **Example.** To show papers about motor neurons, add an Include condition on **Abstract** for *motor neuron*. To keep papers available even when their abstracts lack that phrase, leave Include empty and award points for *motor neuron* in a [[Relevance Scoring|scoring concept]]. A positive score cannot rescue a paper rejected by filtering.
 
@@ -36,7 +40,7 @@ Choose **contains** to match part of a word or **contains whole word** to match 
 
 Enter one term or phrase per line. **Any term** accepts any of the entries. **All terms** requires them all in the selected field. Spaces stay inside phrases. Commas, semicolons and line breaks separate entries, so enclose a phrase containing a separator in double quotes.
 
-Literal operators treat straight and curly apostrophes alike. Choose **Case sensitive** when capitalization matters. Whole-word matching preserves exact case for all-capital acronyms of two to five ASCII letters, so `ALS` and `als` can differ.
+Literal matching treats straight and curly apostrophes alike. It also treats a hyphen and an en dash alike, so a scoring term such as `redox-sensitive` matches `redox–sensitive`. Choose **Case sensitive** when capitalization matters. Whole-word matching preserves exact case for all-capital acronyms of two to five ASCII letters, so `ALS` and `als` can differ.
 
 ## Require nearby evidence or negate a test
 
