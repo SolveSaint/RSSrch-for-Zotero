@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-12
+updated: 2026-12-22
 title: Reader Workflow
 description: Read abstracts, check rule matches, mark articles read and save papers to Zotero collections.
 siteurl: https://solvesaint.github.io/RSSrch-for-Zotero/reader-workflow
@@ -15,12 +15,12 @@ tags:
 
 Select an article in a feed or RSSrch folder to read its abstract beneath Zotero’s item list. Use **View → RSSrch Reader** to show or hide the panel. Drag the divider to set its height. RSSrch remembers the size and expanded sections.
 
-![Add to Collection in the Reader toolbar](<assets/images/RSSrch - Reader Panel.png>)
+[![The folder icon on the Article toolbar adds the selected paper to a collection. The abstract is open below the title.](assets/images/rssrch-1-2-4-reader-article.webp)](assets/images/rssrch-1-2-4-reader-article.webp)
 
 ## Review the paper
 
 - Choose **Open Article** to open the paper. RSSrch uses the DOI if the article URL is missing.
-- **Details** brings together authors, publication data, Feed Subjects, manual tags and **Score Breakdown**. *Published* refers to the paper’s publication date. *Retrieved* records when the feed item was obtained. For a grouped article, the Reader can show the source feeds and number of copies.
+- **Details** brings together authors, publication data, Feed Subjects, manual tags and **Score Breakdown**. *Published* shows the paper’s publication date, including ranges and approximate dates supplied by the feed. *Retrieved* records when the feed item was obtained. For a grouped article, the Reader can show the source feeds and number of copies.
 - Highlights in the title and abstract identify matching Include terms. To understand the numerical score, expand **Score Breakdown**. The Reader uses saved rules. Use [[Preview and Rule Testing]] for a draft.
 - **Copy Article** copies a Markdown record with available metadata and abstract. To copy several papers, select them in the list, right-click and choose **Copy N Articles**.
 
@@ -32,13 +32,13 @@ Click the [[Feeds Workspace and Filters#Use the home panel Settings menu|Setting
 
 Click the color swatch at the right end of the **Article** toolbar or on the Reader home screen. Choose a theme. **Warm Paper** and **Soft Paper** are the light themes. **Zotero Default** restores the default colors. The change applies immediately and persists when Zotero reopens. The feed table’s alternating rows and the outlines around **RSSrch Processing** and **Score Metrics** also follow the Reader theme.
 
-![Reader theme picker on the Article toolbar](<assets/images/RSSrch - Reader theme menu.png>)
+![The Reader theme menu with Zotero Default selected and the six other themes listed below it.](assets/images/rssrch-1-2-4-reader-themes.webp)
 
 ## Read through an unread queue
 
 Press **U** to toggle [[Feeds Workspace and Filters#Unread Only|Unread Only]]. Use the Up and Down arrow keys to move between papers, even after scrolling through an abstract.
 
-When you select an article and leave it selected for three seconds, RSSrch marks it read. This also works with the Item Info pane collapsed. Selecting another article sooner cancels the timer. **Mark Read** and **Mark Unread** take effect immediately and apply to [[Feeds Workspace and Filters#Hide Duplicates|grouped copies]] together.
+When you select an article and leave it selected for three seconds, RSSrch marks it read. This also works with the Item Info pane collapsed. Selecting another article or switching tabs before the three seconds are up cancels the timer. When you return to an **Unread Only** tab, RSSrch shows the articles that are still unread. **Mark Read** and **Mark Unread** take effect immediately and apply to [[Feeds Workspace and Filters#Hide Duplicates|grouped copies]] together.
 
 ## Save or file an article
 

@@ -1,6 +1,6 @@
 ---
 title: Saved Feed Searches
-updated: 2026-12-11
+updated: 2026-12-22
 description: Build, save, reopen and share Advanced Search criteria for subscriptions and RSSrch folders.
 tags:
   - feeds
@@ -8,8 +8,22 @@ tags:
   - rssrch
 ---
 
-1. Select the feed, folder or other source you want to search. Click the **filter icon at the right of Quick Search** to open Advanced Search.
-2. Enter the Zotero conditions and choose whether all or any must match. Use a nested group for conditions that belong together.
+## Search without leaving your article
+
+Select a feed or folder. To search several sources together, hold **Ctrl** (**⌘** on Mac) and select them in the sidebar. Use the funnel at the right of **Quick Search** to choose where to work.
+
+| To search in | Use |
+| --- | --- |
+| The current tab | Click the funnel |
+| A new tab | **Ctrl**-click the funnel (**⌘**-click on Mac) |
+| A new window | **Shift**-click the funnel |
+
+If you already typed in Quick Search, Zotero turns that text into editable conditions. Opening a new tab or window leaves the original view in place.
+
+## Set the search conditions
+
+1. Choose a field and a comparison. For example, set **Title** to **contains** and enter `migration`.
+2. Use **+** to add another condition. Choose whether **all** or **any** must match. Use a nested group for conditions that belong together.
 3. Leave **Top-Level Items** selected to search top-level records, or choose **Any Items** to include all item levels in the source. The saved search remembers this choice.
 4. Click **Search** or press **Enter**. Clear or close the panel to return to the source view.
 
@@ -17,13 +31,13 @@ To find recent entries on a topic, select a subscription or folder you want to s
 
 ## Save and reopen
 
-![Feed Advanced Search with Title set to contains migration and Save / Load highlighted beside Search and Clear.](assets/images/rssrch-1-2-3-saved-search.png)
+[![A Title contains migration search in the Coastal birds tab finds three articles. Duplicate Items remains open in another tab. Save / Load is beside Clear.](assets/images/rssrch-1-2-4-folder-search.webp)](assets/images/rssrch-1-2-4-folder-search.webp)
 
 1. In feed Advanced Search choose **Save / Load → Save Search…** and enter a name. Confirm replacement if you reuse an existing name.
 2. Choose **Save / Load → Load Search** to run the saved definition. It restores the scope and criteria, clears temporary Quick Search and tag selections, and uses your current visibility and duplicate settings.
 3. Under **Save / Load → Advanced → Manage Searches**, open, rename or delete a definition, or replace its criteria and scope with the current ones.
 
-A feed search can cover all subscriptions, selected sources, or a folder and its current descendants. RSSrch reports any missing sources when you reopen it. Feed searches are local to this Zotero installation. Saved searches in My Library use Zotero’s native sync.
+A saved search remembers which sources to use. If you select a folder, the search includes its current descendants each time you run it. RSSrch reports any missing sources when you reopen it. Feed searches are local to this Zotero installation. Saved searches in My Library use Zotero’s native sync.
 
 ## Share a definition
 

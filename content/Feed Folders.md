@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-11
+updated: 2026-12-22
 title: Feed Folders
 description: Organize Zotero RSS feeds into nested research folders and work with combined folder views in RSSrch.
 tags:
@@ -13,6 +13,10 @@ tags:
 Select a folder in **Feeds** to see articles from its subscriptions and subfolders. The Tag Selector uses the same selection. Feed folders are separate from My Library collections.
 
 In the sidebar or the separate **Feeds** tab, click the chevron beside a folder to expand or collapse it. The chevron appears when the folder contains feeds or subfolders. You can also double-click the folder name or select it and press **Enter**. A collapsed folder still includes articles from its nested feeds in its article list and sidebar count.
+
+## Open a folder alongside your current article
+
+Right-click the folder and choose **Open in New Tab** or **Open in New Window**. The original tab keeps your article open. You can [[Saved Feed Searches|search the folder]] in the new tab, then switch back to continue reading.
 
 ## Create and organize folders
 
@@ -35,6 +39,12 @@ For provider logos, independent name colors and inherited feed themes, see [[Fee
 RSSrch keeps each subscription in its folder when you update. If you recreate a subscription, RSSrch uses its full feed address to recover its folder. If an older version saved only the start of a long address and the original subscription is gone, drag the recreated feed into its folder.
 
 To transfer your folder structure, see [[OPML Import and Export]].
+
+## Work with several sources
+
+Hold **Ctrl** (**⌘** on Mac) and click the folders and subscriptions you want to combine. For example, select a folder of bird journals and a separate ecology feed. The list includes both the folder’s descendants and the extra subscription.
+
+Right-click the selection and choose **Refresh Feeds** to check those sources for new articles. **Mark Feed as Read** marks articles across the selected sources as read. To use the same selection again, [[Saved Feed Searches|save a search]] with those sources selected.
 
 ## Processing, refresh and counts
 

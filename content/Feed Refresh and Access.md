@@ -1,6 +1,6 @@
 ---
 title: Feed Refresh and Access
-updated: 2026-12-12
+updated: 2026-12-22
 description: Refresh selected subscriptions or folders and verify publisher access when a feed is blocked.
 tags:
   - feeds
@@ -8,7 +8,7 @@ tags:
   - rssrch
 ---
 
-Right-click a subscription and choose **Refresh Feed**. For several subscriptions, select them and choose **Refresh Feeds**. Refreshing a folder includes its subfolders.
+Right-click a subscription and choose **Refresh Feed**. To check several sources together, hold **Ctrl** (**⌘** on Mac) and select subscriptions, [[Feed Folders|folders]] or both. Right-click the selection and choose **Refresh Feeds**. Each selected folder includes its subfolders.
 
 If a refresh fails, RSSrch identifies the affected subscription and continues with the others. Zotero keeps that subscription’s stored articles and read states. After a successful refresh, its usual retention settings apply. Zotero manages scheduled refreshes.
 

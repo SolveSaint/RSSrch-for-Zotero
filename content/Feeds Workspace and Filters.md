@@ -1,6 +1,6 @@
 ---
 title: Feeds Workspace and Filters
-updated: 2026-12-12
+updated: 2026-12-22
 description: Use Recently Read and Duplicate Items in Feeds, and filter the feed list by library membership or read state.
 aliases:
   - Aggregate Feed Deduplication
@@ -11,13 +11,19 @@ tags:
   - rssrch
 ---
 
-Open **Settings → RSSrch → Feed View → Feeds in Separate Tab** to place Feeds beside My Library. With separate tabs enabled, Zotero starts in My Library and restores the Feeds workspace when you first select it. Each workspace remembers its source, search, tags, sort, selection and scroll position. The tab can keep spinning after the sidebar counts appear while the article list is loading or sorting. Turn the setting off to use the combined sidebar.
+To keep your subscriptions in their own Zotero 11 tab, enable **Settings → RSSrch → Feed View → Feeds in Separate Tab**. Leave it off to see Feeds and My Library in the same sidebar.
 
-![Feeds open in a separate tab beside My Library](<assets/images/RSSrch 1.2.0 - Feeds workspace.png>)
+[![The Field studies folder open in its own tab beside My Library, with the selected article in the Reader.](assets/images/rssrch-1-2-4-workspace.webp)](assets/images/rssrch-1-2-4-workspace.webp)
 
-In **Settings → RSSrch → Feed View**, use **Show Provider Icons** to identify subscription sources in the sidebar. **Refresh Provider Icons** reloads them.
+In **Settings → RSSrch → Feed View**, use **Show Provider Icons** to identify subscription sources in the sidebar. **Refresh Provider Icons** reloads them. To change a source’s icon or color, see [[Feed and Folder Appearance]].
 
-For a separate window, choose **View → Open Feeds in Separate Window**. The same command is available by right-clicking the Feeds root or its tab. **Return Feeds to Main Window** brings it back. With separate tabs enabled, you can also drag the Feeds tab outside the main window to detach it and drop it on the main tab bar to return. Closing the window restores the layout chosen in Settings. To change an individual source’s icon or color, see [[Feed and Folder Appearance]].
+## Keep your place while you browse
+
+Right-click a feed folder, **Recently Read** or **Duplicate Items** and choose **Open in New Tab**. Each tab keeps its own search, selection and Reader. For example, you can check a second copy of a paper in Duplicate Items, then return to the article you were reading. Zotero handles tab restoration when you restart.
+
+To compare two lists side by side, choose **Open in New Window** instead. To open the whole Feeds sidebar in a window of its own, choose **View → Open Feeds in Separate Window**. You can keep the combined sidebar in the main window.
+
+Drag the tab back to the main tab bar when you finish. For an unpinned Feeds tab, you can also choose **View → Return Feeds to Main Window** in the separate window.
 
 ## Use the home panel Settings menu
 
@@ -70,13 +76,13 @@ Hiding duplicates preserves the underlying records and their read states. A grou
 
 ## Unread Only
 
-Press **U** in the feed list or Reader to toggle **Unread Only**. Zotero remembers this setting for the profile. During a visit, articles you mark read stay in the list so you can move back to them. They stop contributing to the unread count immediately. Refreshing, reopening the source, or changing the search or filter starts a fresh list.
+Press **U** in the feed list or Reader to toggle **Unread Only**. Zotero remembers this setting for the profile. During a visit, articles you mark read stay in the list so you can move back to them. They stop contributing to the unread count immediately. When you return from another tab, the list shows unread articles that match your current Library filter. Refreshing, reopening the source or changing the search or filter also starts a fresh list.
 
 ## Recently Read in Feeds
 
 Expand **Feeds** and select **Recently Read**, the row with the clock icon just below the Feeds root. It shows articles marked read across your subscriptions, newest read first. It uses the same two-week window as My Library’s Recently Read, measured back from the most recent feed read, with no fixed item limit.
 
-![Recently Read selected below Feeds. Its sidebar label has a clock icon and no item count. The article list is sorted by Last Read.](assets/images/rssrch-1-2-3-feeds-recently-read.png)
+[![Recently Read in the Feeds sidebar, with articles sorted by Last Read, newest first.](assets/images/rssrch-1-2-4-recently-read.webp)](assets/images/rssrch-1-2-4-recently-read.webp)
 
 Feed reading history is separate from My Library. Marking a feed article unread removes it. Mark it read again and it returns at the top when sorted by **Last Read**, newest first. Enable **Feed Sources** in the column picker to see which subscription supplied each entry. **Unread Only** can stay on while you use Recently Read.
 
@@ -84,9 +90,11 @@ Feed reading history is separate from My Library. Marking a feed article unread 
 
 Expand **Feeds** and select **Duplicate Items** directly below **Recently Read**. The row has Zotero’s duplicate icon and no sidebar count.
 
-![Duplicate Items selected directly below Recently Read in the Feeds sidebar. The list shows copies of articles grouped by RSSrch across the sample feeds.](assets/images/rssrch-1-2-3-feeds-duplicate-items.png)
+[![Duplicate Items in Feeds groups three pairs of articles from the sample subscriptions.](assets/images/rssrch-1-2-4-duplicate-items.webp)](assets/images/rssrch-1-2-4-duplicate-items.webp)
 
 The review includes copies across your feed subscriptions, including read copies and copies hidden from the regular feed list. **Hide Duplicates** and **Unread Only** can stay on while you use this view. Quick Search and the tag selector can narrow the review to particular copies.
+
+Different revisions of an arXiv paper stay separate. For example, two feeds linking to the same paper’s **v2** can appear together, while **v1** and the published journal article each stay separate.
 
 Enable **Feed Sources** in the column picker to see which subscription supplied each copy. The copies can have different scores when their metadata or feed-specific scoring rules differ. Open **Score Breakdown** on each copy to compare the points.
 
