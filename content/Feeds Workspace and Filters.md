@@ -23,7 +23,7 @@ Right-click a feed folder, **Recently Read** or **Duplicate Items** and choose *
 
 To compare two lists side by side, choose **Open in New Window** instead. To open the whole Feeds sidebar in a window of its own, choose **View → Open Feeds in Separate Window**. You can keep the combined sidebar in the main window.
 
-Drag the tab back to the main tab bar when you finish. For an unpinned Feeds tab, you can also choose **View → Return Feeds to Main Window** in the separate window.
+To move a tab back, keep **My Library** open in the main window. In the separate Feeds window, select the tab, open **View** and choose **Return Feeds to Main Window** if it appears.
 
 ## Use the home panel Settings menu
 
